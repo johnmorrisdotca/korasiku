@@ -1,4 +1,4 @@
-# Trial: corassic
+# Trial: korasiku
 
 Problem: find every place where any of thousands of names or terms appears in a text, also when a term is misspelled.
 
@@ -62,7 +62,7 @@ The computer was very busy (load 25 to 35 on 20 cores), so **every time is provi
 
 | Package | All | Words | Case | Accents | Offsets | Overlap | Phrases | Plurals | Japanese | Typos |
 |---|---|---|---|---|---|---|---|---|---|---|
-| corassic | **34/34** | 5/5 | 3/3 | 3/3 | 5/5 | 4/4 | 3/3 | 1/1 | 5/5 | 3/3 |
+| korasiku | **34/34** | 5/5 | 3/3 | 3/3 | 5/5 | 4/4 | 3/3 | 1/1 | 5/5 | 3/3 |
 | @stll/fuzzy-search | 23/34 | 5/5 | 2/3 | 2/3 | 4/5 | 3/4 | 0/3 | 0/1 | 3/5 | 2/3 |
 | modern-ahocorasick | 22/34 | 5/5 | 3/3 | 1/3 | 4/5 | 4/4 | 0/3 | 0/1 | 4/5 | 0/3 |
 | @stll/aho-corasick | 21/34 | 5/5 | 2/3 | 1/3 | 4/5 | 4/4 | 0/3 | 0/1 | 3/5 | 0/3 |
@@ -82,7 +82,7 @@ Offsets: `ahocorasick` and `@monyone/aho-corasick` have no option for capitals, 
 
 Milliseconds to search about 700 kB of English (book) and 4 MB, lower is better. Terms are city names. A package without whole words got a filter written by us. `node compare/speed.mjs <terms>`.
 
-| Terms | Text | corassic | regex `\b` | regex, Unicode | @stll (native) | @monyone | modern-ahocorasick/fast | ahocorasick | obscenity |
+| Terms | Text | korasiku | regex `\b` | regex, Unicode | @stll (native) | @monyone | modern-ahocorasick/fast | ahocorasick | obscenity |
 |---|---|---|---|---|---|---|---|---|---|
 | 10 | book | 7.2 | **1.8** | 5.3 | 2.3 | 20 | 115 | 18 | 62 |
 | 10 | 4 MB | 42 | **11** | 32 | 14 | 120 | 675 | 106 | 434 |
@@ -92,17 +92,17 @@ Milliseconds to search about 700 kB of English (book) and 4 MB, lower is better.
 | 10,000 | 4 MB | 61 | 72 | 206 | **49** | 125 | 813 | 266 | left out |
 | 100,000 | book | 25 | 31 | 64 | **12** | 38 | not run | not run | not run |
 
-One sentence, 1,000 terms: regex 0.0004 ms, @stll 0.0008, corassic 0.0011. Preparing 1,000 / 10,000 / 100,000 terms: corassic 1.9 / 16 / 235 ms, regex 0.3 / 2.7 / 153 ms, @stll 0.9 / 9 / 159 ms.
+One sentence, 1,000 terms: regex 0.0004 ms, @stll 0.0008, korasiku 0.0011. Preparing 1,000 / 10,000 / 100,000 terms: korasiku 1.9 / 16 / 235 ms, regex 0.3 / 2.7 / 153 ms, @stll 0.9 / 9 / 159 ms.
 
-The results differ by a few matches in places: `\b` knows only ASCII letters, @stll folds only ASCII capitals, and modern-ahocorasick takes its word edges from `Intl.Segmenter`. corassic's are the ones `test/slow.ts` holds it to.
+The results differ by a few matches in places: `\b` knows only ASCII letters, @stll folds only ASCII capitals, and modern-ahocorasick takes its word edges from `Intl.Segmenter`. korasiku's are the ones `test/slow.ts` holds it to.
 
 **We do not beat the big regular expression.** It is faster for 10 and 1,000 terms, and about equal from 10,000. Against the careful Unicode one we are equal at 1,000 terms and 2.6 to 3.5 times faster above. Against the pure JavaScript Aho–Corasick packages we are 1.5 to 17 times faster; the native @stll is from a little slower (10,000 terms is its closest) to 3 times faster.
 
-Japanese (5,870 city names in a novel of 320,000 characters, no word edges): @stll 4 ms, corassic 24, regex 31, modern-ahocorasick 138, all with the same 192 matches.
+Japanese (5,870 city names in a novel of 320,000 characters, no word edges): @stll 4 ms, korasiku 24, regex 31, modern-ahocorasick 138, all with the same 192 matches.
 
 ### Speed, with typos (one edit from 5 characters, two from 9)
 
-| Terms | Text | corassic | @stll/fuzzy-search | approx-string-match, term by term |
+| Terms | Text | korasiku | @stll/fuzzy-search | approx-string-match, term by term |
 |---|---|---|---|---|
 | 10 | book | **27** | 144 | 58 |
 | 1,000 | page (5 kB) | **1.1** | 100 | 45 |
@@ -111,13 +111,13 @@ Japanese (5,870 city names in a novel of 320,000 characters, no word edges): @st
 | 10,000 | 100 kB | **156** | 23,136 | 9,300 |
 | 10,000 | book | **1,427** | about 160,000, not run | about 65,000, not run |
 
-From 1,000 terms corassic is 40 to 60 times faster than the best other way, and 90 to 150 times faster than @stll/fuzzy-search. approx-string-match has neither whole words nor capitals, so it reports many more matches. corassic's time still grows with the list, because short terms have pieces of two or three letters.
+From 1,000 terms korasiku is 40 to 60 times faster than the best other way, and 90 to 150 times faster than @stll/fuzzy-search. approx-string-match has neither whole words nor capitals, so it reports many more matches. korasiku's time still grows with the list, because short terms have pieces of two or three letters.
 
 ### Right and wrong matches with typos
 
 Found, of misspelled terms of 5 characters or more, with one mistake (default `"auto"`):
 
-| Misspellings | Cases | corassic | @stll/fuzzy-search |
+| Misspellings | Cases | korasiku | @stll/fuzzy-search |
 |---|---|---|---|
 | Wikipedia's, made by people | 3,913 | 92.4% | 92.7% |
 | Planted in character names | 2,855 | 98% | not run |
@@ -136,7 +136,7 @@ Share of all reported matches that are exact, on clean text (everything that nee
 | 1,000 largest cities, in books | 1,000 | 18% | 62% | 100% |
 | 10,000 largest cities, in books | 10,000 | 14% | 50% | 98% |
 
-@stll/fuzzy-search, same rule: characters 83% (corassic 94%), 1,000 cities 16% (56%).
+@stll/fuzzy-search, same rule: characters 83% (korasiku 94%), 1,000 cities 16% (56%).
 
 **The rule.** `"auto"` is none below 5 characters, one from 5, two from 9, with `keepCapitals` on. The capital rule removes up to nine in ten of the wrong matches and costs no recall on these cases. No rule tried passes both bars for every list: one edit from 8 characters, capital kept, is right 97% of the time or more, but finds only two thirds of real misspellings. For long lists of short names (places), the caller should raise the limit. `edits` stays 0 by default.
 
@@ -144,11 +144,11 @@ Two changes came out of these measurements. Choosing exact matches first hid a m
 
 ### Size and memory
 
-corassic is 4.3 kB minified and gzipped (modern-ahocorasick with folding 20 kB, obscenity 16 kB, mark.js 6.2 kB, @monyone 1.1 kB).
+korasiku is 4.3 kB minified and gzipped (modern-ahocorasick with folding 20 kB, obscenity 16 kB, mark.js 6.2 kB, @monyone 1.1 kB).
 
 JavaScript heap kept by a prepared list, in MB, one process each. Native packages keep their memory outside the heap, and the process size was too unsteady on this computer to compare.
 
-| Terms | corassic | corassic with typos | regex, Unicode | modern-ahocorasick | @monyone | obscenity |
+| Terms | korasiku | korasiku with typos | regex, Unicode | modern-ahocorasick | @monyone | obscenity |
 |---|---|---|---|---|---|---|
 | 1,000 | 1.9 | 5.2 | 0.2 | 0.4 | 0.4 | 0.6 |
 | 10,000 | 4.9 | 18 | 1.8 | 2.4 | 3.3 | 5.3 |
@@ -175,6 +175,10 @@ JavaScript heap kept by a prepared list, in MB, one process each. Native package
 - No typos in Japanese were measured, and edits count UTF-16 units.
 - Planted mistakes are random letters, not keyboard slips. The wrong-match share counts spelling variants as wrong.
 - Moderation against disguises (leet, repeated letters) is not attempted; obscenity does that.
+
+### A mistake found after the trial
+
+With edits, a misspelled word before a punctuation mark is reported with the mark: `termFinder(["Elizabeth"], { edits: "auto" }).find("Elisabeth.")` gives `Elisabeth.` with 2 edits, and should give `Elisabeth` with 1. An exact match is right (`Elizabeth.` gives `Elizabeth`). Fix it first if the package is built, with a test for every punctuation mark, and measure the misspelled cases again.
 
 ### Next steps
 

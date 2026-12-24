@@ -2,7 +2,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { loadavg } from "node:os";
 import { books, cities, reseed, shuffle } from "./load.mjs";
-import { approxEach, corassic, stllFuzzy } from "./rivals.mjs";
+import { approxEach, korasiku, stllFuzzy } from "./rivals.mjs";
 
 const count = Number(process.argv[2] ?? 1000);
 const edits = (term) => {
@@ -23,7 +23,7 @@ const texts = {
   book: whole.slice(0, 700_000),
 };
 const packages = {
-  corassic: (t) => corassic(t, { edits }),
+  korasiku: (t) => korasiku(t, { edits }),
   "@stll/fuzzy-search": (t) => stllFuzzy(t, { edits }),
   // Parts of words only: it has no option for whole words or capitals.
   "approx-string-match, one term at a time": (t) => approxEach(t, { wholeWords: false, edits }),

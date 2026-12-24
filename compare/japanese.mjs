@@ -2,13 +2,13 @@
 import { writeFileSync } from "node:fs";
 import { loadavg } from "node:os";
 import { japaneseBook, japanesePlaces } from "./load.mjs";
-import { corassic, modern, regexPlain, stll } from "./rivals.mjs";
+import { korasiku, modern, regexPlain, stll } from "./rivals.mjs";
 
 const terms = japanesePlaces();
 const text = japaneseBook();
 const out = { terms: terms.length, characters: text.length, load: loadavg()[0], packages: {} };
 const options = { wholeWords: false };
-const packages = { corassic, regex: regexPlain, "modern-ahocorasick/text": modern, "@stll/aho-corasick": stll };
+const packages = { korasiku, regex: regexPlain, "modern-ahocorasick/text": modern, "@stll/aho-corasick": stll };
 const searches = Object.entries(packages).map(([name, make]) => [name, make(terms, options)]);
 const best = {};
 const found = {};
@@ -24,7 +24,7 @@ for (const [name] of searches) {
   out.packages[name] = {
     ms: +best[name].toFixed(2),
     matches: found[name].length,
-    same: found[name].join() === found.corassic.join(),
+    same: found[name].join() === found.korasiku.join(),
   };
 }
 writeFileSync(new URL("./results/japanese.json", import.meta.url), `${JSON.stringify(out, null, 1)}\n`);

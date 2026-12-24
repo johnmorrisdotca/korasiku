@@ -2,7 +2,7 @@
   "terms": 10000,
   "load": 32.45703125,
   "prepare": {
-    "corassic": 15.757125000000087,
+    "korasiku": 15.757125000000087,
     "regex (plain)": 2.653082999999924,
     "regex (Unicode)": 2.8489170000000286,
     "modern-ahocorasick/text": 62.98370799999975,
@@ -15,7 +15,7 @@
   },
   "search": {
     "sentence": {
-      "corassic": 0.0014029200000004493,
+      "korasiku": 0.0014029200000004493,
       "regex (plain)": 0.0011770849999993517,
       "regex (Unicode)": 0.001247294999998303,
       "modern-ahocorasick/text": 0.04411208500000157,
@@ -27,7 +27,7 @@
       "obscenity": 4.3008662499999994
     },
     "page": {
-      "corassic": 0.0750583000000006,
+      "korasiku": 0.0750583000000006,
       "regex (plain)": 0.0784853999999541,
       "regex (Unicode)": 0.22225625000000945,
       "modern-ahocorasick/text": 2.111833349999961,
@@ -39,7 +39,7 @@
       "obscenity": 41.37827295000007
     },
     "book": {
-      "corassic": 10.429791000002297,
+      "korasiku": 10.429791000002297,
       "regex (plain)": 11.533708000000843,
       "regex (Unicode)": 36.18962499999907,
       "modern-ahocorasick/text": 438.5373749999999,
@@ -51,7 +51,7 @@
       "obscenity": 4291.233958999999
     },
     "4 MB": {
-      "corassic": 60.6896659999984,
+      "korasiku": 60.6896659999984,
       "regex (plain)": 71.63074999999662,
       "regex (Unicode)": 205.87437499999942,
       "modern-ahocorasick/text": 3371.980832999998,
@@ -64,7 +64,7 @@
   },
   "same": {
     "sentence": {
-      "corassic": "same",
+      "korasiku": "same",
       "regex (plain)": "same",
       "regex (Unicode)": "same",
       "modern-ahocorasick/text": "same",
@@ -76,7 +76,7 @@
       "obscenity": "same"
     },
     "page": {
-      "corassic": "same",
+      "korasiku": "same",
       "regex (plain)": "same",
       "regex (Unicode)": "same",
       "modern-ahocorasick/text": "same",
@@ -88,7 +88,7 @@
       "obscenity": "same"
     },
     "book": {
-      "corassic": "same",
+      "korasiku": "same",
       "regex (plain)": "same",
       "regex (Unicode)": "same",
       "modern-ahocorasick/text": "342 against 343",
@@ -100,7 +100,7 @@
       "obscenity": "same"
     },
     "4 MB": {
-      "corassic": "same",
+      "korasiku": "same",
       "regex (plain)": "3250 against 3237",
       "regex (Unicode)": "same",
       "modern-ahocorasick/text": "3161 against 3237",

@@ -9,8 +9,8 @@ if (name) {
   const Modern = (await import("modern-ahocorasick")).default;
   const edits = (t) => (t.length >= 9 ? 2 : t.length >= 5 ? 1 : 0);
   const make = {
-    corassic: (t) => rivals.corassic(t, {}),
-    "corassic, edits": (t) => rivals.corassic(t, { edits }),
+    korasiku: (t) => rivals.korasiku(t, {}),
+    "korasiku, edits": (t) => rivals.korasiku(t, { edits }),
     "regex (Unicode)": rivals.regexUnicode,
     "modern-ahocorasick": (t) => {
       const m = new Modern(t);
@@ -41,13 +41,13 @@ if (name) {
 } else {
   const out = {};
   const names = [
-    "corassic",
+    "korasiku",
     "regex (Unicode)",
     "modern-ahocorasick",
     "@stll/aho-corasick",
     "@monyone/aho-corasick",
     "obscenity",
-    "corassic, edits",
+    "korasiku, edits",
     "@stll/fuzzy-search",
   ];
   for (const n of [1000, 10000, 100000]) {

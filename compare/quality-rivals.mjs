@@ -4,13 +4,13 @@ import { writeFileSync } from "node:fs";
 import { FuzzySearch } from "@stll/fuzzy-search";
 import { termFinder } from "../dist/index.js";
 import { book, characters, cities, misspellings } from "./load.mjs";
-import { corassic, stllFuzzy } from "./rivals.mjs";
+import { korasiku, stllFuzzy } from "./rivals.mjs";
 
 const edits = (term) => {
   const n = term.replace(/\s/g, "").length;
   return n >= 9 ? 2 : n >= 5 ? 1 : 0;
 };
-const packages = { corassic, "@stll/fuzzy-search": stllFuzzy };
+const packages = { korasiku, "@stll/fuzzy-search": stllFuzzy };
 const out = { real: {}, clean: {} };
 
 const pairs = misspellings();
@@ -32,7 +32,7 @@ const stll = new FuzzySearch(terms.map(distance), {
   wholeWords: true,
 });
 const searches = {
-  corassic: () =>
+  korasiku: () =>
     termFinder(terms, { edits })
       .find(text)
       .map((m) => [`${m.start},${m.end}`, m.term]),
@@ -57,7 +57,7 @@ for (const [label, terms] of [
   out.clean[label] = {};
   for (const [name, make] of Object.entries(packages)) {
     // Without edits the two agree on what is exact, so what is left over came from edits.
-    const exact = new Set(corassic(terms, { ignoreAccents: true })(sample).map(String));
+    const exact = new Set(korasiku(terms, { ignoreAccents: true })(sample).map(String));
     const found = make(terms, { edits, ignoreAccents: true })(sample);
     const right = found.filter((m) => exact.has(String(m))).length;
     out.clean[label][name] = {

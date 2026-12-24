@@ -1,6 +1,6 @@
 {
   "real": {
-    "corassic": {
+    "korasiku": {
       "found": 3616,
       "of": 4052,
       "long": [3616, 3913]
@@ -13,7 +13,7 @@
   },
   "clean": {
     "characters": {
-      "corassic": {
+      "korasiku": {
         "matches": 5449,
         "exact": 5102,
         "wrong": 347,
@@ -27,7 +27,7 @@
       }
     },
     "1,000 largest cities": {
-      "corassic": {
+      "korasiku": {
         "matches": 417,
         "exact": 232,
         "wrong": 185,

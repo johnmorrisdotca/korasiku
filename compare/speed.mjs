@@ -7,7 +7,7 @@ import Modern from "modern-ahocorasick";
 import FastModern from "modern-ahocorasick/fast";
 import { parseRawPattern, RegExpMatcher, toAsciiLowerCaseTransformer } from "obscenity";
 import { books, cities, reseed, shuffle } from "./load.mjs";
-import { ahocorasick, corassic, modern, monyone, regexPlain, regexUnicode, stll } from "./rivals.mjs";
+import { ahocorasick, korasiku, modern, monyone, regexPlain, regexUnicode, stll } from "./rivals.mjs";
 
 const count = Number(process.argv[2] ?? 1000);
 
@@ -36,7 +36,7 @@ const lowered = (Class) => (terms) => {
 };
 
 const packages = {
-  corassic: (t) => corassic(t, {}),
+  korasiku: (t) => korasiku(t, {}),
   "regex (plain)": regexPlain,
   "regex (Unicode)": regexUnicode,
   "modern-ahocorasick/text": modern,
@@ -105,7 +105,7 @@ const rate = {};
 for (const [label, text] of Object.entries(texts)) {
   results.search[label] = {};
   results.same[label] = {};
-  const want = JSON.stringify(searches.corassic(text));
+  const want = JSON.stringify(searches.korasiku(text));
   const dropped = new Set();
   for (const name of Object.keys(searches)) {
     const expected = (rate[name] ?? 0) * text.length;

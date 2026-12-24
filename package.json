@@ -1,5 +1,5 @@
 {
-  "name": "@johnmorrisdotca/corassic",
+  "name": "@johnmorrisdotca/korasiku",
   "version": "0.0.0",
   "private": true,
   "description": "Find where any of thousands of terms appear in a text, also when misspelled.",

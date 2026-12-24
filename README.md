@@ -1,13 +1,13 @@
-# corassic
+# Korasiku コラシク
 
 Finds every place where any of thousands of names or terms appears in a text, also when a term is misspelled: for highlighting, linking, tagging and moderation.
 
-The name honours Margaret Corasick, who published the Aho–Corasick method of searching for many words at once with Alfred Aho in 1975, with a bit of Jurassic. She has nothing to do with this package. It is a working name, and nothing is published.
+The name is Corasick as Japanese says it, コラシック, cut a little short. Margaret Corasick and Alfred Aho published the Aho–Corasick method of searching for many words at once in 1975. She has nothing to do with this package. Nothing is published yet.
 
 ## Example
 
 ```ts
-import { findTerms, termFinder } from "@johnmorrisdotca/corassic";
+import { findTerms, termFinder } from "@johnmorrisdotca/korasiku";
 
 findTerms("Die Straße nach New\nYork", ["strasse", "new york"]);
 // [ { term: "strasse", index: 0, start: 4, end: 10, edits: 0 },

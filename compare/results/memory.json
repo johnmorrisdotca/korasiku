@@ -1,6 +1,6 @@
 {
   "1000": {
-    "corassic": {
+    "korasiku": {
       "js": 1946472,
       "rss": 884736
     },
@@ -24,7 +24,7 @@
       "js": 595656,
       "rss": 1441792
     },
-    "corassic, edits": {
+    "korasiku, edits": {
       "js": 5229532,
       "rss": 2686976
     },
@@ -34,7 +34,7 @@
     }
   },
   "10000": {
-    "corassic": {
+    "korasiku": {
       "js": 4904030,
       "rss": 7241728
     },
@@ -58,7 +58,7 @@
       "js": 5295560,
       "rss": 3915776
     },
-    "corassic, edits": {
+    "korasiku, edits": {
       "js": 18105844,
       "rss": 8192000
     },
@@ -68,7 +68,7 @@
     }
   },
   "100000": {
-    "corassic": {
+    "korasiku": {
       "js": 26026244,
       "rss": 30212096
     },
@@ -92,7 +92,7 @@
       "js": 54276544,
       "rss": 26787840
     },
-    "corassic, edits": {
+    "korasiku, edits": {
       "js": 116037894,
       "rss": 60981248
     },

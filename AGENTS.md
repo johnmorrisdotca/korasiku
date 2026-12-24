@@ -1,12 +1,12 @@
-# corassic
+# korasiku
 
 ## Facts
 
 |                           |                                                                        |
 | ------------------------- | ---------------------------------------------------------------------- |
-| Package                   | `@johnmorrisdotca/corassic` (private until a release is decided)       |
+| Package                   | `@johnmorrisdotca/korasiku` (private until a release is decided)       |
 | Board                     | `modules`                                                              |
-| Title prefix and `--area` | `corassic`                                                             |
+| Title prefix and `--area` | `korasiku`                                                             |
 | Ports                     | 9275 to 9299: 9275 the demo, 9276 the tests, 9277 and up for worktrees |
 | Checks                    | `pnpm check`                                                           |
 

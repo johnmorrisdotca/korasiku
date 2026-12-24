@@ -2,50 +2,50 @@
  "terms": 1000,
  "load": 36.40673828125,
  "prepare": {
-  "corassic": 11.678083999999899,
+  "korasiku": 11.678083999999899,
   "@stll/fuzzy-search": 0.9492089999998825,
   "approx-string-match, one term at a time": 2.3337079999998878
  },
  "search": {
   "sentence": {
-   "corassic": 0.15912500000013097,
+   "korasiku": 0.15912500000013097,
    "@stll/fuzzy-search": 2.6588749999998527,
    "approx-string-match, one term at a time": 2.715750000000071
   },
   "page": {
-   "corassic": 1.1492079999998168,
+   "korasiku": 1.1492079999998168,
    "@stll/fuzzy-search": 100.41462499999989,
    "approx-string-match, one term at a time": 44.95833399999992
   },
   "100 kB": {
-   "corassic": 15.419625000000451,
+   "korasiku": 15.419625000000451,
    "@stll/fuzzy-search": 1958.458458,
    "approx-string-match, one term at a time": 882.2609160000002
   },
   "book": {
-   "corassic": 109.94691600000078,
+   "korasiku": 109.94691600000078,
    "@stll/fuzzy-search": 13669.054666,
    "approx-string-match, one term at a time": 6217.692958
   }
  },
  "found": {
   "sentence": {
-   "corassic": 1,
+   "korasiku": 1,
    "@stll/fuzzy-search": 1,
    "approx-string-match, one term at a time": 1
   },
   "page": {
-   "corassic": 0,
+   "korasiku": 0,
    "@stll/fuzzy-search": 2,
    "approx-string-match, one term at a time": 30
   },
   "100 kB": {
-   "corassic": 14,
+   "korasiku": 14,
    "@stll/fuzzy-search": 26,
    "approx-string-match, one term at a time": 468
   },
   "book": {
-   "corassic": 65,
+   "korasiku": 65,
    "@stll/fuzzy-search": 208,
    "approx-string-match, one term at a time": 3214
   }

@@ -146,7 +146,7 @@ export function approxEach(terms, { wholeWords = true, edits = 0 } = {}) {
   };
 }
 
-export function corassic(terms, options) {
+export function korasiku(terms, options) {
   const finder = termFinder(terms, options);
   return (text) => finder.find(text).map((m) => [m.start, m.end]);
 }
@@ -154,7 +154,7 @@ export function corassic(terms, options) {
 const require = createRequire(import.meta.url);
 
 export const rivals = {
-  corassic,
+  korasiku,
   "regex (plain)": regexPlain,
   "regex (Unicode)": regexUnicode,
   "modern-ahocorasick": modern,
