@@ -78,7 +78,9 @@ function typo(word) {
           : kind === 2
             ? word.slice(0, i) + c + word.slice(i + 1)
             : word.slice(0, i) + (word[i + 1] ?? "") + word[i] + word.slice(i + 2);
-    if (made.toLowerCase() !== word.toLowerCase() && made.trim() === made) return made;
+    // Somebody typing a name holds Shift for its first letter, whatever letter it turns out to be.
+    const typed = /^[A-Z]/.test(word) ? made.charAt(0).toUpperCase() + made.slice(1) : made;
+    if (typed.toLowerCase() !== word.toLowerCase() && typed.trim() === typed) return typed;
   }
 }
 
