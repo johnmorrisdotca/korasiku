@@ -320,6 +320,9 @@ export function termFinder(terms: readonly string[], options: FindOptions = {}):
     return found;
   };
 
+  // More than the length of any term with its edits.
+  const span = Math.max(4096, 2 * longest);
+
   /** Occurrences with edits: only near a piece of a term that is in the text unchanged. */
   const nearMatches = (text: string, pieceTrie: Trie, candidates: Candidate[]): void => {
     const source = foldText(text, fold);
@@ -334,10 +337,18 @@ export function termFinder(terms: readonly string[], options: FindOptions = {}):
       for (let i = Math.max(0, low); i <= high && i <= length; i++) if (edges[i] === 1) return true;
       return false;
     };
-    // One check for each term and start.
-    const checked = new Set<number>();
+    // One check for each term and start. A start can only come up again while the scan is still near it, so
+    // two windows of starts are enough, however long the text is.
+    let checked = new Set<number>();
+    let older = new Set<number>();
+    let turn = span;
     const size = list.length;
     scan(pieceTrie, units, length, (piece, at) => {
+      if (at >= turn) {
+        older = at >= turn + span ? new Set() : checked;
+        checked = new Set();
+        turn = at + span;
+      }
       for (const { term, offset } of pieceOwners[piece] as Piece[]) {
         const k = limits[term] as number;
         const expected = at - offset;
@@ -347,7 +358,7 @@ export function termFinder(terms: readonly string[], options: FindOptions = {}):
         for (let from = Math.max(0, expected - k); from <= expected + k && from < length; from++) {
           if (edges[from] === 0 || units[from] === 32) continue;
           const key = from * size + term;
-          if (checked.has(key)) continue;
+          if (checked.has(key) || older.has(key)) continue;
           checked.add(key);
           verify(folded[term] as string, source, from, k, (to, d) => {
             if (d > 0 && units[to - 1] !== 32 && edges[to] === 1) {

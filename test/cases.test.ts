@@ -29,3 +29,10 @@ describe("the finder", () => {
     expect(findTerms("cat", [])).toEqual([]);
   });
 });
+
+describe("a long text", () => {
+  it("finds the same misspelling every time, across many thousands of characters", () => {
+    const found = findTerms("Elizabteh walked. ".repeat(2000), ["Elizabeth"], { edits: 2 });
+    expect(found).toHaveLength(2000);
+  });
+});
