@@ -1,0 +1,10 @@
+node_modules/
+.pnpm-store/
+.env*
+!.env.example
+coverage/
+dist/
+compare/node_modules/
+compare/data/
+*.tgz
+.DS_Store

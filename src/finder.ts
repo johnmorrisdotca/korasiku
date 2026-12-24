@@ -1,0 +1,265 @@
+import { isWordEdge } from "./boundary.js";
+import { type Folded, type FoldOptions, foldTerm, foldText } from "./fold.js";
+import { buildTrie, scan, type Trie } from "./trie.js";
+
+/** One place in a text where a term appears. */
+export interface TermMatch {
+  /** The term as given in the list. */
+  term: string;
+  /** Its position in the list. */
+  index: number;
+  /** Where the match starts in the text, as `String.prototype.slice` counts. */
+  start: number;
+  /** Where the match ends: the text of the match is `text.slice(start, end)`. */
+  end: number;
+  /** How many characters were added, removed, replaced or swapped with a neighbour. 0 is exact. */
+  edits: number;
+}
+
+/** How terms are compared with the text. */
+export interface FindOptions {
+  /** Match only whole words. Text in Japanese, Chinese or Thai needs no spaces around a match. Default `true`. */
+  wholeWords?: boolean;
+  /** Treat capital and small letters as the same. Default `true`. */
+  ignoreCase?: boolean;
+  /** Treat letters with and without accents as the same. Default `false`. */
+  ignoreAccents?: boolean;
+  /** Also match a term followed by the English plural endings. Default `false`. */
+  plurals?: boolean;
+  /** `"longest"` gives matches that do not overlap, exact ones first, then the earliest and longest. `"all"` gives every match. Default `"longest"`. */
+  overlap?: "longest" | "all";
+  /**
+   * How many typing mistakes a match may have: a number, `"auto"` (none below 5 characters, one below 9,
+   * two from 9), or a function of the term. Never half the term or more. Default 0.
+   */
+  edits?: number | "auto" | ((term: string) => number);
+}
+
+/** A list of terms made ready for searching many texts. */
+export interface TermFinder {
+  /**
+   * Finds the terms in a text, in the order in which they appear.
+   *
+   * @example
+   * termFinder(["New York"]).find("new\nyork!") // [{ term: "New York", index: 0, start: 0, end: 8, edits: 0 }]
+   */
+  find(text: string): TermMatch[];
+}
+
+interface Candidate {
+  term: number;
+  from: number;
+  to: number;
+  edits: number;
+}
+
+/** A part of a term that must be in the text, unchanged, near any match of that term. */
+interface Piece {
+  term: number;
+  offset: number;
+}
+
+const autoEdits = (length: number): number => (length < 5 ? 0 : length < 9 ? 1 : 2);
+
+function allowed(option: NonNullable<FindOptions["edits"]>, term: string, folded: string): number {
+  const wanted =
+    typeof option === "number" ? option : option === "auto" ? autoEdits(folded.replaceAll(" ", "").length) : option(term);
+  return Math.max(0, Math.min(Math.floor(wanted), Math.ceil(folded.length / 2) - 1));
+}
+
+function plural(folded: string): string[] {
+  if (!/[a-z]$/.test(folded)) return [];
+  const forms = [`${folded}s`, `${folded}es`];
+  if (/[^aeiou]y$/.test(folded)) forms.push(`${folded.slice(0, -1)}ies`);
+  return forms;
+}
+
+/** The pieces of a term: one more than its edits, and the same with a letter swapped across a cut. */
+function pieces(folded: string, k: number, add: (piece: string, offset: number) => void): void {
+  const cuts: number[] = [];
+  for (let i = 0; i <= k + 1; i++) cuts.push(Math.round((i * folded.length) / (k + 1)));
+  for (let i = 0; i <= k; i++) {
+    const from = cuts[i] as number;
+    const to = cuts[i + 1] as number;
+    const own = folded.slice(from, to);
+    const left = i > 0 ? (folded[from - 1] as string) : "";
+    const right = i < k ? (folded[to] as string) : "";
+    const forms = new Set([own]);
+    if (left) forms.add(left + own.slice(1));
+    if (right) forms.add(own.slice(0, -1) + right);
+    if (left && right && own.length > 1) forms.add(left + own.slice(1, -1) + right);
+    for (const form of forms) add(form, from);
+  }
+}
+
+// Rows of the edit table, kept between calls so that a check allocates nothing.
+let rows: Int32Array[] = [new Int32Array(128), new Int32Array(128), new Int32Array(128)];
+
+/** Compares a term with the text from `from`, and calls `found` for every end within `k` edits. */
+function verify(term: string, text: Folded, from: number, k: number, found: (to: number, edits: number) => void): void {
+  const m = term.length;
+  const width = Math.min(m + k, text.length - from);
+  if (width < m - k) return;
+  if ((rows[0] as Int32Array).length <= width + 1) {
+    rows = [new Int32Array(width * 2), new Int32Array(width * 2), new Int32Array(width * 2)];
+  }
+  let [two, one, row] = rows as [Int32Array, Int32Array, Int32Array];
+  const units = text.units;
+  const big = k + 1;
+  for (let j = 0; j <= width; j++) one[j] = j <= k ? j : big;
+  for (let i = 1; i <= m; i++) {
+    const c = term.charCodeAt(i - 1);
+    const low = Math.max(1, i - k);
+    const high = Math.min(width, i + k);
+    row[low - 1] = low === 1 && i <= k ? i : big;
+    let best = row[low - 1] as number;
+    for (let j = low; j <= high; j++) {
+      const t = units[from + j - 1] as number;
+      let d = (one[j - 1] as number) + (c === t ? 0 : 1);
+      const up = (j < i + k ? (one[j] as number) : big) + 1;
+      const side = (row[j - 1] as number) + 1;
+      if (up < d) d = up;
+      if (side < d) d = side;
+      if (i > 1 && j > 1 && c === units[from + j - 2] && term.charCodeAt(i - 2) === t) {
+        const swapped = (two[j - 2] as number) + 1;
+        if (swapped < d) d = swapped;
+      }
+      row[j] = d;
+      if (d < best) best = d;
+    }
+    if (high < width) row[high + 1] = big;
+    if (best > k) return;
+    const free = two;
+    two = one;
+    one = row;
+    row = free;
+  }
+  for (let j = Math.max(1, m - k); j <= width; j++) {
+    const d = one[j] as number;
+    if (d <= k) found(from + j, d);
+  }
+}
+
+/** Keeps the best matches that do not overlap: fewest edits, then earliest, then longest. */
+function resolve(candidates: Candidate[], all: boolean): Candidate[] {
+  candidates.sort((a, b) => a.edits - b.edits || a.from - b.from || b.to - a.to || a.term - b.term);
+  const kept: Candidate[] = [];
+  // Accepted matches by start, to find a neighbour quickly. In "all" mode, one list for each term.
+  const taken = new Map<number, Candidate[]>();
+  for (const c of candidates) {
+    const key = all ? c.term : 0;
+    let list = taken.get(key);
+    if (!list) taken.set(key, (list = []));
+    let low = 0;
+    let high = list.length;
+    while (low < high) {
+      const middle = (low + high) >> 1;
+      if ((list[middle] as Candidate).from <= c.from) low = middle + 1;
+      else high = middle;
+    }
+    const before = list[low - 1];
+    const after = list[low];
+    const overlaps = (before !== undefined && before.to > c.from) || (after !== undefined && after.from < c.to);
+    if (overlaps && !(all && c.edits === 0)) continue;
+    list.splice(low, 0, c);
+    kept.push(c);
+  }
+  return kept.sort((a, b) => a.from - b.from || b.to - a.to || a.term - b.term);
+}
+
+/**
+ * Makes a list of terms ready, to search as many texts as you like.
+ *
+ * @example
+ * const finder = termFinder(["Elizabeth", "Darcy"], { edits: "auto" });
+ * finder.find("Mr. Darcey bowed.") // [{ term: "Darcy", index: 1, start: 4, end: 10, edits: 1 }]
+ */
+export function termFinder(terms: readonly string[], options: FindOptions = {}): TermFinder {
+  const list = [...terms];
+  const fold: FoldOptions = { ignoreCase: options.ignoreCase ?? true, ignoreAccents: options.ignoreAccents ?? false };
+  const wholeWords = options.wholeWords ?? true;
+  const all = options.overlap === "all";
+  const edits = options.edits ?? 0;
+
+  const folded = list.map((term) => foldTerm(term, fold));
+  const limits = new Int32Array(list.length);
+  // The first term with a given folded form is the one reported.
+  const exact = new Map<string, number>();
+  for (let i = 0; i < list.length; i++) {
+    const form = folded[i] as string;
+    if (form && !exact.has(form)) exact.set(form, i);
+  }
+  const partial = new Map<string, Piece[]>();
+  for (const [form, i] of exact) {
+    const k = allowed(edits, list[i] as string, form);
+    limits[i] = k;
+    if (k === 0) continue;
+    pieces(form, k, (piece, offset) => {
+      let at = partial.get(piece);
+      if (!at) partial.set(piece, (at = []));
+      at.push({ term: i, offset });
+    });
+  }
+  if (options.plurals) {
+    for (const [form, i] of [...exact]) for (const more of plural(form)) if (!exact.has(more)) exact.set(more, i);
+  }
+  const patterns = [...exact.keys()].sort();
+  const owners = Int32Array.from(patterns, (p) => exact.get(p) as number);
+  const trie = buildTrie(patterns);
+  const pieceList = [...partial.keys()].sort();
+  const pieceTrie: Trie | undefined = pieceList.length > 0 ? buildTrie(pieceList) : undefined;
+  const pieceOwners = pieceList.map((p) => partial.get(p) as Piece[]);
+
+  return {
+    find(text: string): TermMatch[] {
+      const source = foldText(text, fold);
+      const { units, length, starts } = source;
+      const edge = (i: number): boolean => {
+        const offset = starts[i] as number;
+        return offset >= 0 && (!wholeWords || isWordEdge(text, offset));
+      };
+      const candidates: Candidate[] = [];
+      scan(trie, units, length, (pattern, from, to) => {
+        if (edge(from) && edge(to)) candidates.push({ term: owners[pattern] as number, from, to, edits: 0 });
+      });
+      if (pieceTrie) {
+        // One check for each term and start, and one result for each term, start and end.
+        const checked = new Set<number>();
+        const size = list.length;
+        scan(pieceTrie, units, length, (piece, at) => {
+          for (const { term, offset } of pieceOwners[piece] as Piece[]) {
+            const k = limits[term] as number;
+            const expected = at - offset;
+            for (let from = Math.max(0, expected - k); from <= expected + k && from < length; from++) {
+              if (units[from] === 32 || !edge(from)) continue;
+              const key = from * size + term;
+              if (checked.has(key)) continue;
+              checked.add(key);
+              verify(folded[term] as string, source, from, k, (to, d) => {
+                if (d > 0 && units[to - 1] !== 32 && edge(to)) candidates.push({ term, from, to, edits: d });
+              });
+            }
+          }
+        });
+      }
+      return resolve(candidates, all).map((c) => ({
+        term: list[c.term] as string,
+        index: c.term,
+        start: starts[c.from] as number,
+        end: starts[c.to] as number,
+        edits: c.edits,
+      }));
+    },
+  };
+}
+
+/**
+ * Finds every place in a text where one of the terms appears. To search many texts for the same terms,
+ * use {@link termFinder}.
+ *
+ * @example
+ * findTerms("Straße in İstanbul", ["strasse"]) // [{ term: "strasse", index: 0, start: 0, end: 6, edits: 0 }]
+ */
+export function findTerms(text: string, terms: readonly string[], options?: FindOptions): TermMatch[] {
+  return termFinder(terms, options).find(text);
+}

@@ -1,0 +1,70 @@
+// The obvious way, to hold the library to: every stretch of characters against every term.
+// It shares the folding and the word edges with the library, which have tests of their own.
+import { isWordEdge } from "../src/boundary.js";
+import { foldTerm, foldText } from "../src/fold.js";
+import type { FindOptions, TermMatch } from "../src/index.js";
+
+/** Edit distance with swaps of neighbours, by the whole table. */
+export function osa(a: string, b: string): number {
+  const d = Array.from({ length: a.length + 1 }, (_, i) => Array.from({ length: b.length + 1 }, (_, j) => i || j));
+  for (let i = 1; i <= a.length; i++) {
+    for (let j = 1; j <= b.length; j++) {
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+    }
+  }
+  return d[a.length][b.length];
+}
+
+export function slowFind(text: string, terms: readonly string[], options: FindOptions = {}): TermMatch[] {
+  const fold = { ignoreCase: options.ignoreCase ?? true, ignoreAccents: options.ignoreAccents ?? false };
+  const wholeWords = options.wholeWords ?? true;
+  const all = options.overlap === "all";
+  const { units, length, starts } = foldText(text, fold);
+  const folded = String.fromCharCode(...units.subarray(0, length));
+  const forms = terms.map((t) => foldTerm(t, fold));
+  const edge = (i: number) => starts[i] >= 0 && (!wholeWords || isWordEdge(text, starts[i]));
+
+  const owner = new Map<string, number>();
+  forms.forEach((f, i) => {
+    if (f && !owner.has(f)) owner.set(f, i);
+  });
+  const own = [...owner];
+  if (options.plurals) {
+    for (const [f, i] of own) {
+      if (!/[a-z]$/.test(f)) continue;
+      const more = [`${f}s`, `${f}es`, ...(/[^aeiou]y$/.test(f) ? [`${f.slice(0, -1)}ies`] : [])];
+      for (const m of more) if (!owner.has(m)) owner.set(m, i);
+    }
+  }
+
+  const found: { term: number; from: number; to: number; edits: number }[] = [];
+  for (let from = 0; from < length; from++) {
+    if (!edge(from)) continue;
+    for (let to = from + 1; to <= length; to++) {
+      if (!edge(to)) continue;
+      const part = folded.slice(from, to);
+      const exact = owner.get(part);
+      if (exact !== undefined) found.push({ term: exact, from, to, edits: 0 });
+      if (part[0] === " " || part.at(-1) === " ") continue;
+      for (const [form, i] of own) {
+        const option = options.edits ?? 0;
+        const n = form.replaceAll(" ", "").length;
+        const wanted = typeof option === "number" ? option : option === "auto" ? (n < 5 ? 0 : n < 9 ? 1 : 2) : option(terms[i]);
+        const k = Math.max(0, Math.min(Math.floor(wanted), Math.ceil(form.length / 2) - 1));
+        if (k === 0 || Math.abs(part.length - form.length) > k) continue;
+        const d = osa(form, part);
+        if (d > 0 && d <= k) found.push({ term: i, from, to, edits: d });
+      }
+    }
+  }
+  found.sort((a, b) => a.edits - b.edits || a.from - b.from || b.to - a.to || a.term - b.term);
+  const kept: typeof found = [];
+  for (const c of found) {
+    const clash = kept.some((o) => (!all || o.term === c.term) && o.from < c.to && c.from < o.to);
+    if (!clash || (all && c.edits === 0)) kept.push(c);
+  }
+  return kept
+    .sort((a, b) => a.from - b.from || b.to - a.to || a.term - b.term)
+    .map((c) => ({ term: terms[c.term], index: c.term, start: starts[c.from], end: starts[c.to], edits: c.edits }));
+}
