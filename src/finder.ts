@@ -324,9 +324,15 @@ export function termFinder(terms: readonly string[], options: FindOptions = {}):
   const nearMatches = (text: string, pieceTrie: Trie, candidates: Candidate[]): void => {
     const source = foldText(text, fold);
     const { units, length, starts } = source;
-    const edge = (i: number): boolean => {
+    // Where a match may begin or end, worked out once: many pieces are found near the same places.
+    const edges = new Uint8Array(length + 1);
+    for (let i = 0; i <= length; i++) {
       const offset = starts[i] as number;
-      return offset >= 0 && (!wholeWords || isWordEdge(text, offset));
+      if (offset >= 0 && (!wholeWords || isWordEdge(text, offset))) edges[i] = 1;
+    }
+    const anyEdge = (low: number, high: number): boolean => {
+      for (let i = Math.max(0, low); i <= high && i <= length; i++) if (edges[i] === 1) return true;
+      return false;
     };
     // One check for each term and start.
     const checked = new Set<number>();
@@ -335,13 +341,16 @@ export function termFinder(terms: readonly string[], options: FindOptions = {}):
       for (const { term, offset } of pieceOwners[piece] as Piece[]) {
         const k = limits[term] as number;
         const expected = at - offset;
+        const stop = expected + (folded[term] as string).length;
+        // Without somewhere for the match to begin and to end there is nothing to check.
+        if (!anyEdge(expected - k, expected + k) || !anyEdge(stop - 2 * k, stop + 2 * k)) continue;
         for (let from = Math.max(0, expected - k); from <= expected + k && from < length; from++) {
-          if (units[from] === 32 || !edge(from)) continue;
+          if (edges[from] === 0 || units[from] === 32) continue;
           const key = from * size + term;
           if (checked.has(key)) continue;
           checked.add(key);
           verify(folded[term] as string, source, from, k, (to, d) => {
-            if (d > 0 && units[to - 1] !== 32 && edge(to)) {
+            if (d > 0 && units[to - 1] !== 32 && edges[to] === 1) {
               candidates.push({ term, from: starts[from] as number, to: starts[to] as number, edits: d });
             }
           });
