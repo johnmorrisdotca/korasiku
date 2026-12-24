@@ -7,7 +7,8 @@ const random = (n: number) => {
   seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
   return Math.floor((seed / 2 ** 32) * n);
 };
-const word = (letters: string[], max: number) => Array.from({ length: 1 + random(max) }, () => letters[random(letters.length)]).join("");
+const word = (letters: string[], max: number) =>
+  Array.from({ length: 1 + random(max) }, () => letters[random(letters.length)]).join("");
 
 const alphabets: Record<string, string[]> = {
   small: ["a", "b", "c", " "],
@@ -23,13 +24,22 @@ describe("the same matches as the obvious way", () => {
           it(`${name}, wholeWords ${wholeWords}, ${overlap}, edits ${edits}`, () => {
             seed = 7;
             for (let run = 0; run < 250; run++) {
-              const options: FindOptions = { wholeWords, overlap, edits, plurals: run % 2 === 0, ignoreAccents: run % 3 === 0, ignoreCase: run % 5 !== 0 };
+              const options: FindOptions = {
+                wholeWords,
+                overlap,
+                edits,
+                plurals: run % 2 === 0,
+                ignoreAccents: run % 3 === 0,
+                ignoreCase: run % 5 !== 0,
+              };
               const long = edits === 0 ? 4 : 11;
               const terms = Array.from({ length: 1 + random(6) }, () => word(letters, long));
               let text = word(letters, 30);
               // Some terms in the text, as they are and with a letter lost, so that there is something to find.
               for (const t of terms) if (random(2)) text += ` ${random(2) ? t : t.slice(0, -1)}${word(letters, 4)}`;
-              expect(findTerms(text, terms, options), JSON.stringify({ text, terms, options })).toEqual(slowFind(text, terms, options));
+              expect(findTerms(text, terms, options), JSON.stringify({ text, terms, options })).toEqual(
+                slowFind(text, terms, options),
+              );
             }
           });
         }

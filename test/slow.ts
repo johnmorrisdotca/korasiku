@@ -10,7 +10,8 @@ export function osa(a: string, b: string): number {
   for (let i = 1; i <= a.length; i++) {
     for (let j = 1; j <= b.length; j++) {
       d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
-      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1])
+        d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
     }
   }
   return d[a.length][b.length];
@@ -50,7 +51,8 @@ export function slowFind(text: string, terms: readonly string[], options: FindOp
       for (const [form, i] of own) {
         const option = options.edits ?? 0;
         const n = form.replaceAll(" ", "").length;
-        const wanted = typeof option === "number" ? option : option === "auto" ? (n < 5 ? 0 : n < 9 ? 1 : 2) : option(terms[i]);
+        const wanted =
+          typeof option === "number" ? option : option === "auto" ? (n < 5 ? 0 : n < 9 ? 1 : 2) : option(terms[i]);
         const k = Math.max(0, Math.min(Math.floor(wanted), Math.ceil(form.length / 2) - 1));
         if (k === 0 || Math.abs(part.length - form.length) > k) continue;
         const d = osa(form, part);
