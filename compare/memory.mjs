@@ -40,12 +40,23 @@ if (name) {
   if (!search) process.exit(1);
 } else {
   const out = {};
-  const names = ["corassic", "regex (Unicode)", "modern-ahocorasick", "@stll/aho-corasick", "@monyone/aho-corasick", "obscenity", "corassic, edits", "@stll/fuzzy-search"];
+  const names = [
+    "corassic",
+    "regex (Unicode)",
+    "modern-ahocorasick",
+    "@stll/aho-corasick",
+    "@monyone/aho-corasick",
+    "obscenity",
+    "corassic, edits",
+    "@stll/fuzzy-search",
+  ];
   for (const n of [1000, 10000, 100000]) {
     out[n] = {};
     for (const p of names) {
       try {
-        const line = execFileSync(process.execPath, ["--expose-gc", new URL(import.meta.url).pathname, String(n), p], { timeout: 120_000 });
+        const line = execFileSync(process.execPath, ["--expose-gc", new URL(import.meta.url).pathname, String(n), p], {
+          timeout: 120_000,
+        });
         out[n][p] = JSON.parse(line.toString());
       } catch (error) {
         out[n][p] = { error: error.message.slice(0, 100) };

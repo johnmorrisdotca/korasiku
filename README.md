@@ -20,15 +20,15 @@ finder.find("Mr. Darcey bowed."); // [ { term: "Darcy", index: 1, start: 4, end:
 
 `start` and `end` are offsets into the text as given: `text.slice(start, end)` is the match.
 
-| Option | Default | What it does |
-|---|---|---|
-| `wholeWords` | `true` | Only whole words. Japanese, Chinese and Thai need no spaces around a match; a katakana term is not found inside a longer katakana word. |
-| `ignoreCase` | `true` | Capital and small letters are the same, also `ß` and `ss`. |
-| `ignoreAccents` | `false` | `Zurich` finds `Zürich`. |
-| `plurals` | `false` | Also the term with `s`, `es` or `ies` (English). |
-| `overlap` | `"longest"` | Matches that do not overlap, or `"all"`. |
-| `edits` | `0` | Typing mistakes allowed: a number, a function of the term, or `"auto"` (none below 5 characters, one from 5, two from 9). |
-| `keepCapitals` | `true` | With edits, a term that starts with a capital does not match a word that starts with a small letter. |
+| Option          | Default     | What it does                                                                                                                            |
+| --------------- | ----------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `wholeWords`    | `true`      | Only whole words. Japanese, Chinese and Thai need no spaces around a match; a katakana term is not found inside a longer katakana word. |
+| `ignoreCase`    | `true`      | Capital and small letters are the same, also `ß` and `ss`.                                                                              |
+| `ignoreAccents` | `false`     | `Zurich` finds `Zürich`.                                                                                                                |
+| `plurals`       | `false`     | Also the term with `s`, `es` or `ies` (English).                                                                                        |
+| `overlap`       | `"longest"` | Matches that do not overlap, or `"all"`.                                                                                                |
+| `edits`         | `0`         | Typing mistakes allowed: a number, a function of the term, or `"auto"` (none below 5 characters, one from 5, two from 9).               |
+| `keepCapitals`  | `true`      | With edits, a term that starts with a capital does not match a word that starts with a small letter.                                    |
 
 Any run of spaces or line breaks matches a space in a term, and curly apostrophes match straight ones.
 

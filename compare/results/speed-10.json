@@ -1,118 +1,118 @@
 {
- "terms": 10,
- "load": 34.09716796875,
- "prepare": {
-  "corassic": 0.06899999999995998,
-  "regex (plain)": 0.003375000000005457,
-  "regex (Unicode)": 0.0028749999999035936,
-  "modern-ahocorasick/text": 0.16204199999992852,
-  "modern-ahocorasick, lowered": 0.07895899999994072,
-  "modern-ahocorasick/fast, lowered": 0.09683300000006057,
-  "@stll/aho-corasick": 0.025125000000116415,
-  "@monyone/aho-corasick + words": 0.10054199999990487,
-  "ahocorasick + words": 0.029958000000078755,
-  "obscenity": 0.09741600000006656
- },
- "search": {
-  "sentence": {
-   "corassic": 0.0007593750000000909,
-   "regex (plain)": 0.0001577050000003055,
-   "regex (Unicode)": 0.0002585399999998117,
-   "modern-ahocorasick/text": 0.04052332999999976,
-   "modern-ahocorasick, lowered": 0.019387499999999135,
-   "modern-ahocorasick/fast, lowered": 0.01887749999999983,
-   "@stll/aho-corasick": 0.0006539599999996426,
-   "@monyone/aho-corasick + words": 0.0025062500000001364,
-   "ahocorasick + words": 0.002822079999999687,
-   "obscenity": 0.004369584999999461
+  "terms": 10,
+  "load": 34.09716796875,
+  "prepare": {
+    "corassic": 0.06899999999995998,
+    "regex (plain)": 0.003375000000005457,
+    "regex (Unicode)": 0.0028749999999035936,
+    "modern-ahocorasick/text": 0.16204199999992852,
+    "modern-ahocorasick, lowered": 0.07895899999994072,
+    "modern-ahocorasick/fast, lowered": 0.09683300000006057,
+    "@stll/aho-corasick": 0.025125000000116415,
+    "@monyone/aho-corasick + words": 0.10054199999990487,
+    "ahocorasick + words": 0.029958000000078755,
+    "obscenity": 0.09741600000006656
   },
-  "page": {
-   "corassic": 0.05235205000001315,
-   "regex (plain)": 0.008320849999995517,
-   "regex (Unicode)": 0.03878125000001091,
-   "modern-ahocorasick/text": 1.7624396000000047,
-   "modern-ahocorasick, lowered": 0.7825437499999908,
-   "modern-ahocorasick/fast, lowered": 0.7953229500000134,
-   "@stll/aho-corasick": 0.017754199999990304,
-   "@monyone/aho-corasick + words": 0.1354437500000131,
-   "ahocorasick + words": 0.12748749999998382,
-   "obscenity": 0.20879580000000714
+  "search": {
+    "sentence": {
+      "corassic": 0.0007593750000000909,
+      "regex (plain)": 0.0001577050000003055,
+      "regex (Unicode)": 0.0002585399999998117,
+      "modern-ahocorasick/text": 0.04052332999999976,
+      "modern-ahocorasick, lowered": 0.019387499999999135,
+      "modern-ahocorasick/fast, lowered": 0.01887749999999983,
+      "@stll/aho-corasick": 0.0006539599999996426,
+      "@monyone/aho-corasick + words": 0.0025062500000001364,
+      "ahocorasick + words": 0.002822079999999687,
+      "obscenity": 0.004369584999999461
+    },
+    "page": {
+      "corassic": 0.05235205000001315,
+      "regex (plain)": 0.008320849999995517,
+      "regex (Unicode)": 0.03878125000001091,
+      "modern-ahocorasick/text": 1.7624396000000047,
+      "modern-ahocorasick, lowered": 0.7825437499999908,
+      "modern-ahocorasick/fast, lowered": 0.7953229500000134,
+      "@stll/aho-corasick": 0.017754199999990304,
+      "@monyone/aho-corasick + words": 0.1354437500000131,
+      "ahocorasick + words": 0.12748749999998382,
+      "obscenity": 0.20879580000000714
+    },
+    "book": {
+      "corassic": 7.245249999999942,
+      "regex (plain)": 1.7973750000001019,
+      "regex (Unicode)": 5.331959000000097,
+      "modern-ahocorasick/text": 392.4636250000003,
+      "modern-ahocorasick, lowered": 109.71895900000072,
+      "modern-ahocorasick/fast, lowered": 115.36304199999995,
+      "@stll/aho-corasick": 2.2871670000004087,
+      "@monyone/aho-corasick + words": 20.236375000000407,
+      "ahocorasick + words": 18.297500000000127,
+      "obscenity": 61.90766600000006
+    },
+    "4 MB": {
+      "corassic": 42.213166999999885,
+      "regex (plain)": 10.667916999999761,
+      "regex (Unicode)": 31.594750000000204,
+      "modern-ahocorasick/text": 2926.1489170000004,
+      "modern-ahocorasick, lowered": 646.5959580000017,
+      "modern-ahocorasick/fast, lowered": 675.1818330000024,
+      "@stll/aho-corasick": 13.896291000000929,
+      "@monyone/aho-corasick + words": 119.9107499999991,
+      "ahocorasick + words": 106.49270799999795,
+      "obscenity": 433.9490829999995
+    }
   },
-  "book": {
-   "corassic": 7.245249999999942,
-   "regex (plain)": 1.7973750000001019,
-   "regex (Unicode)": 5.331959000000097,
-   "modern-ahocorasick/text": 392.4636250000003,
-   "modern-ahocorasick, lowered": 109.71895900000072,
-   "modern-ahocorasick/fast, lowered": 115.36304199999995,
-   "@stll/aho-corasick": 2.2871670000004087,
-   "@monyone/aho-corasick + words": 20.236375000000407,
-   "ahocorasick + words": 18.297500000000127,
-   "obscenity": 61.90766600000006
+  "same": {
+    "sentence": {
+      "corassic": "same",
+      "regex (plain)": "same",
+      "regex (Unicode)": "same",
+      "modern-ahocorasick/text": "same",
+      "modern-ahocorasick, lowered": "same",
+      "modern-ahocorasick/fast, lowered": "same",
+      "@stll/aho-corasick": "same",
+      "@monyone/aho-corasick + words": "same",
+      "ahocorasick + words": "same",
+      "obscenity": "same"
+    },
+    "page": {
+      "corassic": "same",
+      "regex (plain)": "same",
+      "regex (Unicode)": "same",
+      "modern-ahocorasick/text": "same",
+      "modern-ahocorasick, lowered": "same",
+      "modern-ahocorasick/fast, lowered": "same",
+      "@stll/aho-corasick": "same",
+      "@monyone/aho-corasick + words": "same",
+      "ahocorasick + words": "same",
+      "obscenity": "same"
+    },
+    "book": {
+      "corassic": "same",
+      "regex (plain)": "same",
+      "regex (Unicode)": "same",
+      "modern-ahocorasick/text": "same",
+      "modern-ahocorasick, lowered": "same",
+      "modern-ahocorasick/fast, lowered": "same",
+      "@stll/aho-corasick": "same",
+      "@monyone/aho-corasick + words": "same",
+      "ahocorasick + words": "same",
+      "obscenity": "same"
+    },
+    "4 MB": {
+      "corassic": "same",
+      "regex (plain)": "same",
+      "regex (Unicode)": "same",
+      "modern-ahocorasick/text": "same",
+      "modern-ahocorasick, lowered": "same",
+      "modern-ahocorasick/fast, lowered": "same",
+      "@stll/aho-corasick": "same",
+      "@monyone/aho-corasick + words": "same",
+      "ahocorasick + words": "same",
+      "obscenity": "same"
+    }
   },
-  "4 MB": {
-   "corassic": 42.213166999999885,
-   "regex (plain)": 10.667916999999761,
-   "regex (Unicode)": 31.594750000000204,
-   "modern-ahocorasick/text": 2926.1489170000004,
-   "modern-ahocorasick, lowered": 646.5959580000017,
-   "modern-ahocorasick/fast, lowered": 675.1818330000024,
-   "@stll/aho-corasick": 13.896291000000929,
-   "@monyone/aho-corasick + words": 119.9107499999991,
-   "ahocorasick + words": 106.49270799999795,
-   "obscenity": 433.9490829999995
-  }
- },
- "same": {
-  "sentence": {
-   "corassic": "same",
-   "regex (plain)": "same",
-   "regex (Unicode)": "same",
-   "modern-ahocorasick/text": "same",
-   "modern-ahocorasick, lowered": "same",
-   "modern-ahocorasick/fast, lowered": "same",
-   "@stll/aho-corasick": "same",
-   "@monyone/aho-corasick + words": "same",
-   "ahocorasick + words": "same",
-   "obscenity": "same"
-  },
-  "page": {
-   "corassic": "same",
-   "regex (plain)": "same",
-   "regex (Unicode)": "same",
-   "modern-ahocorasick/text": "same",
-   "modern-ahocorasick, lowered": "same",
-   "modern-ahocorasick/fast, lowered": "same",
-   "@stll/aho-corasick": "same",
-   "@monyone/aho-corasick + words": "same",
-   "ahocorasick + words": "same",
-   "obscenity": "same"
-  },
-  "book": {
-   "corassic": "same",
-   "regex (plain)": "same",
-   "regex (Unicode)": "same",
-   "modern-ahocorasick/text": "same",
-   "modern-ahocorasick, lowered": "same",
-   "modern-ahocorasick/fast, lowered": "same",
-   "@stll/aho-corasick": "same",
-   "@monyone/aho-corasick + words": "same",
-   "ahocorasick + words": "same",
-   "obscenity": "same"
-  },
-  "4 MB": {
-   "corassic": "same",
-   "regex (plain)": "same",
-   "regex (Unicode)": "same",
-   "modern-ahocorasick/text": "same",
-   "modern-ahocorasick, lowered": "same",
-   "modern-ahocorasick/fast, lowered": "same",
-   "@stll/aho-corasick": "same",
-   "@monyone/aho-corasick + words": "same",
-   "ahocorasick + words": "same",
-   "obscenity": "same"
-  }
- },
- "errors": {},
- "loadAfter": 32.54541015625
+  "errors": {},
+  "loadAfter": 32.54541015625
 }
