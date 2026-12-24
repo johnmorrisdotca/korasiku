@@ -1,0 +1,118 @@
+{
+ "terms": 10000,
+ "load": 32.45703125,
+ "prepare": {
+  "corassic": 15.757125000000087,
+  "regex (plain)": 2.653082999999924,
+  "regex (Unicode)": 2.8489170000000286,
+  "modern-ahocorasick/text": 62.98370799999975,
+  "modern-ahocorasick, lowered": 17.36850000000004,
+  "modern-ahocorasick/fast, lowered": 23.900582999999642,
+  "@stll/aho-corasick": 9.360125000000153,
+  "@monyone/aho-corasick + words": 30.582750000000033,
+  "ahocorasick + words": 20.815916000000016,
+  "obscenity": 18.03645800000004
+ },
+ "search": {
+  "sentence": {
+   "corassic": 0.0014029200000004493,
+   "regex (plain)": 0.0011770849999993517,
+   "regex (Unicode)": 0.001247294999998303,
+   "modern-ahocorasick/text": 0.04411208500000157,
+   "modern-ahocorasick, lowered": 0.0220049999999992,
+   "modern-ahocorasick/fast, lowered": 0.02152875000000222,
+   "@stll/aho-corasick": 0.001397915000006833,
+   "@monyone/aho-corasick + words": 0.001525209999999788,
+   "ahocorasick + words": 0.0048722950000046695,
+   "obscenity": 4.3008662499999994
+  },
+  "page": {
+   "corassic": 0.0750583000000006,
+   "regex (plain)": 0.0784853999999541,
+   "regex (Unicode)": 0.22225625000000945,
+   "modern-ahocorasick/text": 2.111833349999961,
+   "modern-ahocorasick, lowered": 1.0380833500000335,
+   "modern-ahocorasick/fast, lowered": 0.9690771000000495,
+   "@stll/aho-corasick": 0.034279149999929356,
+   "@monyone/aho-corasick + words": 0.1292291500000829,
+   "ahocorasick + words": 0.2877666999999747,
+   "obscenity": 41.37827295000007
+  },
+  "book": {
+   "corassic": 10.429791000002297,
+   "regex (plain)": 11.533708000000843,
+   "regex (Unicode)": 36.18962499999907,
+   "modern-ahocorasick/text": 438.5373749999999,
+   "modern-ahocorasick, lowered": 146.70008299999972,
+   "modern-ahocorasick/fast, lowered": 139.63629100000253,
+   "@stll/aho-corasick": 8.328291000001627,
+   "@monyone/aho-corasick + words": 21.35687500000131,
+   "ahocorasick + words": 44.74825000000055,
+   "obscenity": 4291.233958999999
+  },
+  "4 MB": {
+   "corassic": 60.6896659999984,
+   "regex (plain)": 71.63074999999662,
+   "regex (Unicode)": 205.87437499999942,
+   "modern-ahocorasick/text": 3371.980832999998,
+   "modern-ahocorasick, lowered": 862.1544999999969,
+   "modern-ahocorasick/fast, lowered": 813.2322500000009,
+   "@stll/aho-corasick": 48.651542000006884,
+   "@monyone/aho-corasick + words": 125.14004199999908,
+   "ahocorasick + words": 266.4147079999966
+  }
+ },
+ "same": {
+  "sentence": {
+   "corassic": "same",
+   "regex (plain)": "same",
+   "regex (Unicode)": "same",
+   "modern-ahocorasick/text": "same",
+   "modern-ahocorasick, lowered": "same",
+   "modern-ahocorasick/fast, lowered": "same",
+   "@stll/aho-corasick": "same",
+   "@monyone/aho-corasick + words": "same",
+   "ahocorasick + words": "same",
+   "obscenity": "same"
+  },
+  "page": {
+   "corassic": "same",
+   "regex (plain)": "same",
+   "regex (Unicode)": "same",
+   "modern-ahocorasick/text": "same",
+   "modern-ahocorasick, lowered": "same",
+   "modern-ahocorasick/fast, lowered": "same",
+   "@stll/aho-corasick": "same",
+   "@monyone/aho-corasick + words": "same",
+   "ahocorasick + words": "same",
+   "obscenity": "same"
+  },
+  "book": {
+   "corassic": "same",
+   "regex (plain)": "same",
+   "regex (Unicode)": "same",
+   "modern-ahocorasick/text": "342 against 343",
+   "modern-ahocorasick, lowered": "same",
+   "modern-ahocorasick/fast, lowered": "same",
+   "@stll/aho-corasick": "346 against 343",
+   "@monyone/aho-corasick + words": "same",
+   "ahocorasick + words": "same",
+   "obscenity": "same"
+  },
+  "4 MB": {
+   "corassic": "same",
+   "regex (plain)": "3250 against 3237",
+   "regex (Unicode)": "same",
+   "modern-ahocorasick/text": "3161 against 3237",
+   "modern-ahocorasick, lowered": "same",
+   "modern-ahocorasick/fast, lowered": "same",
+   "@stll/aho-corasick": "3240 against 3237",
+   "@monyone/aho-corasick + words": "same",
+   "ahocorasick + words": "same"
+  }
+ },
+ "errors": {
+  "obscenity 4 MB": "left out: about 25 s for one search"
+ },
+ "loadAfter": 30.17041015625
+}

@@ -1,0 +1,104 @@
+{
+ "1000": {
+  "corassic": {
+   "js": 1946472,
+   "rss": 884736
+  },
+  "regex (Unicode)": {
+   "js": 157848,
+   "rss": 147456
+  },
+  "modern-ahocorasick": {
+   "js": 398768,
+   "rss": 3162112
+  },
+  "@stll/aho-corasick": {
+   "js": 2016,
+   "rss": 1638400
+  },
+  "@monyone/aho-corasick": {
+   "js": 368328,
+   "rss": 393216
+  },
+  "obscenity": {
+   "js": 595656,
+   "rss": 1441792
+  },
+  "corassic, edits": {
+   "js": 5229532,
+   "rss": 2686976
+  },
+  "@stll/fuzzy-search": {
+   "js": 23912,
+   "rss": 278528
+  }
+ },
+ "10000": {
+  "corassic": {
+   "js": 4904030,
+   "rss": 7241728
+  },
+  "regex (Unicode)": {
+   "js": 1811960,
+   "rss": 20332544
+  },
+  "modern-ahocorasick": {
+   "js": 2400236,
+   "rss": 13238272
+  },
+  "@stll/aho-corasick": {
+   "js": -69728,
+   "rss": 9093120
+  },
+  "@monyone/aho-corasick": {
+   "js": 3292560,
+   "rss": -8896512
+  },
+  "obscenity": {
+   "js": 5295560,
+   "rss": 3915776
+  },
+  "corassic, edits": {
+   "js": 18105844,
+   "rss": 8192000
+  },
+  "@stll/fuzzy-search": {
+   "js": 92896,
+   "rss": 1130496
+  }
+ },
+ "100000": {
+  "corassic": {
+   "js": 26026244,
+   "rss": 30212096
+  },
+  "regex (Unicode)": {
+   "js": 32936656,
+   "rss": 637386752
+  },
+  "modern-ahocorasick": {
+   "js": 22338384,
+   "rss": -32309248
+  },
+  "@stll/aho-corasick": {
+   "js": -786184,
+   "rss": 88244224
+  },
+  "@monyone/aho-corasick": {
+   "js": 26219312,
+   "rss": 109756416
+  },
+  "obscenity": {
+   "js": 54276544,
+   "rss": 26787840
+  },
+  "corassic, edits": {
+   "js": 116037894,
+   "rss": 60981248
+  },
+  "@stll/fuzzy-search": {
+   "js": 816632,
+   "rss": 16826368
+  }
+ }
+}
