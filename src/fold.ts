@@ -18,7 +18,14 @@ const SPACE = 32;
 const isSpace = (c: number): boolean =>
   c === 32 ||
   (c >= 9 && c <= 13) ||
-  (c >= 0x80 && (c === 0x85 || c === 0xa0 || c === 0x3000 || c === 0x2028 || c === 0x2029 || (c >= 0x2000 && c <= 0x200a) || c === 0x202f));
+  (c >= 0x80 &&
+    (c === 0x85 ||
+      c === 0xa0 ||
+      c === 0x3000 ||
+      c === 0x2028 ||
+      c === 0x2029 ||
+      (c >= 0x2000 && c <= 0x200a) ||
+      c === 0x202f));
 
 /** Whether the code point at `i` belongs to the character before it. */
 function joins(text: string, i: number): number {
@@ -53,7 +60,10 @@ function foldCharacter(character: string, options: FoldOptions): string {
   if (options.ignoreCase) s = s.toUpperCase().toLowerCase();
   s = s.normalize("NFD");
   if (options.ignoreAccents) s = s.replace(ACCENTS, "");
-  return s.replace(/[\u2018\u2019\u02bc]/g, "'").replace(/[\u2010\u2011]/g, "-").replace(/\u00ad/g, "");
+  return s
+    .replace(/[\u2018\u2019\u02bc]/g, "'")
+    .replace(/[\u2010\u2011]/g, "-")
+    .replace(/\u00ad/g, "");
 }
 
 const caches: Map<string, string>[] = [new Map(), new Map(), new Map(), new Map()];
@@ -100,13 +110,55 @@ export function foldText(text: string, options: FoldOptions): Folded {
   return { units, length, starts };
 }
 
-function grow(units: Uint16Array, starts: Int32Array, need: number): [Uint16Array<ArrayBuffer>, Int32Array<ArrayBuffer>] {
+function grow(
+  units: Uint16Array,
+  starts: Int32Array,
+  need: number,
+): [Uint16Array<ArrayBuffer>, Int32Array<ArrayBuffer>] {
   const size = Math.max(need, units.length * 2);
   const u = new Uint16Array(size);
   const s = new Int32Array(size + 1);
   u.set(units);
   s.set(starts);
   return [u, s];
+}
+
+const asciiTables: Uint8Array[] = [];
+
+/** What each ASCII code unit becomes when nothing is joined to it. */
+export function asciiTable(ignoreCase: boolean): Uint8Array {
+  const setting = ignoreCase ? 1 : 0;
+  let table = asciiTables[setting];
+  if (!table) {
+    table = new Uint8Array(128);
+    for (let c = 0; c < 128; c++) table[c] = isSpace(c) ? SPACE : ignoreCase && c >= 65 && c <= 90 ? c + 32 : c;
+    asciiTables[setting] = table;
+  }
+  return table;
+}
+
+/** Where a run of spaces that starts before `i` ends. */
+export function spacesEnd(text: string, i: number): number {
+  let end = i;
+  while (end < text.length && isSpace(text.charCodeAt(end))) end++;
+  return end;
+}
+
+/**
+ * Folds the character at `i`, for anything that `asciiTable` cannot say. `folded` is its folded form and
+ * `end` is where it ends.
+ */
+export function foldAt(text: string, i: number, options: FoldOptions): { folded: string; end: number } {
+  if (isSpace(text.charCodeAt(i))) return { folded: " ", end: spacesEnd(text, i + 1) };
+  const end = characterEnd(text, i);
+  const character = text.slice(i, end);
+  const cache = caches[(options.ignoreCase ? 1 : 0) + (options.ignoreAccents ? 2 : 0)] as Map<string, string>;
+  let folded = cache.get(character);
+  if (folded === undefined) {
+    folded = foldCharacter(character, options);
+    if (cache.size < 20_000) cache.set(character, folded);
+  }
+  return { folded, end };
 }
 
 /** The folded form of a term, without spaces at either end. */

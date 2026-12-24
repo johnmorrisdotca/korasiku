@@ -1,0 +1,17 @@
+{
+  "private": true,
+  "type": "module",
+  "description": "The packages the benchmarks compare with. Install them with: npm install --prefix compare --ignore-scripts",
+  "dependencies": {
+    "@monyone/aho-corasick": "1.5.11",
+    "@stll/aho-corasick": "2.1.0",
+    "@stll/fuzzy-search": "1.4.4",
+    "ahocorasick": "1.0.2",
+    "approx-string-match": "2.0.3",
+    "highlight-words-core": "2.0.0",
+    "jsdom": "27.0.0",
+    "mark.js": "8.11.1",
+    "modern-ahocorasick": "3.3.0",
+    "obscenity": "0.4.6"
+  }
+}

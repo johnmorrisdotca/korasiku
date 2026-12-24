@@ -1,0 +1,37 @@
+{
+  "name": "@johnmorrisdotca/corassic",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Find where any of thousands of terms appear in a text, also when misspelled.",
+  "author": "John Morris",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "lint": "biome lint --error-on-warnings .",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "check": "pnpm lint && pnpm build && pnpm test"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.10",
+    "@types/node": "^24.0.0",
+    "typescript": "~5.9.0",
+    "vitest": "5.1.2"
+  }
+}

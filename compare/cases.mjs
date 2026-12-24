@@ -10,12 +10,28 @@ const at = (text, ...parts) => {
     return [start, from];
   });
 };
-const one = (group, name, terms, text, parts, options = {}) => ({ group, name, terms, text, want: at(text, ...parts), options });
+const one = (group, name, terms, text, parts, options = {}) => ({
+  group,
+  name,
+  terms,
+  text,
+  want: at(text, ...parts),
+  options,
+});
 
 export const cases = [
   one("basic", "one term twice", ["cat"], "The cat saw a cat.", ["cat", "cat"]),
-  one("basic", "characters that mean something in a pattern", ["C++", "a.b"], "I use C++ and a.b, not axb.", ["C++", "a.b"]),
-  one("words", "not inside a longer word", ["art"], "The artist made art.", ["art."].map((s) => s.slice(0, 3))),
+  one("basic", "characters that mean something in a pattern", ["C++", "a.b"], "I use C++ and a.b, not axb.", [
+    "C++",
+    "a.b",
+  ]),
+  one(
+    "words",
+    "not inside a longer word",
+    ["art"],
+    "The artist made art.",
+    ["art."].map((s) => s.slice(0, 3)),
+  ),
   one("words", "inside a longer word when asked", ["art"], "Start art", ["art", "art"], { wholeWords: false }),
   one("words", "next to an accented letter", ["caf"], "le café", []),
   one("words", "a term that starts with an accent", ["été"], "un été chaud", ["été"]),
@@ -24,21 +40,35 @@ export const cases = [
   one("case", "German sharp s", ["strasse"], "Die Straße ist lang", ["Straße"]),
   one("case", "Greek final sigma", ["οδος"], "ΟΔΟΣ", ["ΟΔΟΣ"]),
   one("accents", "one character or two", ["café"], "a cafe\u0301 here", ["cafe\u0301"]),
-  one("accents", "accents ignored", ["Zurich", "Montreal"], "Zürich and Montréal", ["Zürich", "Montréal"], { ignoreAccents: true }),
+  one("accents", "accents ignored", ["Zurich", "Montreal"], "Zürich and Montréal", ["Zürich", "Montréal"], {
+    ignoreAccents: true,
+  }),
   one("accents", "Turkish capital I with a dot", ["istanbul"], "İstanbul", ["İstanbul"], { ignoreAccents: true }),
   one("offsets", "after a sharp s", ["cat"], "ß ß ß cat", ["cat"]),
   one("offsets", "after a capital I with a dot", ["cat"], "İİİ cat", ["cat"]),
   one("offsets", "after combined accents", ["cat"], "e\u0301e\u0301 cat", ["cat"], { ignoreAccents: true }),
   one("offsets", "after emoji", ["cat"], "👨‍👩‍👧 🇨🇦 cat", ["cat"]),
-  one("offsets", "not part of a family emoji", ["👨"], "👨‍👩‍👧 and 👨", ["👨"].map(() => "👨"), {}),
+  one(
+    "offsets",
+    "not part of a family emoji",
+    ["👨"],
+    "👨‍👩‍👧 and 👨",
+    ["👨"].map(() => "👨"),
+    {},
+  ),
   one("overlap", "the longest wins", ["New", "New York", "York City"], "New York City", ["New York"]),
   one("overlap", "every match when asked", ["New", "New York", "York City"], "New York City", [], { overlap: "all" }),
   one("overlap", "a longer term that is not a word there", ["New York", "New York Cit"], "New York City", ["New York"]),
   one("overlap", "inside another term", ["she", "he", "hers"], "ushers", ["she"], { wholeWords: false }),
   one("phrases", "a line break between words", ["New York"], "in New\nYork now", ["New\nYork"]),
-  one("phrases", "two spaces and a no-break space", ["New York"], "New  York, New\u00a0York", ["New  York", "New\u00a0York"]),
+  one("phrases", "two spaces and a no-break space", ["New York"], "New  York, New\u00a0York", [
+    "New  York",
+    "New\u00a0York",
+  ]),
   one("phrases", "a curly apostrophe", ["rock'n'roll", "O'Brien"], "Mr. O’Brien", ["O’Brien"]),
-  one("plurals", "s and es and ies", ["cat", "box", "city"], "cats, boxes, cities", ["cats", "boxes", "cities"], { plurals: true }),
+  one("plurals", "s and es and ies", ["cat", "box", "city"], "cats, boxes, cities", ["cats", "boxes", "cities"], {
+    plurals: true,
+  }),
   one("japanese", "no spaces", ["東京", "京都"], "私は東京に住んでいます", ["東京"]),
   one("japanese", "the longest of two", ["東京", "東京都"], "東京都に行く", ["東京都"]),
   one("japanese", "katakana word not inside another", ["イン"], "インドのイン", ["イン"]).valueOf(),
@@ -52,7 +82,11 @@ export const cases = [
 const set = (name, want) => {
   cases.find((c) => c.name === name).want = want;
 };
-set("every match when asked", [[0, 8], [0, 3], [4, 13]]);
+set("every match when asked", [
+  [0, 8],
+  [0, 3],
+  [4, 13],
+]);
 set("not inside a longer word", [[16, 19]]);
 set("not part of a family emoji", [[13, 15]]);
 set("katakana word not inside another", [[4, 6]]);

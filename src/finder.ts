@@ -1,6 +1,6 @@
 import { isWordEdge } from "./boundary.js";
-import { type Folded, type FoldOptions, foldTerm, foldText } from "./fold.js";
-import { buildTrie, scan, type Trie } from "./trie.js";
+import { type Folded, type FoldOptions, asciiTable, foldAt, foldTerm, foldText, spacesEnd } from "./fold.js";
+import { buildTrie, scan, step, type Trie } from "./trie.js";
 
 /** One place in a text where a term appears. */
 export interface TermMatch {
@@ -63,7 +63,11 @@ const autoEdits = (length: number): number => (length < 5 ? 0 : length < 9 ? 1 :
 
 function allowed(option: NonNullable<FindOptions["edits"]>, term: string, folded: string): number {
   const wanted =
-    typeof option === "number" ? option : option === "auto" ? autoEdits(folded.replaceAll(" ", "").length) : option(term);
+    typeof option === "number"
+      ? option
+      : option === "auto"
+        ? autoEdits(folded.replaceAll(" ", "").length)
+        : option(term);
   return Math.max(0, Math.min(Math.floor(wanted), Math.ceil(folded.length / 2) - 1));
 }
 
@@ -149,7 +153,10 @@ function resolve(candidates: Candidate[], all: boolean): Candidate[] {
   for (const c of candidates) {
     const key = all ? c.term : 0;
     let list = taken.get(key);
-    if (!list) taken.set(key, (list = []));
+    if (!list) {
+      list = [];
+      taken.set(key, list);
+    }
     let low = 0;
     let high = list.length;
     while (low < high) {
@@ -196,7 +203,10 @@ export function termFinder(terms: readonly string[], options: FindOptions = {}):
     if (k === 0) continue;
     pieces(form, k, (piece, offset) => {
       let at = partial.get(piece);
-      if (!at) partial.set(piece, (at = []));
+      if (!at) {
+        at = [];
+        partial.set(piece, at);
+      }
       at.push({ term: i, offset });
     });
   }
@@ -210,43 +220,109 @@ export function termFinder(terms: readonly string[], options: FindOptions = {}):
   const pieceTrie: Trie | undefined = pieceList.length > 0 ? buildTrie(pieceList) : undefined;
   const pieceOwners = pieceList.map((p) => partial.get(p) as Piece[]);
 
+  // Where each of the last folded units started, long enough for the longest pattern.
+  let longest = 0;
+  for (const p of patterns) longest = Math.max(longest, p.length);
+  let size = 1;
+  while (size < longest + 1) size *= 2;
+  const recent = new Int32Array(size);
+  const mask = size - 1;
+  const ascii = asciiTable(fold.ignoreCase);
+  // The ASCII characters that a term can start with. Between matches, all others are passed over.
+  const begins = new Uint8Array(128);
+  for (let c = 0; c < 128; c++) begins[c] = step(trie, 0, ascii[c] as number) === 0 ? 0 : 1;
+
+  /** Every exact occurrence, in one pass over the text. `from` and `to` are offsets in the text. */
+  const exactMatches = (text: string): Candidate[] => {
+    const found: Candidate[] = [];
+    const { hit, output, next, depth, table, classOf, width, rows } = trie;
+    const n = text.length;
+    // Nothing below is captured by a function that changes it, so the loop keeps these in registers.
+    const report = (node: number, at: number, end: number) => {
+      if (wholeWords && !isWordEdge(text, end)) return;
+      for (let here = hit[node] as number; here !== 0; here = next[here] as number) {
+        const from = recent[(at + 1 - (depth[here] as number)) & mask] as number;
+        if (from >= 0 && (!wholeWords || isWordEdge(text, from))) {
+          found.push({ term: owners[output[here] as number] as number, from, to: end, edits: 0 });
+        }
+      }
+    };
+
+    let node = 0;
+    let at = 0;
+    for (let i = 0; i < n; ) {
+      const c = text.charCodeAt(i);
+      // Only a mark or a joiner could change what an ASCII character means. Quotes and dashes cannot.
+      const after = text.charCodeAt(i + 1);
+      // A missing next character gives NaN, which is not 0x300 or more either.
+      if (c < 0x80 && (!(after >= 0x300) || (after >= 0x2010 && after <= 0x206f))) {
+        if (node === 0 && begins[c] === 0) {
+          i++;
+          continue;
+        }
+        const unit = ascii[c] as number;
+        const start = i++;
+        if (unit === 32) {
+          const following = text.charCodeAt(i);
+          if (following <= 32 || following >= 0x80) i = spacesEnd(text, i);
+        }
+        recent[at & mask] = start;
+        node = node < rows ? (table[node * width + (classOf[unit] as number)] as number) : step(trie, node, unit);
+        if (hit[node] !== 0) report(node, at, i);
+        at++;
+        continue;
+      }
+      const { folded, end } = foldAt(text, i, fold);
+      for (let j = 0; j < folded.length; j++) {
+        recent[at & mask] = j === 0 ? i : -1;
+        node = step(trie, node, folded.charCodeAt(j));
+        if (hit[node] !== 0 && j === folded.length - 1) report(node, at, end);
+        at++;
+      }
+      i = end;
+    }
+    return found;
+  };
+
+  /** Occurrences with edits: only near a piece of a term that is in the text unchanged. */
+  const nearMatches = (text: string, pieceTrie: Trie, candidates: Candidate[]): void => {
+    const source = foldText(text, fold);
+    const { units, length, starts } = source;
+    const edge = (i: number): boolean => {
+      const offset = starts[i] as number;
+      return offset >= 0 && (!wholeWords || isWordEdge(text, offset));
+    };
+    // One check for each term and start.
+    const checked = new Set<number>();
+    const size = list.length;
+    scan(pieceTrie, units, length, (piece, at) => {
+      for (const { term, offset } of pieceOwners[piece] as Piece[]) {
+        const k = limits[term] as number;
+        const expected = at - offset;
+        for (let from = Math.max(0, expected - k); from <= expected + k && from < length; from++) {
+          if (units[from] === 32 || !edge(from)) continue;
+          const key = from * size + term;
+          if (checked.has(key)) continue;
+          checked.add(key);
+          verify(folded[term] as string, source, from, k, (to, d) => {
+            if (d > 0 && units[to - 1] !== 32 && edge(to)) {
+              candidates.push({ term, from: starts[from] as number, to: starts[to] as number, edits: d });
+            }
+          });
+        }
+      }
+    });
+  };
+
   return {
     find(text: string): TermMatch[] {
-      const source = foldText(text, fold);
-      const { units, length, starts } = source;
-      const edge = (i: number): boolean => {
-        const offset = starts[i] as number;
-        return offset >= 0 && (!wholeWords || isWordEdge(text, offset));
-      };
-      const candidates: Candidate[] = [];
-      scan(trie, units, length, (pattern, from, to) => {
-        if (edge(from) && edge(to)) candidates.push({ term: owners[pattern] as number, from, to, edits: 0 });
-      });
-      if (pieceTrie) {
-        // One check for each term and start, and one result for each term, start and end.
-        const checked = new Set<number>();
-        const size = list.length;
-        scan(pieceTrie, units, length, (piece, at) => {
-          for (const { term, offset } of pieceOwners[piece] as Piece[]) {
-            const k = limits[term] as number;
-            const expected = at - offset;
-            for (let from = Math.max(0, expected - k); from <= expected + k && from < length; from++) {
-              if (units[from] === 32 || !edge(from)) continue;
-              const key = from * size + term;
-              if (checked.has(key)) continue;
-              checked.add(key);
-              verify(folded[term] as string, source, from, k, (to, d) => {
-                if (d > 0 && units[to - 1] !== 32 && edge(to)) candidates.push({ term, from, to, edits: d });
-              });
-            }
-          }
-        });
-      }
+      const candidates = exactMatches(text);
+      if (pieceTrie) nearMatches(text, pieceTrie, candidates);
       return resolve(candidates, all).map((c) => ({
         term: list[c.term] as string,
         index: c.term,
-        start: starts[c.from] as number,
-        end: starts[c.to] as number,
+        start: c.from,
+        end: c.to,
         edits: c.edits,
       }));
     },
