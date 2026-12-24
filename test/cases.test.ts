@@ -21,6 +21,10 @@ describe("the finder", () => {
     expect(finder.find("cat")).toHaveLength(1);
     expect(finder.find("no")).toEqual([]);
   });
+  it("takes a whole misspelled name over one of its words", () => {
+    const found = findTerms("Lord Henry Wottom spoke", ["Henry", "Lord Henry Wotton"], { edits: 1 });
+    expect(found).toEqual([{ term: "Lord Henry Wotton", index: 1, start: 0, end: 17, edits: 1 }]);
+  });
   it("finds nothing with no terms", () => {
     expect(findTerms("cat", [])).toEqual([]);
   });

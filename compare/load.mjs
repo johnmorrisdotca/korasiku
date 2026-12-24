@@ -28,7 +28,9 @@ export const books = () => ["1342", "2600", "1184", "98"].map(book).join("\n");
 
 /** Names of places with 500 people or more, the largest first. */
 export function cities() {
-  const rows = data("cities500.txt").split("\n").map((line) => line.split("\t"));
+  const rows = data("cities500.txt")
+    .split("\n")
+    .map((line) => line.split("\t"));
   rows.sort((a, b) => Number(b[14] ?? 0) - Number(a[14] ?? 0));
   return [...new Set(rows.map((r) => r[1]).filter((n) => n && n.length >= 3))];
 }
@@ -68,7 +70,12 @@ export function glossary() {
     .filter((f) => f.endsWith(".md") && f !== "_index.md")
     .map((f) => /^title:\s*(.+)$/m.exec(readFileSync(new URL(`reference/glossary/${f}`, base), "utf8"))?.[1])
     .filter(Boolean)
-    .map((t) => t.replace(/^["']|["']$/g, "").replace(/\s*\(.*\)$/, "").trim());
+    .map((t) =>
+      t
+        .replace(/^["']|["']$/g, "")
+        .replace(/\s*\(.*\)$/, "")
+        .trim(),
+    );
   const text = readdirSync(new URL("concepts/", base), { recursive: true })
     .filter((f) => f.endsWith(".md"))
     .sort()

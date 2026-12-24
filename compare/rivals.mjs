@@ -1,13 +1,14 @@
 // Every package, set up the way its documentation gives for the job asked. A search returns [start, end] pairs.
 // An option a package does not have is left out, and the case counts if the result happens to be right.
 // `null`: the package cannot be asked at all, such as for every overlapping match.
+
+import { createRequire } from "node:module";
 import { AhoCorasick as Monyone } from "@monyone/aho-corasick/fast";
 import { AhoCorasick as MonyoneGreedy } from "@monyone/aho-corasick/greedy";
 import { AhoCorasick as Stll } from "@stll/aho-corasick";
 import { FuzzySearch } from "@stll/fuzzy-search";
 import Ahocorasick from "ahocorasick";
 import approx from "approx-string-match";
-import { createRequire } from "node:module";
 import { findAll } from "highlight-words-core";
 import { JSDOM } from "jsdom";
 import Modern from "modern-ahocorasick";
@@ -89,7 +90,10 @@ export function obscenity(terms, { wholeWords = true } = {}) {
     const body = term.toLowerCase().replace(/[[\]?|\\]/g, "\\$&");
     return { id, pattern: parseRawPattern(wholeWords ? `|${body}|` : body) };
   });
-  const matcher = new RegExpMatcher({ blacklistedTerms, blacklistMatcherTransformers: [toAsciiLowerCaseTransformer()] });
+  const matcher = new RegExpMatcher({
+    blacklistedTerms,
+    blacklistMatcherTransformers: [toAsciiLowerCaseTransformer()],
+  });
   return (text) => matcher.getAllMatches(text, true).map((m) => [m.startIndex, m.endIndex + 1]);
 }
 

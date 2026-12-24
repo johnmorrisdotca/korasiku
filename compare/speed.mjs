@@ -1,13 +1,13 @@
 // Time to prepare and to search, whole words, capitals the same. Run one part at a time:
 //   node compare/speed.mjs <terms> [cities|chars]     e.g. node compare/speed.mjs 1000
 // Packages take turns in one process; the best of the rounds counts.
-import { writeFileSync, mkdirSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
 import { loadavg } from "node:os";
-import { books, cities, reseed, shuffle } from "./load.mjs";
-import { ahocorasick, corassic, modern, monyone, regexPlain, regexUnicode, stll } from "./rivals.mjs";
 import Modern from "modern-ahocorasick";
 import FastModern from "modern-ahocorasick/fast";
-import { RegExpMatcher, parseRawPattern, toAsciiLowerCaseTransformer } from "obscenity";
+import { parseRawPattern, RegExpMatcher, toAsciiLowerCaseTransformer } from "obscenity";
+import { books, cities, reseed, shuffle } from "./load.mjs";
+import { ahocorasick, corassic, modern, monyone, regexPlain, regexUnicode, stll } from "./rivals.mjs";
 
 const count = Number(process.argv[2] ?? 1000);
 
@@ -15,14 +15,23 @@ const WORD = /[A-Za-z0-9_\u00c0-\u024f]/;
 /** The part a package without whole words leaves to the caller: check the edges, then keep the longest. */
 function wholeWordsOnly(search) {
   return (text) => {
-    const found = search(text).filter(([s, e]) => !(s > 0 && WORD.test(text[s - 1])) && !(e < text.length && WORD.test(text[e])));
+    const found = search(text).filter(
+      ([s, e]) => !(s > 0 && WORD.test(text[s - 1])) && !(e < text.length && WORD.test(text[e])),
+    );
     found.sort((a, b) => a[0] - b[0] || b[1] - a[1]);
     let end = 0;
-    return found.filter(([s, e]) => s >= end && (end = e));
+    return found.filter(([s, e]) => {
+      if (s < end) return false;
+      end = e;
+      return true;
+    });
   };
 }
 const lowered = (Class) => (terms) => {
-  const matcher = new Class(terms.map((t) => t.toLowerCase()), { boundary: "unicode" });
+  const matcher = new Class(
+    terms.map((t) => t.toLowerCase()),
+    { boundary: "unicode" },
+  );
   return (text) => matcher.search(text.toLowerCase(), { strategy: "leftmost-longest" }).map((m) => [m.start, m.end]);
 };
 
@@ -37,8 +46,14 @@ const packages = {
   "@monyone/aho-corasick + words": (t) => wholeWordsOnly(monyone(t, { overlap: "all" })),
   "ahocorasick + words": (t) => wholeWordsOnly(ahocorasick(t)),
   obscenity: (terms) => {
-    const blacklistedTerms = terms.map((term, id) => ({ id, pattern: parseRawPattern(`|${term.toLowerCase().replace(/[[\]?|\\]/g, "\\$&")}|`) }));
-    const matcher = new RegExpMatcher({ blacklistedTerms, blacklistMatcherTransformers: [toAsciiLowerCaseTransformer()] });
+    const blacklistedTerms = terms.map((term, id) => ({
+      id,
+      pattern: parseRawPattern(`|${term.toLowerCase().replace(/[[\]?|\\]/g, "\\$&")}|`),
+    }));
+    const matcher = new RegExpMatcher({
+      blacklistedTerms,
+      blacklistMatcherTransformers: [toAsciiLowerCaseTransformer()],
+    });
     return (text) => matcher.getAllMatches(text, true).map((m) => [m.startIndex, m.endIndex + 1]);
   },
 };
@@ -49,7 +64,8 @@ const all = cities();
 const terms = shuffle(count <= 20000 ? all.slice(0, 20000) : all).slice(0, count);
 const whole = books();
 const texts = {
-  sentence: "When the train from London reached Bath, Elizabeth was already thinking of Paris, Rome and the long road home.",
+  sentence:
+    "When the train from London reached Bath, Elizabeth was already thinking of Paris, Rome and the long road home.",
   page: whole.slice(20000, 25000),
   book: whole.slice(0, 700_000),
   "4 MB": whole.slice(0, 4_000_000),

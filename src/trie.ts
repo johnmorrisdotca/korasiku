@@ -112,7 +112,12 @@ export function step(trie: Trie, node: number, c: number): number {
 }
 
 /** Calls `found` for every place where a pattern occurs in the first `length` units. */
-export function scan(trie: Trie, units: Uint16Array, length: number, found: (pattern: number, start: number, end: number) => void): void {
+export function scan(
+  trie: Trie,
+  units: Uint16Array,
+  length: number,
+  found: (pattern: number, start: number, end: number) => void,
+): void {
   const { hit, output, next, depth } = trie;
   let node = 0;
   for (let i = 0; i < length; i++) {

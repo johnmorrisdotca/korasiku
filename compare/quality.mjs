@@ -2,7 +2,7 @@
 // Run: node compare/quality.mjs <part>, where part is clean, planted or real.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { termFinder } from "../dist/index.js";
-import { books, characters, cities, glossary, misspellings, random, reseed, shuffle, book } from "./load.mjs";
+import { book, characters, cities, glossary, misspellings, random, reseed, shuffle } from "./load.mjs";
 
 const rule = (one, two) => (term) => {
   const n = term.replace(/\s/g, "").length;
@@ -50,7 +50,9 @@ function clean(label, terms, text) {
         wrong: wrong.length,
         wrongPer10kWords: +((wrong.length / words) * 10000).toFixed(1),
         shareRight: +(exact / (exact + wrong.length)).toFixed(3),
-        examples: Object.entries(examples).sort((a, b) => b[1] - a[1]).slice(0, 8),
+        examples: Object.entries(examples)
+          .sort((a, b) => b[1] - a[1])
+          .slice(0, 8),
       };
     }
     console.error(label, name);

@@ -11,10 +11,13 @@ const edits = (term) => {
 };
 reseed(11);
 const all = cities();
-const terms = shuffle(count <= 20000 ? all.slice(0, 20000) : all).slice(0, count).filter((t) => t.length <= 60);
+const terms = shuffle(count <= 20000 ? all.slice(0, 20000) : all)
+  .slice(0, count)
+  .filter((t) => t.length <= 60);
 const whole = books();
 const texts = {
-  sentence: "When the train from Londn reached Bath, Elizabeth was already thinking of Parsi, Rome and the long road home.",
+  sentence:
+    "When the train from Londn reached Bath, Elizabeth was already thinking of Parsi, Rome and the long road home.",
   page: whole.slice(20000, 25000),
   "100 kB": whole.slice(0, 100_000),
   book: whole.slice(0, 700_000),

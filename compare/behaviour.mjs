@@ -8,7 +8,7 @@ console.log(["package", ...groups, "all"].join(" | "));
 for (const [name, make] of Object.entries(rivals)) {
   const tally = Object.fromEntries(groups.map((g) => [g, [0, 0]]));
   let right = 0;
-  let wrongOffsets = [];
+  const wrongOffsets = [];
   for (const c of cases) {
     tally[c.group][1]++;
     let got;
@@ -23,7 +23,8 @@ for (const [name, make] of Object.entries(rivals)) {
       right++;
     } else {
       if (c.group === "offsets" && Array.isArray(got)) wrongOffsets.push(`${c.name}: ${JSON.stringify(got)}`);
-      if (why) console.log(`  ${name}: ${c.group}: ${c.name}: got ${JSON.stringify(got)} want ${JSON.stringify(c.want)}`);
+      if (why)
+        console.log(`  ${name}: ${c.group}: ${c.name}: got ${JSON.stringify(got)} want ${JSON.stringify(c.want)}`);
     }
   }
   console.log([name, ...groups.map((g) => tally[g].join("/")), `${right}/${cases.length}`].join(" | "));

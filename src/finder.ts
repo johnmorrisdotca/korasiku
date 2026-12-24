@@ -1,5 +1,5 @@
 import { isWordEdge } from "./boundary.js";
-import { type Folded, type FoldOptions, asciiTable, foldAt, foldTerm, foldText, spacesEnd } from "./fold.js";
+import { asciiTable, type Folded, type FoldOptions, foldAt, foldTerm, foldText, spacesEnd } from "./fold.js";
 import { buildTrie, scan, step, type Trie } from "./trie.js";
 
 /** One place in a text where a term appears. */
@@ -26,7 +26,7 @@ export interface FindOptions {
   ignoreAccents?: boolean;
   /** Also match a term followed by the English plural endings. Default `false`. */
   plurals?: boolean;
-  /** `"longest"` gives matches that do not overlap, exact ones first, then the earliest and longest. `"all"` gives every match. Default `"longest"`. */
+  /** `"longest"` gives matches that do not overlap: exact ones first, then the earliest and longest. `"all"` gives every match. Default `"longest"`. */
   overlap?: "longest" | "all";
   /**
    * How many typing mistakes a match may have: a number, `"auto"` (none below 5 characters, one below 9,
@@ -51,6 +51,8 @@ interface Candidate {
   from: number;
   to: number;
   edits: number;
+  /** 1 for a match that is chosen only where no match ranked 0 is. */
+  late?: number;
 }
 
 /** A part of a term that must be in the text, unchanged, near any match of that term. */
@@ -144,9 +146,43 @@ function verify(term: string, text: Folded, from: number, k: number, found: (to:
   }
 }
 
-/** Keeps the best matches that do not overlap: fewest edits, then earliest, then longest. */
+/** An exact match gives way to a match with edits that holds it and is this much longer for each edit. */
+const HOLDS = 4;
+
+/**
+ * Puts 0 before the matches to choose first: the exact ones, and those with edits that hold a much shorter
+ * exact one, such as a whole misspelled name around one correctly spelled word of it.
+ */
+function rank(candidates: Candidate[], all: boolean): void {
+  // Every match is wanted: nothing exact is passed over.
+  const exact = all ? [] : candidates.filter((c) => c.edits === 0).sort((a, b) => a.from - b.from);
+  for (const c of candidates) {
+    c.late = c.edits === 0 ? 0 : 1;
+    if (c.edits === 0 || exact.length === 0) continue;
+    let low = 0;
+    let high = exact.length;
+    while (low < high) {
+      const middle = (low + high) >> 1;
+      if ((exact[middle] as Candidate).from < c.from) low = middle + 1;
+      else high = middle;
+    }
+    for (let i = low; i < exact.length && (exact[i] as Candidate).from < c.to; i++) {
+      const inside = exact[i] as Candidate;
+      if (inside.to <= c.to && c.to - c.from - (inside.to - inside.from) >= HOLDS * c.edits) {
+        c.late = 0;
+        break;
+      }
+    }
+  }
+}
+
+/** Keeps the best matches that do not overlap: exact ones and `rank` first, then earliest, then longest. */
 function resolve(candidates: Candidate[], all: boolean): Candidate[] {
-  candidates.sort((a, b) => a.edits - b.edits || a.from - b.from || b.to - a.to || a.term - b.term);
+  rank(candidates, all);
+  candidates.sort(
+    (a, b) =>
+      (a.late as number) - (b.late as number) || a.from - b.from || b.to - a.to || a.edits - b.edits || a.term - b.term,
+  );
   const kept: Candidate[] = [];
   // Accepted matches by start, to find a neighbour quickly. In "all" mode, one list for each term.
   const taken = new Map<number, Candidate[]>();

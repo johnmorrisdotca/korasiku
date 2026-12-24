@@ -60,7 +60,20 @@ export function slowFind(text: string, terms: readonly string[], options: FindOp
       }
     }
   }
-  found.sort((a, b) => a.edits - b.edits || a.from - b.from || b.to - a.to || a.term - b.term);
+  // An exact match gives way to one with edits that holds it and is 4 characters longer for each edit.
+  const late = (c: (typeof found)[number]) =>
+    c.edits > 0 &&
+    (all ||
+      !found.some(
+        (e) =>
+          e.edits === 0 &&
+          e.from >= c.from &&
+          e.to <= c.to &&
+          starts[c.to] - starts[c.from] - (starts[e.to] - starts[e.from]) >= 4 * c.edits,
+      ))
+      ? 1
+      : 0;
+  found.sort((a, b) => late(a) - late(b) || a.from - b.from || b.to - a.to || a.edits - b.edits || a.term - b.term);
   const kept: typeof found = [];
   for (const c of found) {
     const clash = kept.some((o) => (!all || o.term === c.term) && o.from < c.to && c.from < o.to);
