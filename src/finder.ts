@@ -33,6 +33,11 @@ export interface FindOptions {
    * two from 9), or a function of the term. Never half the term or more. Default 0.
    */
   edits?: number | "auto" | ((term: string) => number);
+  /**
+   * A term that begins with a capital letter does not match, with edits, a word that begins with a small one:
+   * "Quito" is not a misspelling of "quite". Exact matches are not affected. Default `true`.
+   */
+  keepCapitals?: boolean;
 }
 
 /** A list of terms made ready for searching many texts. */
@@ -98,6 +103,8 @@ function pieces(folded: string, k: number, add: (piece: string, offset: number) 
   }
 }
 
+const SMALL = /^\p{Ll}/u;
+
 // Rows of the edit table, kept between calls so that a check allocates nothing.
 let rows: Int32Array[] = [new Int32Array(128), new Int32Array(128), new Int32Array(128)];
 
@@ -146,7 +153,7 @@ function verify(term: string, text: Folded, from: number, k: number, found: (to:
   }
 }
 
-/** An exact match gives way to a match with edits that holds it and is this much longer for each edit. */
+/** Exact matches give way to a match with edits that holds them and is this much longer for each edit. */
 const HOLDS = 4;
 
 /**
@@ -156,6 +163,8 @@ const HOLDS = 4;
 function rank(candidates: Candidate[], all: boolean): void {
   // Every match is wanted: nothing exact is passed over.
   const exact = all ? [] : candidates.filter((c) => c.edits === 0).sort((a, b) => a.from - b.from);
+  let longest = 0;
+  for (const c of exact) longest = Math.max(longest, c.to - c.from);
   for (const c of candidates) {
     c.late = c.edits === 0 ? 0 : 1;
     if (c.edits === 0 || exact.length === 0) continue;
@@ -166,13 +175,18 @@ function rank(candidates: Candidate[], all: boolean): void {
       if ((exact[middle] as Candidate).from < c.from) low = middle + 1;
       else high = middle;
     }
-    for (let i = low; i < exact.length && (exact[i] as Candidate).from < c.to; i++) {
-      const inside = exact[i] as Candidate;
-      if (inside.to <= c.to && c.to - c.from - (inside.to - inside.from) >= HOLDS * c.edits) {
-        c.late = 0;
-        break;
-      }
+    // Exact matches that end after it starts and start before it ends. Each has to lie inside it and be short.
+    let holds = false;
+    for (let i = low; i > 0 && c.from - (exact[i - 1] as Candidate).from < longest; i--) {
+      if ((exact[i - 1] as Candidate).to > c.from) low = i - 1;
     }
+    for (let i = low; i < exact.length && (exact[i] as Candidate).from < c.to; i++) {
+      const other = exact[i] as Candidate;
+      if (other.to <= c.from) continue;
+      holds = other.from >= c.from && other.to <= c.to && c.to - c.from - (other.to - other.from) >= HOLDS * c.edits;
+      if (!holds) break;
+    }
+    if (holds) c.late = 0;
   }
 }
 
@@ -223,8 +237,10 @@ export function termFinder(terms: readonly string[], options: FindOptions = {}):
   const wholeWords = options.wholeWords ?? true;
   const all = options.overlap === "all";
   const edits = options.edits ?? 0;
+  const keepCapitals = options.keepCapitals ?? true;
 
   const folded = list.map((term) => foldTerm(term, fold));
+  const capital = list.map((term) => keepCapitals && /^\s*\p{Lu}/u.test(term));
   const limits = new Int32Array(list.length);
   // The first term with a given folded form is the one reported.
   const exact = new Map<string, number>();
@@ -360,6 +376,7 @@ export function termFinder(terms: readonly string[], options: FindOptions = {}):
           const key = from * size + term;
           if (checked.has(key) || older.has(key)) continue;
           checked.add(key);
+          if (capital[term] && SMALL.test(text.slice(starts[from] as number, (starts[from] as number) + 2))) continue;
           verify(folded[term] as string, source, from, k, (to, d) => {
             if (d > 0 && units[to - 1] !== 32 && edges[to] === 1) {
               candidates.push({ term, from: starts[from] as number, to: starts[to] as number, edits: d });

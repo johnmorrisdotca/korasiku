@@ -55,24 +55,20 @@ export function slowFind(text: string, terms: readonly string[], options: FindOp
           typeof option === "number" ? option : option === "auto" ? (n < 5 ? 0 : n < 9 ? 1 : 2) : option(terms[i]);
         const k = Math.max(0, Math.min(Math.floor(wanted), Math.ceil(form.length / 2) - 1));
         if (k === 0 || Math.abs(part.length - form.length) > k) continue;
+        const small = /^\p{Ll}/u.test(text.slice(starts[from]));
+        if ((options.keepCapitals ?? true) && /^\s*\p{Lu}/u.test(terms[i]) && small) continue;
         const d = osa(form, part);
         if (d > 0 && d <= k) found.push({ term: i, from, to, edits: d });
       }
     }
   }
-  // An exact match gives way to one with edits that holds it and is 4 characters longer for each edit.
-  const late = (c: (typeof found)[number]) =>
-    c.edits > 0 &&
-    (all ||
-      !found.some(
-        (e) =>
-          e.edits === 0 &&
-          e.from >= c.from &&
-          e.to <= c.to &&
-          starts[c.to] - starts[c.from] - (starts[e.to] - starts[e.from]) >= 4 * c.edits,
-      ))
-      ? 1
-      : 0;
+  // Exact matches give way to one with edits that holds every one it touches, each 4 characters shorter an edit.
+  const late = (c: (typeof found)[number]) => {
+    if (c.edits === 0) return 0;
+    const touching = found.filter((e) => e.edits === 0 && e.from < c.to && c.from < e.to);
+    const short = (e: typeof c) => starts[c.to] - starts[c.from] - (starts[e.to] - starts[e.from]) >= 4 * c.edits;
+    return !all && touching.length > 0 && touching.every((e) => e.from >= c.from && e.to <= c.to && short(e)) ? 0 : 1;
+  };
   found.sort((a, b) => late(a) - late(b) || a.from - b.from || b.to - a.to || a.edits - b.edits || a.term - b.term);
   const kept: typeof found = [];
   for (const c of found) {

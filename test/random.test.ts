@@ -31,6 +31,7 @@ describe("the same matches as the obvious way", () => {
                 plurals: run % 2 === 0,
                 ignoreAccents: run % 3 === 0,
                 ignoreCase: run % 5 !== 0,
+                keepCapitals: run % 4 !== 0,
               };
               const long = edits === 0 ? 4 : 11;
               const terms = Array.from({ length: 1 + random(6) }, () => word(letters, long));

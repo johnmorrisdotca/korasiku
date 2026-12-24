@@ -1,0 +1,5728 @@
+{
+ "characters of the books": {
+  "terms": 444,
+  "words": 176531,
+  "rules": {
+   "1 from 4, 2 from 8; none": {
+    "exact": 5210,
+    "wrong": 2963,
+    "wrongPer10kWords": 167.8,
+    "shareRight": 0.637,
+    "examples": [
+     [
+      "will ~ Hill",
+      537
+     ],
+     [
+      "young ~ Younge",
+      226
+     ],
+     [
+      "like ~ Lise",
+      220
+     ],
+     [
+      "may ~ Mary",
+      189
+     ],
+     [
+      "Mr. Collins ~ Mrs. Collins",
+      130
+     ],
+     [
+      "life ~ Lise",
+      114
+     ],
+     [
+      "many ~ Mary",
+      110
+     ],
+     [
+      "word ~ Lord",
+      96
+     ]
+    ]
+   },
+   "1 from 4, 2 from 8; capital kept": {
+    "exact": 5210,
+    "wrong": 438,
+    "wrongPer10kWords": 24.8,
+    "shareRight": 0.922,
+    "examples": [
+     [
+      "Mr. Collins ~ Mrs. Collins",
+      130
+     ],
+     [
+      "Andrew ~ Andrea",
+      92
+     ],
+     [
+      "care ~ cara",
+      37
+     ],
+     [
+      "Young ~ Younge",
+      23
+     ],
+     [
+      "Will ~ Hill",
+      18
+     ],
+     [
+      "Mrs. Gardiner ~ Mr. Gardiner",
+      13
+     ],
+     [
+      "Court ~ Count",
+      12
+     ],
+     [
+      "May ~ Mary",
+      11
+     ]
+    ]
+   },
+   "1 from 4, 2 from 8; first letter the same": {
+    "exact": 5210,
+    "wrong": 1891,
+    "wrongPer10kWords": 107.1,
+    "shareRight": 0.734,
+    "examples": [
+     [
+      "young ~ Younge",
+      226
+     ],
+     [
+      "like ~ Lise",
+      220
+     ],
+     [
+      "may ~ Mary",
+      189
+     ],
+     [
+      "Mr. Collins ~ Mrs. Collins",
+      130
+     ],
+     [
+      "life ~ Lise",
+      114
+     ],
+     [
+      "many ~ Mary",
+      110
+     ],
+     [
+      "Andrew ~ Andrea",
+      92
+     ],
+     [
+      "part ~ Park",
+      69
+     ]
+    ]
+   },
+   "1 from 4, 2 from 8; as many words": {
+    "exact": 5210,
+    "wrong": 2941,
+    "wrongPer10kWords": 166.6,
+    "shareRight": 0.639,
+    "examples": [
+     [
+      "will ~ Hill",
+      537
+     ],
+     [
+      "young ~ Younge",
+      226
+     ],
+     [
+      "like ~ Lise",
+      220
+     ],
+     [
+      "may ~ Mary",
+      189
+     ],
+     [
+      "Mr. Collins ~ Mrs. Collins",
+      130
+     ],
+     [
+      "life ~ Lise",
+      114
+     ],
+     [
+      "many ~ Mary",
+      110
+     ],
+     [
+      "word ~ Lord",
+      96
+     ]
+    ]
+   },
+   "1 from 4, 2 from 8; capital kept, as many words": {
+    "exact": 5210,
+    "wrong": 437,
+    "wrongPer10kWords": 24.8,
+    "shareRight": 0.923,
+    "examples": [
+     [
+      "Mr. Collins ~ Mrs. Collins",
+      130
+     ],
+     [
+      "Andrew ~ Andrea",
+      92
+     ],
+     [
+      "care ~ cara",
+      37
+     ],
+     [
+      "Young ~ Younge",
+      23
+     ],
+     [
+      "Will ~ Hill",
+      18
+     ],
+     [
+      "Mrs. Gardiner ~ Mr. Gardiner",
+      13
+     ],
+     [
+      "Court ~ Count",
+      12
+     ],
+     [
+      "May ~ Mary",
+      11
+     ]
+    ]
+   },
+   "1 from 5, 2 from 9; none": {
+    "exact": 5210,
+    "wrong": 870,
+    "wrongPer10kWords": 49.3,
+    "shareRight": 0.857,
+    "examples": [
+     [
+      "young ~ Younge",
+      226
+     ],
+     [
+      "Mr. Collins ~ Mrs. Collins",
+      130
+     ],
+     [
+      "Andrew ~ Andrea",
+      92
+     ],
+     [
+      "court ~ Count",
+      38
+     ],
+     [
+      "easily ~ Vasily",
+      30
+     ],
+     [
+      "sorry ~ Lorry",
+      27
+     ],
+     [
+      "younger ~ Younge",
+      23
+     ],
+     [
+      "Young ~ Younge",
+      23
+     ]
+    ]
+   },
+   "1 from 5, 2 from 9; capital kept": {
+    "exact": 5210,
+    "wrong": 326,
+    "wrongPer10kWords": 18.5,
+    "shareRight": 0.941,
+    "examples": [
+     [
+      "Mr. Collins ~ Mrs. Collins",
+      130
+     ],
+     [
+      "Andrew ~ Andrea",
+      92
+     ],
+     [
+      "Young ~ Younge",
+      23
+     ],
+     [
+      "Mrs. Gardiner ~ Mr. Gardiner",
+      13
+     ],
+     [
+      "Court ~ Count",
+      12
+     ],
+     [
+      "Karágina ~ Kuragina",
+      4
+     ],
+     [
+      "Bolkónski, ~ Bolkonsky",
+      4
+     ],
+     [
+      "Wostóv ~ Rostov",
+      4
+     ]
+    ]
+   },
+   "1 from 5, 2 from 9; first letter the same": {
+    "exact": 5210,
+    "wrong": 731,
+    "wrongPer10kWords": 41.4,
+    "shareRight": 0.877,
+    "examples": [
+     [
+      "young ~ Younge",
+      226
+     ],
+     [
+      "Mr. Collins ~ Mrs. Collins",
+      130
+     ],
+     [
+      "Andrew ~ Andrea",
+      92
+     ],
+     [
+      "court ~ Count",
+      38
+     ],
+     [
+      "younger ~ Younge",
+      23
+     ],
+     [
+      "Young ~ Younge",
+      23
+     ],
+     [
+      "sofa ~ Sofya",
+      16
+     ],
+     [
+      "madam, ~ Madame",
+      14
+     ]
+    ]
+   },
+   "1 from 5, 2 from 9; as many words": {
+    "exact": 5210,
+    "wrong": 870,
+    "wrongPer10kWords": 49.3,
+    "shareRight": 0.857,
+    "examples": [
+     [
+      "young ~ Younge",
+      226
+     ],
+     [
+      "Mr. Collins ~ Mrs. Collins",
+      130
+     ],
+     [
+      "Andrew ~ Andrea",
+      92
+     ],
+     [
+      "court ~ Count",
+      38
+     ],
+     [
+      "easily ~ Vasily",
+      30
+     ],
+     [
+      "sorry ~ Lorry",
+      27
+     ],
+     [
+      "younger ~ Younge",
+      23
+     ],
+     [
+      "Young ~ Younge",
+      23
+     ]
+    ]
+   },
+   "1 from 5, 2 from 9; capital kept, as many words": {
+    "exact": 5210,
+    "wrong": 326,
+    "wrongPer10kWords": 18.5,
+    "shareRight": 0.941,
+    "examples": [
+     [
+      "Mr. Collins ~ Mrs. Collins",
+      130
+     ],
+     [
+      "Andrew ~ Andrea",
+      92
+     ],
+     [
+      "Young ~ Younge",
+      23
+     ],
+     [
+      "Mrs. Gardiner ~ Mr. Gardiner",
+      13
+     ],
+     [
+      "Court ~ Count",
+      12
+     ],
+     [
+      "Karágina ~ Kuragina",
+      4
+     ],
+     [
+      "Bolkónski, ~ Bolkonsky",
+      4
+     ],
+     [
+      "Wostóv ~ Rostov",
+      4
+     ]
+    ]
+   },
+   "1 from 6, 2 from 10; none": {
+    "exact": 5210,
+    "wrong": 674,
+    "wrongPer10kWords": 38.2,
+    "shareRight": 0.885,
+    "examples": [
+     [
+      "young ~ Younge",
+      226
+     ],
+     [
+      "Mr. Collins ~ Mrs. Collins",
+      130
+     ],
+     [
+      "Andrew ~ Andrea",
+      92
+     ],
+     [
+      "easily ~ Vasily",
+      30
+     ],
+     [
+      "younger ~ Younge",
+      23
+     ],
+     [
+      "Young ~ Younge",
+      23
+     ],
+     [
+      "madam, ~ Madame",
+      14
+     ],
+     [
+      "Mrs. Gardiner ~ Mr. Gardiner",
+      13
+     ]
+    ]
+   },
+   "1 from 6, 2 from 10; capital kept": {
+    "exact": 5210,
+    "wrong": 306,
+    "wrongPer10kWords": 17.3,
+    "shareRight": 0.945,
+    "examples": [
+     [
+      "Mr. Collins ~ Mrs. Collins",
+      130
+     ],
+     [
+      "Andrew ~ Andrea",
+      92
+     ],
+     [
+      "Young ~ Younge",
+      23
+     ],
+     [
+      "Mrs. Gardiner ~ Mr. Gardiner",
+      13
+     ],
+     [
+      "Karágina ~ Kuragina",
+      4
+     ],
+     [
+      "Bolkónski, ~ Bolkonskaïa",
+      4
+     ],
+     [
+      "Alexander ~ Alexandre",
+      4
+     ],
+     [
+      "Wostóv ~ Rostov",
+      4
+     ]
+    ]
+   },
+   "1 from 6, 2 from 10; first letter the same": {
+    "exact": 5210,
+    "wrong": 636,
+    "wrongPer10kWords": 36,
+    "shareRight": 0.891,
+    "examples": [
+     [
+      "young ~ Younge",
+      226
+     ],
+     [
+      "Mr. Collins ~ Mrs. Collins",
+      130
+     ],
+     [
+      "Andrew ~ Andrea",
+      92
+     ],
+     [
+      "younger ~ Younge",
+      23
+     ],
+     [
+      "Young ~ Younge",
+      23
+     ],
+     [
+      "madam, ~ Madame",
+      14
+     ],
+     [
+      "Mrs. Gardiner ~ Mr. Gardiner",
+      13
+     ],
+     [
+      "earnest ~ Ernest",
+      12
+     ]
+    ]
+   },
+   "1 from 6, 2 from 10; as many words": {
+    "exact": 5210,
+    "wrong": 674,
+    "wrongPer10kWords": 38.2,
+    "shareRight": 0.885,
+    "examples": [
+     [
+      "young ~ Younge",
+      226
+     ],
+     [
+      "Mr. Collins ~ Mrs. Collins",
+      130
+     ],
+     [
+      "Andrew ~ Andrea",
+      92
+     ],
+     [
+      "easily ~ Vasily",
+      30
+     ],
+     [
+      "younger ~ Younge",
+      23
+     ],
+     [
+      "Young ~ Younge",
+      23
+     ],
+     [
+      "madam, ~ Madame",
+      14
+     ],
+     [
+      "Mrs. Gardiner ~ Mr. Gardiner",
+      13
+     ]
+    ]
+   },
+   "1 from 6, 2 from 10; capital kept, as many words": {
+    "exact": 5210,
+    "wrong": 306,
+    "wrongPer10kWords": 17.3,
+    "shareRight": 0.945,
+    "examples": [
+     [
+      "Mr. Collins ~ Mrs. Collins",
+      130
+     ],
+     [
+      "Andrew ~ Andrea",
+      92
+     ],
+     [
+      "Young ~ Younge",
+      23
+     ],
+     [
+      "Mrs. Gardiner ~ Mr. Gardiner",
+      13
+     ],
+     [
+      "Karágina ~ Kuragina",
+      4
+     ],
+     [
+      "Bolkónski, ~ Bolkonskaïa",
+      4
+     ],
+     [
+      "Alexander ~ Alexandre",
+      4
+     ],
+     [
+      "Wostóv ~ Rostov",
+      4
+     ]
+    ]
+   },
+   "1 from 8, 2 from 12; none": {
+    "exact": 5210,
+    "wrong": 184,
+    "wrongPer10kWords": 10.4,
+    "shareRight": 0.966,
+    "examples": [
+     [
+      "Mr. Collins ~ Mrs. Collins",
+      130
+     ],
+     [
+      "Mrs. Gardiner ~ Mr. Gardiner",
+      13
+     ],
+     [
+      "Bolkónski ~ Bolkonsky",
+      10
+     ],
+     [
+      "Karágina ~ Kuragina",
+      4
+     ],
+     [
+      "Alexander ~ Alexandre",
+      4
+     ],
+     [
+      "Sergéevich ~ Sergeyevich",
+      2
+     ],
+     [
+      "Nikoláevich. ~ Nikolayevich",
+      2
+     ],
+     [
+      "Andréevich ~ Andreyevich",
+      2
+     ]
+    ]
+   },
+   "1 from 8, 2 from 12; capital kept": {
+    "exact": 5210,
+    "wrong": 179,
+    "wrongPer10kWords": 10.1,
+    "shareRight": 0.967,
+    "examples": [
+     [
+      "Mr. Collins ~ Mrs. Collins",
+      130
+     ],
+     [
+      "Mrs. Gardiner ~ Mr. Gardiner",
+      13
+     ],
+     [
+      "Bolkónski ~ Bolkonsky",
+      10
+     ],
+     [
+      "Karágina ~ Kuragina",
+      4
+     ],
+     [
+      "Alexander ~ Alexandre",
+      4
+     ],
+     [
+      "Sergéevich ~ Sergeyevich",
+      2
+     ],
+     [
+      "Nikoláevich. ~ Nikolayevich",
+      2
+     ],
+     [
+      "Andréevich ~ Andreyevich",
+      2
+     ]
+    ]
+   },
+   "1 from 8, 2 from 12; first letter the same": {
+    "exact": 5210,
+    "wrong": 181,
+    "wrongPer10kWords": 10.3,
+    "shareRight": 0.966,
+    "examples": [
+     [
+      "Mr. Collins ~ Mrs. Collins",
+      130
+     ],
+     [
+      "Mrs. Gardiner ~ Mr. Gardiner",
+      13
+     ],
+     [
+      "Bolkónski ~ Bolkonsky",
+      10
+     ],
+     [
+      "Karágina ~ Kuragina",
+      4
+     ],
+     [
+      "Alexander ~ Alexandre",
+      4
+     ],
+     [
+      "Sergéevich ~ Sergeyevich",
+      2
+     ],
+     [
+      "Nikoláevich. ~ Nikolayevich",
+      2
+     ],
+     [
+      "Andréevich ~ Andreyevich",
+      2
+     ]
+    ]
+   },
+   "1 from 8, 2 from 12; as many words": {
+    "exact": 5210,
+    "wrong": 184,
+    "wrongPer10kWords": 10.4,
+    "shareRight": 0.966,
+    "examples": [
+     [
+      "Mr. Collins ~ Mrs. Collins",
+      130
+     ],
+     [
+      "Mrs. Gardiner ~ Mr. Gardiner",
+      13
+     ],
+     [
+      "Bolkónski ~ Bolkonsky",
+      10
+     ],
+     [
+      "Karágina ~ Kuragina",
+      4
+     ],
+     [
+      "Alexander ~ Alexandre",
+      4
+     ],
+     [
+      "Sergéevich ~ Sergeyevich",
+      2
+     ],
+     [
+      "Nikoláevich. ~ Nikolayevich",
+      2
+     ],
+     [
+      "Andréevich ~ Andreyevich",
+      2
+     ]
+    ]
+   },
+   "1 from 8, 2 from 12; capital kept, as many words": {
+    "exact": 5210,
+    "wrong": 179,
+    "wrongPer10kWords": 10.1,
+    "shareRight": 0.967,
+    "examples": [
+     [
+      "Mr. Collins ~ Mrs. Collins",
+      130
+     ],
+     [
+      "Mrs. Gardiner ~ Mr. Gardiner",
+      13
+     ],
+     [
+      "Bolkónski ~ Bolkonsky",
+      10
+     ],
+     [
+      "Karágina ~ Kuragina",
+      4
+     ],
+     [
+      "Alexander ~ Alexandre",
+      4
+     ],
+     [
+      "Sergéevich ~ Sergeyevich",
+      2
+     ],
+     [
+      "Nikoláevich. ~ Nikolayevich",
+      2
+     ],
+     [
+      "Andréevich ~ Andreyevich",
+      2
+     ]
+    ]
+   },
+   "1 from 5, never 2; none": {
+    "exact": 5211,
+    "wrong": 863,
+    "wrongPer10kWords": 48.9,
+    "shareRight": 0.858,
+    "examples": [
+     [
+      "young ~ Younge",
+      226
+     ],
+     [
+      "Mr. Collins ~ Mrs. Collins",
+      130
+     ],
+     [
+      "Andrew ~ Andrea",
+      93
+     ],
+     [
+      "court ~ Count",
+      38
+     ],
+     [
+      "easily ~ Vasily",
+      30
+     ],
+     [
+      "sorry ~ Lorry",
+      27
+     ],
+     [
+      "younger ~ Younge",
+      23
+     ],
+     [
+      "Young ~ Younge",
+      23
+     ]
+    ]
+   },
+   "1 from 5, never 2; capital kept": {
+    "exact": 5211,
+    "wrong": 324,
+    "wrongPer10kWords": 18.4,
+    "shareRight": 0.941,
+    "examples": [
+     [
+      "Mr. Collins ~ Mrs. Collins",
+      130
+     ],
+     [
+      "Andrew ~ Andrea",
+      93
+     ],
+     [
+      "Young ~ Younge",
+      23
+     ],
+     [
+      "Mrs. Gardiner ~ Mr. Gardiner",
+      13
+     ],
+     [
+      "Court ~ Count",
+      12
+     ],
+     [
+      "Bolkónski ~ Bolkonsky",
+      11
+     ],
+     [
+      "Karágina ~ Kuragina",
+      4
+     ],
+     [
+      "Nikoláevich ~ Nikolayevich",
+      4
+     ]
+    ]
+   },
+   "1 from 5, never 2; first letter the same": {
+    "exact": 5211,
+    "wrong": 726,
+    "wrongPer10kWords": 41.1,
+    "shareRight": 0.878,
+    "examples": [
+     [
+      "young ~ Younge",
+      226
+     ],
+     [
+      "Mr. Collins ~ Mrs. Collins",
+      130
+     ],
+     [
+      "Andrew ~ Andrea",
+      93
+     ],
+     [
+      "court ~ Count",
+      38
+     ],
+     [
+      "younger ~ Younge",
+      23
+     ],
+     [
+      "Young ~ Younge",
+      23
+     ],
+     [
+      "sofa ~ Sofya",
+      16
+     ],
+     [
+      "madam, ~ Madame",
+      14
+     ]
+    ]
+   },
+   "1 from 5, never 2; as many words": {
+    "exact": 5211,
+    "wrong": 863,
+    "wrongPer10kWords": 48.9,
+    "shareRight": 0.858,
+    "examples": [
+     [
+      "young ~ Younge",
+      226
+     ],
+     [
+      "Mr. Collins ~ Mrs. Collins",
+      130
+     ],
+     [
+      "Andrew ~ Andrea",
+      93
+     ],
+     [
+      "court ~ Count",
+      38
+     ],
+     [
+      "easily ~ Vasily",
+      30
+     ],
+     [
+      "sorry ~ Lorry",
+      27
+     ],
+     [
+      "younger ~ Younge",
+      23
+     ],
+     [
+      "Young ~ Younge",
+      23
+     ]
+    ]
+   },
+   "1 from 5, never 2; capital kept, as many words": {
+    "exact": 5211,
+    "wrong": 324,
+    "wrongPer10kWords": 18.4,
+    "shareRight": 0.941,
+    "examples": [
+     [
+      "Mr. Collins ~ Mrs. Collins",
+      130
+     ],
+     [
+      "Andrew ~ Andrea",
+      93
+     ],
+     [
+      "Young ~ Younge",
+      23
+     ],
+     [
+      "Mrs. Gardiner ~ Mr. Gardiner",
+      13
+     ],
+     [
+      "Court ~ Count",
+      12
+     ],
+     [
+      "Bolkónski ~ Bolkonsky",
+      11
+     ],
+     [
+      "Karágina ~ Kuragina",
+      4
+     ],
+     [
+      "Nikoláevich ~ Nikolayevich",
+      4
+     ]
+    ]
+   },
+   "1 from 8, never 2; none": {
+    "exact": 5211,
+    "wrong": 183,
+    "wrongPer10kWords": 10.4,
+    "shareRight": 0.966,
+    "examples": [
+     [
+      "Mr. Collins ~ Mrs. Collins",
+      130
+     ],
+     [
+      "Mrs. Gardiner ~ Mr. Gardiner",
+      13
+     ],
+     [
+      "Bolkónski ~ Bolkonsky",
+      11
+     ],
+     [
+      "Karágina ~ Kuragina",
+      4
+     ],
+     [
+      "Nikoláevich ~ Nikolayevich",
+      4
+     ],
+     [
+      "Alexander ~ Alexandre",
+      4
+     ],
+     [
+      "Sergéevich ~ Sergeyevich",
+      2
+     ],
+     [
+      "Andréevich ~ Andreyevich",
+      2
+     ]
+    ]
+   },
+   "1 from 8, never 2; capital kept": {
+    "exact": 5211,
+    "wrong": 178,
+    "wrongPer10kWords": 10.1,
+    "shareRight": 0.967,
+    "examples": [
+     [
+      "Mr. Collins ~ Mrs. Collins",
+      130
+     ],
+     [
+      "Mrs. Gardiner ~ Mr. Gardiner",
+      13
+     ],
+     [
+      "Bolkónski ~ Bolkonsky",
+      11
+     ],
+     [
+      "Karágina ~ Kuragina",
+      4
+     ],
+     [
+      "Nikoláevich ~ Nikolayevich",
+      4
+     ],
+     [
+      "Alexander ~ Alexandre",
+      4
+     ],
+     [
+      "Sergéevich ~ Sergeyevich",
+      2
+     ],
+     [
+      "Andréevich ~ Andreyevich",
+      2
+     ]
+    ]
+   },
+   "1 from 8, never 2; first letter the same": {
+    "exact": 5211,
+    "wrong": 180,
+    "wrongPer10kWords": 10.2,
+    "shareRight": 0.967,
+    "examples": [
+     [
+      "Mr. Collins ~ Mrs. Collins",
+      130
+     ],
+     [
+      "Mrs. Gardiner ~ Mr. Gardiner",
+      13
+     ],
+     [
+      "Bolkónski ~ Bolkonsky",
+      11
+     ],
+     [
+      "Karágina ~ Kuragina",
+      4
+     ],
+     [
+      "Nikoláevich ~ Nikolayevich",
+      4
+     ],
+     [
+      "Alexander ~ Alexandre",
+      4
+     ],
+     [
+      "Sergéevich ~ Sergeyevich",
+      2
+     ],
+     [
+      "Andréevich ~ Andreyevich",
+      2
+     ]
+    ]
+   },
+   "1 from 8, never 2; as many words": {
+    "exact": 5211,
+    "wrong": 183,
+    "wrongPer10kWords": 10.4,
+    "shareRight": 0.966,
+    "examples": [
+     [
+      "Mr. Collins ~ Mrs. Collins",
+      130
+     ],
+     [
+      "Mrs. Gardiner ~ Mr. Gardiner",
+      13
+     ],
+     [
+      "Bolkónski ~ Bolkonsky",
+      11
+     ],
+     [
+      "Karágina ~ Kuragina",
+      4
+     ],
+     [
+      "Nikoláevich ~ Nikolayevich",
+      4
+     ],
+     [
+      "Alexander ~ Alexandre",
+      4
+     ],
+     [
+      "Sergéevich ~ Sergeyevich",
+      2
+     ],
+     [
+      "Andréevich ~ Andreyevich",
+      2
+     ]
+    ]
+   },
+   "1 from 8, never 2; capital kept, as many words": {
+    "exact": 5211,
+    "wrong": 178,
+    "wrongPer10kWords": 10.1,
+    "shareRight": 0.967,
+    "examples": [
+     [
+      "Mr. Collins ~ Mrs. Collins",
+      130
+     ],
+     [
+      "Mrs. Gardiner ~ Mr. Gardiner",
+      13
+     ],
+     [
+      "Bolkónski ~ Bolkonsky",
+      11
+     ],
+     [
+      "Karágina ~ Kuragina",
+      4
+     ],
+     [
+      "Nikoláevich ~ Nikolayevich",
+      4
+     ],
+     [
+      "Alexander ~ Alexandre",
+      4
+     ],
+     [
+      "Sergéevich ~ Sergeyevich",
+      2
+     ],
+     [
+      "Andréevich ~ Andreyevich",
+      2
+     ]
+    ]
+   }
+  }
+ },
+ "1,000 largest cities": {
+  "terms": 1000,
+  "words": 176531,
+  "rules": {
+   "1 from 4, 2 from 8; none": {
+    "exact": 257,
+    "wrong": 3004,
+    "wrongPer10kWords": 170.2,
+    "shareRight": 0.079,
+    "examples": [
+     [
+      "than ~ Thāne",
+      282
+     ],
+     [
+      "some ~ Rome",
+      247
+     ],
+     [
+      "here ~ Heze",
+      159
+     ],
+     [
+      "come ~ Rome",
+      148
+     ],
+     [
+      "same ~ Salé",
+      133
+     ],
+     [
+      "day ~ Daye",
+      121
+     ],
+     [
+      "quite ~ Quito",
+      120
+     ],
+     [
+      "take ~ Takeo",
+      107
+     ]
+    ]
+   },
+   "1 from 4, 2 from 8; capital kept": {
+    "exact": 257,
+    "wrong": 279,
+    "wrongPer10kWords": 15.8,
+    "shareRight": 0.479,
+    "examples": [
+     [
+      "Faria ~ Zaria",
+      48
+     ],
+     [
+      "Come ~ Rome",
+      36
+     ],
+     [
+      "Sónya ~ Konya",
+      35
+     ],
+     [
+      "Here ~ Heze",
+      29
+     ],
+     [
+      "Some ~ Rome",
+      16
+     ],
+     [
+      "Méran ~ Medan",
+      16
+     ],
+     [
+      "Maria ~ Zaria",
+      14
+     ],
+     [
+      "Thank ~ Thāne",
+      10
+     ]
+    ]
+   },
+   "1 from 4, 2 from 8; first letter the same": {
+    "exact": 257,
+    "wrong": 2133,
+    "wrongPer10kWords": 120.8,
+    "shareRight": 0.108,
+    "examples": [
+     [
+      "than ~ Thāne",
+      282
+     ],
+     [
+      "here ~ Heze",
+      159
+     ],
+     [
+      "same ~ Salé",
+      133
+     ],
+     [
+      "day ~ Daye",
+      121
+     ],
+     [
+      "quite ~ Quito",
+      120
+     ],
+     [
+      "take ~ Takeo",
+      107
+     ],
+     [
+      "a man ~ Amman",
+      102
+     ],
+     [
+      "love ~ Lomé",
+      96
+     ]
+    ]
+   },
+   "1 from 4, 2 from 8; as many words": {
+    "exact": 257,
+    "wrong": 2879,
+    "wrongPer10kWords": 163.1,
+    "shareRight": 0.082,
+    "examples": [
+     [
+      "than ~ Thāne",
+      282
+     ],
+     [
+      "some ~ Rome",
+      247
+     ],
+     [
+      "here ~ Heze",
+      159
+     ],
+     [
+      "come ~ Rome",
+      148
+     ],
+     [
+      "same ~ Salé",
+      133
+     ],
+     [
+      "day ~ Daye",
+      121
+     ],
+     [
+      "quite ~ Quito",
+      120
+     ],
+     [
+      "take ~ Takeo",
+      107
+     ]
+    ]
+   },
+   "1 from 4, 2 from 8; capital kept, as many words": {
+    "exact": 257,
+    "wrong": 272,
+    "wrongPer10kWords": 15.4,
+    "shareRight": 0.486,
+    "examples": [
+     [
+      "Faria ~ Zaria",
+      48
+     ],
+     [
+      "Come ~ Rome",
+      36
+     ],
+     [
+      "Sónya ~ Konya",
+      35
+     ],
+     [
+      "Here ~ Heze",
+      29
+     ],
+     [
+      "Some ~ Rome",
+      16
+     ],
+     [
+      "Méran ~ Medan",
+      16
+     ],
+     [
+      "Maria ~ Zaria",
+      14
+     ],
+     [
+      "Thank ~ Thāne",
+      10
+     ]
+    ]
+   },
+   "1 from 5, 2 from 9; none": {
+    "exact": 257,
+    "wrong": 1175,
+    "wrongPer10kWords": 66.6,
+    "shareRight": 0.179,
+    "examples": [
+     [
+      "than ~ Thāne",
+      282
+     ],
+     [
+      "quite ~ Quito",
+      120
+     ],
+     [
+      "take ~ Takeo",
+      107
+     ],
+     [
+      "a man ~ Amman",
+      102
+     ],
+     [
+      "taken ~ Takeo",
+      56
+     ],
+     [
+      "Faria ~ Zaria",
+      48
+     ],
+     [
+      "turn ~ Turin",
+      42
+     ],
+     [
+      "change ~ Changde",
+      41
+     ]
+    ]
+   },
+   "1 from 5, 2 from 9; capital kept": {
+    "exact": 257,
+    "wrong": 158,
+    "wrongPer10kWords": 9,
+    "shareRight": 0.619,
+    "examples": [
+     [
+      "Faria ~ Zaria",
+      48
+     ],
+     [
+      "Sónya ~ Konya",
+      35
+     ],
+     [
+      "Méran ~ Medan",
+      16
+     ],
+     [
+      "Maria ~ Zaria",
+      14
+     ],
+     [
+      "Thank ~ Thāne",
+      10
+     ],
+     [
+      "Take ~ Takeo",
+      9
+     ],
+     [
+      "Change ~ Changde",
+      3
+     ],
+     [
+      "Nataly ~ Natal",
+      3
+     ]
+    ]
+   },
+   "1 from 5, 2 from 9; first letter the same": {
+    "exact": 257,
+    "wrong": 1019,
+    "wrongPer10kWords": 57.7,
+    "shareRight": 0.201,
+    "examples": [
+     [
+      "than ~ Thāne",
+      282
+     ],
+     [
+      "quite ~ Quito",
+      120
+     ],
+     [
+      "take ~ Takeo",
+      107
+     ],
+     [
+      "a man ~ Amman",
+      102
+     ],
+     [
+      "taken ~ Takeo",
+      56
+     ],
+     [
+      "turn ~ Turin",
+      42
+     ],
+     [
+      "change ~ Changde",
+      41
+     ],
+     [
+      "mean ~ Medan",
+      33
+     ]
+    ]
+   },
+   "1 from 5, 2 from 9; as many words": {
+    "exact": 257,
+    "wrong": 1067,
+    "wrongPer10kWords": 60.4,
+    "shareRight": 0.194,
+    "examples": [
+     [
+      "than ~ Thāne",
+      282
+     ],
+     [
+      "quite ~ Quito",
+      120
+     ],
+     [
+      "take ~ Takeo",
+      107
+     ],
+     [
+      "taken ~ Takeo",
+      56
+     ],
+     [
+      "Faria ~ Zaria",
+      48
+     ],
+     [
+      "turn ~ Turin",
+      42
+     ],
+     [
+      "change ~ Changde",
+      41
+     ],
+     [
+      "Sónya ~ Konya",
+      35
+     ]
+    ]
+   },
+   "1 from 5, 2 from 9; capital kept, as many words": {
+    "exact": 257,
+    "wrong": 156,
+    "wrongPer10kWords": 8.8,
+    "shareRight": 0.622,
+    "examples": [
+     [
+      "Faria ~ Zaria",
+      48
+     ],
+     [
+      "Sónya ~ Konya",
+      35
+     ],
+     [
+      "Méran ~ Medan",
+      16
+     ],
+     [
+      "Maria ~ Zaria",
+      14
+     ],
+     [
+      "Thank ~ Thāne",
+      10
+     ],
+     [
+      "Take ~ Takeo",
+      9
+     ],
+     [
+      "Change ~ Changde",
+      3
+     ],
+     [
+      "Nataly ~ Natal",
+      3
+     ]
+    ]
+   },
+   "1 from 6, 2 from 10; none": {
+    "exact": 257,
+    "wrong": 159,
+    "wrongPer10kWords": 9,
+    "shareRight": 0.618,
+    "examples": [
+     [
+      "change ~ Changde",
+      41
+     ],
+     [
+      "changed ~ Changde",
+      23
+     ],
+     [
+      "dining ~ Xining",
+      15
+     ],
+     [
+      "sprang ~ Serang",
+      10
+     ],
+     [
+      "changing ~ Changning",
+      9
+     ],
+     [
+      "joining ~ Jining",
+      5
+     ],
+     [
+      "linen ~ Linfen",
+      5
+     ],
+     [
+      "put an ~ Putian",
+      4
+     ]
+    ]
+   },
+   "1 from 6, 2 from 10; capital kept": {
+    "exact": 257,
+    "wrong": 14,
+    "wrongPer10kWords": 0.8,
+    "shareRight": 0.948,
+    "examples": [
+     [
+      "Change ~ Changde",
+      3
+     ],
+     [
+      "Queen ~ Queens",
+      3
+     ],
+     [
+      "Queen. ~ Queens",
+      3
+     ],
+     [
+      "Queen, ~ Queens",
+      3
+     ],
+     [
+      "Natálya ~ Antalya",
+      1
+     ],
+     [
+      "Meilhan ~ Meishan",
+      1
+     ]
+    ]
+   },
+   "1 from 6, 2 from 10; first letter the same": {
+    "exact": 257,
+    "wrong": 131,
+    "wrongPer10kWords": 7.4,
+    "shareRight": 0.662,
+    "examples": [
+     [
+      "change ~ Changde",
+      41
+     ],
+     [
+      "changed ~ Changde",
+      23
+     ],
+     [
+      "sprang ~ Serang",
+      10
+     ],
+     [
+      "changing ~ Changning",
+      9
+     ],
+     [
+      "joining ~ Jining",
+      5
+     ],
+     [
+      "linen ~ Linfen",
+      5
+     ],
+     [
+      "put an ~ Putian",
+      4
+     ],
+     [
+      "settle ~ Seattle",
+      4
+     ]
+    ]
+   },
+   "1 from 6, 2 from 10; as many words": {
+    "exact": 257,
+    "wrong": 155,
+    "wrongPer10kWords": 8.8,
+    "shareRight": 0.624,
+    "examples": [
+     [
+      "change ~ Changde",
+      41
+     ],
+     [
+      "changed ~ Changde",
+      23
+     ],
+     [
+      "dining ~ Xining",
+      15
+     ],
+     [
+      "sprang ~ Serang",
+      10
+     ],
+     [
+      "changing ~ Changning",
+      9
+     ],
+     [
+      "joining ~ Jining",
+      5
+     ],
+     [
+      "linen ~ Linfen",
+      5
+     ],
+     [
+      "settle ~ Seattle",
+      4
+     ]
+    ]
+   },
+   "1 from 6, 2 from 10; capital kept, as many words": {
+    "exact": 257,
+    "wrong": 14,
+    "wrongPer10kWords": 0.8,
+    "shareRight": 0.948,
+    "examples": [
+     [
+      "Change ~ Changde",
+      3
+     ],
+     [
+      "Queen ~ Queens",
+      3
+     ],
+     [
+      "Queen. ~ Queens",
+      3
+     ],
+     [
+      "Queen, ~ Queens",
+      3
+     ],
+     [
+      "Natálya ~ Antalya",
+      1
+     ],
+     [
+      "Meilhan ~ Meishan",
+      1
+     ]
+    ]
+   },
+   "1 from 8, 2 from 12; none": {
+    "exact": 257,
+    "wrong": 10,
+    "wrongPer10kWords": 0.6,
+    "shareRight": 0.963,
+    "examples": [
+     [
+      "changing ~ Changning",
+      9
+     ],
+     [
+      "general wants ~ General Santos",
+      1
+     ]
+    ]
+   },
+   "1 from 8, 2 from 12; capital kept": {
+    "exact": 257,
+    "wrong": 0,
+    "wrongPer10kWords": 0,
+    "shareRight": 1,
+    "examples": []
+   },
+   "1 from 8, 2 from 12; first letter the same": {
+    "exact": 257,
+    "wrong": 10,
+    "wrongPer10kWords": 0.6,
+    "shareRight": 0.963,
+    "examples": [
+     [
+      "changing ~ Changning",
+      9
+     ],
+     [
+      "general wants ~ General Santos",
+      1
+     ]
+    ]
+   },
+   "1 from 8, 2 from 12; as many words": {
+    "exact": 257,
+    "wrong": 10,
+    "wrongPer10kWords": 0.6,
+    "shareRight": 0.963,
+    "examples": [
+     [
+      "changing ~ Changning",
+      9
+     ],
+     [
+      "general wants ~ General Santos",
+      1
+     ]
+    ]
+   },
+   "1 from 8, 2 from 12; capital kept, as many words": {
+    "exact": 257,
+    "wrong": 0,
+    "wrongPer10kWords": 0,
+    "shareRight": 1,
+    "examples": []
+   },
+   "1 from 5, never 2; none": {
+    "exact": 257,
+    "wrong": 1152,
+    "wrongPer10kWords": 65.3,
+    "shareRight": 0.182,
+    "examples": [
+     [
+      "than ~ Thāne",
+      282
+     ],
+     [
+      "quite ~ Quito",
+      120
+     ],
+     [
+      "take ~ Takeo",
+      107
+     ],
+     [
+      "a man ~ Amman",
+      102
+     ],
+     [
+      "taken ~ Takeo",
+      56
+     ],
+     [
+      "Faria ~ Zaria",
+      48
+     ],
+     [
+      "turn ~ Turin",
+      42
+     ],
+     [
+      "change ~ Changde",
+      41
+     ]
+    ]
+   },
+   "1 from 5, never 2; capital kept": {
+    "exact": 257,
+    "wrong": 157,
+    "wrongPer10kWords": 8.9,
+    "shareRight": 0.621,
+    "examples": [
+     [
+      "Faria ~ Zaria",
+      48
+     ],
+     [
+      "Sónya ~ Konya",
+      35
+     ],
+     [
+      "Méran ~ Medan",
+      16
+     ],
+     [
+      "Maria ~ Zaria",
+      14
+     ],
+     [
+      "Thank ~ Thāne",
+      10
+     ],
+     [
+      "Take ~ Takeo",
+      9
+     ],
+     [
+      "Change ~ Changde",
+      3
+     ],
+     [
+      "Nataly ~ Natal",
+      3
+     ]
+    ]
+   },
+   "1 from 5, never 2; first letter the same": {
+    "exact": 257,
+    "wrong": 1014,
+    "wrongPer10kWords": 57.4,
+    "shareRight": 0.202,
+    "examples": [
+     [
+      "than ~ Thāne",
+      282
+     ],
+     [
+      "quite ~ Quito",
+      120
+     ],
+     [
+      "take ~ Takeo",
+      107
+     ],
+     [
+      "a man ~ Amman",
+      102
+     ],
+     [
+      "taken ~ Takeo",
+      56
+     ],
+     [
+      "turn ~ Turin",
+      42
+     ],
+     [
+      "change ~ Changde",
+      41
+     ],
+     [
+      "mean ~ Medan",
+      33
+     ]
+    ]
+   },
+   "1 from 5, never 2; as many words": {
+    "exact": 257,
+    "wrong": 1044,
+    "wrongPer10kWords": 59.1,
+    "shareRight": 0.198,
+    "examples": [
+     [
+      "than ~ Thāne",
+      282
+     ],
+     [
+      "quite ~ Quito",
+      120
+     ],
+     [
+      "take ~ Takeo",
+      107
+     ],
+     [
+      "taken ~ Takeo",
+      56
+     ],
+     [
+      "Faria ~ Zaria",
+      48
+     ],
+     [
+      "turn ~ Turin",
+      42
+     ],
+     [
+      "change ~ Changde",
+      41
+     ],
+     [
+      "Sónya ~ Konya",
+      35
+     ]
+    ]
+   },
+   "1 from 5, never 2; capital kept, as many words": {
+    "exact": 257,
+    "wrong": 155,
+    "wrongPer10kWords": 8.8,
+    "shareRight": 0.624,
+    "examples": [
+     [
+      "Faria ~ Zaria",
+      48
+     ],
+     [
+      "Sónya ~ Konya",
+      35
+     ],
+     [
+      "Méran ~ Medan",
+      16
+     ],
+     [
+      "Maria ~ Zaria",
+      14
+     ],
+     [
+      "Thank ~ Thāne",
+      10
+     ],
+     [
+      "Take ~ Takeo",
+      9
+     ],
+     [
+      "Change ~ Changde",
+      3
+     ],
+     [
+      "Nataly ~ Natal",
+      3
+     ]
+    ]
+   },
+   "1 from 8, never 2; none": {
+    "exact": 257,
+    "wrong": 9,
+    "wrongPer10kWords": 0.5,
+    "shareRight": 0.966,
+    "examples": [
+     [
+      "changing ~ Changning",
+      9
+     ]
+    ]
+   },
+   "1 from 8, never 2; capital kept": {
+    "exact": 257,
+    "wrong": 0,
+    "wrongPer10kWords": 0,
+    "shareRight": 1,
+    "examples": []
+   },
+   "1 from 8, never 2; first letter the same": {
+    "exact": 257,
+    "wrong": 9,
+    "wrongPer10kWords": 0.5,
+    "shareRight": 0.966,
+    "examples": [
+     [
+      "changing ~ Changning",
+      9
+     ]
+    ]
+   },
+   "1 from 8, never 2; as many words": {
+    "exact": 257,
+    "wrong": 9,
+    "wrongPer10kWords": 0.5,
+    "shareRight": 0.966,
+    "examples": [
+     [
+      "changing ~ Changning",
+      9
+     ]
+    ]
+   },
+   "1 from 8, never 2; capital kept, as many words": {
+    "exact": 257,
+    "wrong": 0,
+    "wrongPer10kWords": 0,
+    "shareRight": 1,
+    "examples": []
+   }
+  }
+ },
+ "10,000 largest cities": {
+  "terms": 10000,
+  "words": 176531,
+  "rules": {
+   "1 from 4, 2 from 8; none": {
+    "exact": 1432,
+    "wrong": 38139,
+    "wrongPer10kWords": 2160.5,
+    "shareRight": 0.036,
+    "examples": [
+     [
+      "the ~ Tahe",
+      8881
+     ],
+     [
+      "and ~ Anda",
+      5087
+     ],
+     [
+      "have ~ Hove",
+      1066
+     ],
+     [
+      "said ~ Saïda",
+      818
+     ],
+     [
+      "but ~ Buta",
+      760
+     ],
+     [
+      "The ~ Tahe",
+      715
+     ],
+     [
+      "were ~ Weru",
+      660
+     ],
+     [
+      "this ~ Thiès",
+      631
+     ]
+    ]
+   },
+   "1 from 4, 2 from 8; capital kept": {
+    "exact": 1432,
+    "wrong": 3834,
+    "wrongPer10kWords": 217.2,
+    "shareRight": 0.272,
+    "examples": [
+     [
+      "The ~ Tahe",
+      715
+     ],
+     [
+      "I am ~ Īlām",
+      305
+     ],
+     [
+      "Dantès ~ Nantes",
+      298
+     ],
+     [
+      "And ~ Anda",
+      253
+     ],
+     [
+      "But ~ Buta",
+      219
+     ],
+     [
+      "Miss ~ Miass",
+      214
+     ],
+     [
+      "Jane ~ Jaén",
+      105
+     ],
+     [
+      "This ~ Thiès",
+      100
+     ]
+    ]
+   },
+   "1 from 4, 2 from 8; first letter the same": {
+    "exact": 1432,
+    "wrong": 32307,
+    "wrongPer10kWords": 1830.1,
+    "shareRight": 0.042,
+    "examples": [
+     [
+      "the ~ Tahe",
+      8881
+     ],
+     [
+      "and ~ Anda",
+      5087
+     ],
+     [
+      "have ~ Hove",
+      1066
+     ],
+     [
+      "said ~ Saïda",
+      818
+     ],
+     [
+      "but ~ Buta",
+      760
+     ],
+     [
+      "The ~ Tahe",
+      715
+     ],
+     [
+      "were ~ Weru",
+      660
+     ],
+     [
+      "this ~ Thiès",
+      631
+     ]
+    ]
+   },
+   "1 from 4, 2 from 8; as many words": {
+    "exact": 1432,
+    "wrong": 36683,
+    "wrongPer10kWords": 2078,
+    "shareRight": 0.038,
+    "examples": [
+     [
+      "the ~ Tahe",
+      8881
+     ],
+     [
+      "and ~ Anda",
+      5087
+     ],
+     [
+      "have ~ Hove",
+      1066
+     ],
+     [
+      "said ~ Saïda",
+      818
+     ],
+     [
+      "but ~ Buta",
+      760
+     ],
+     [
+      "The ~ Tahe",
+      715
+     ],
+     [
+      "were ~ Weru",
+      660
+     ],
+     [
+      "this ~ Thiès",
+      631
+     ]
+    ]
+   },
+   "1 from 4, 2 from 8; capital kept, as many words": {
+    "exact": 1432,
+    "wrong": 3494,
+    "wrongPer10kWords": 197.9,
+    "shareRight": 0.291,
+    "examples": [
+     [
+      "The ~ Tahe",
+      715
+     ],
+     [
+      "Dantès ~ Nantes",
+      298
+     ],
+     [
+      "And ~ Anda",
+      253
+     ],
+     [
+      "But ~ Buta",
+      219
+     ],
+     [
+      "Miss ~ Miass",
+      214
+     ],
+     [
+      "Jane ~ Jaén",
+      105
+     ],
+     [
+      "This ~ Thiès",
+      100
+     ],
+     [
+      "Anna ~ Anda",
+      90
+     ]
+    ]
+   },
+   "1 from 5, 2 from 9; none": {
+    "exact": 1432,
+    "wrong": 8649,
+    "wrongPer10kWords": 489.9,
+    "shareRight": 0.142,
+    "examples": [
+     [
+      "said ~ Saïda",
+      818
+     ],
+     [
+      "this ~ Thiès",
+      631
+     ],
+     [
+      "Dantès ~ Nantes",
+      298
+     ],
+     [
+      "than ~ Thāne",
+      281
+     ],
+     [
+      "Miss ~ Miass",
+      214
+     ],
+     [
+      "upon ~ Lupon",
+      168
+     ],
+     [
+      "here ~ Herne",
+      159
+     ],
+     [
+      "came ~ Cambé",
+      153
+     ]
+    ]
+   },
+   "1 from 5, 2 from 9; capital kept": {
+    "exact": 1432,
+    "wrong": 1408,
+    "wrongPer10kWords": 79.8,
+    "shareRight": 0.504,
+    "examples": [
+     [
+      "Dantès ~ Nantes",
+      298
+     ],
+     [
+      "Miss ~ Miass",
+      214
+     ],
+     [
+      "This ~ Thiès",
+      100
+     ],
+     [
+      "Jerry ~ Derry",
+      76
+     ],
+     [
+      "Borís ~ Borås",
+      66
+     ],
+     [
+      "Darnay ~ Darnah",
+      62
+     ],
+     [
+      "Carton ~ Carson",
+      59
+     ],
+     [
+      "Faria ~ Zaria",
+      48
+     ]
+    ]
+   },
+   "1 from 5, 2 from 9; first letter the same": {
+    "exact": 1432,
+    "wrong": 6974,
+    "wrongPer10kWords": 395.1,
+    "shareRight": 0.17,
+    "examples": [
+     [
+      "said ~ Saïda",
+      818
+     ],
+     [
+      "this ~ Thiès",
+      631
+     ],
+     [
+      "than ~ Thāne",
+      281
+     ],
+     [
+      "Miss ~ Miass",
+      214
+     ],
+     [
+      "here ~ Herne",
+      159
+     ],
+     [
+      "came ~ Cambé",
+      153
+     ],
+     [
+      "make ~ Mbaké",
+      150
+     ],
+     [
+      "asked ~ Asker",
+      139
+     ]
+    ]
+   },
+   "1 from 5, 2 from 9; as many words": {
+    "exact": 1432,
+    "wrong": 8341,
+    "wrongPer10kWords": 472.5,
+    "shareRight": 0.147,
+    "examples": [
+     [
+      "said ~ Saïda",
+      818
+     ],
+     [
+      "this ~ Thiès",
+      631
+     ],
+     [
+      "Dantès ~ Nantes",
+      298
+     ],
+     [
+      "than ~ Thāne",
+      281
+     ],
+     [
+      "Miss ~ Miass",
+      214
+     ],
+     [
+      "upon ~ Lupon",
+      168
+     ],
+     [
+      "here ~ Herne",
+      159
+     ],
+     [
+      "came ~ Cambé",
+      153
+     ]
+    ]
+   },
+   "1 from 5, 2 from 9; capital kept, as many words": {
+    "exact": 1432,
+    "wrong": 1399,
+    "wrongPer10kWords": 79.2,
+    "shareRight": 0.506,
+    "examples": [
+     [
+      "Dantès ~ Nantes",
+      298
+     ],
+     [
+      "Miss ~ Miass",
+      214
+     ],
+     [
+      "This ~ Thiès",
+      100
+     ],
+     [
+      "Jerry ~ Derry",
+      76
+     ],
+     [
+      "Borís ~ Borås",
+      66
+     ],
+     [
+      "Darnay ~ Darnah",
+      62
+     ],
+     [
+      "Carton ~ Carson",
+      59
+     ],
+     [
+      "Faria ~ Zaria",
+      48
+     ]
+    ]
+   },
+   "1 from 6, 2 from 10; none": {
+    "exact": 1432,
+    "wrong": 1937,
+    "wrongPer10kWords": 109.7,
+    "shareRight": 0.425,
+    "examples": [
+     [
+      "Dantès ~ Nantes",
+      298
+     ],
+     [
+      "cannot ~ Carnot",
+      87
+     ],
+     [
+      "Darnay ~ Darnah",
+      62
+     ],
+     [
+      "Carton ~ Carson",
+      59
+     ],
+     [
+      "up and ~ Upland",
+      47
+     ],
+     [
+      "change ~ Changde",
+      41
+     ],
+     [
+      "France ~ Franca",
+      41
+     ],
+     [
+      "strong ~ Sorong",
+      30
+     ]
+    ]
+   },
+   "1 from 6, 2 from 10; capital kept": {
+    "exact": 1432,
+    "wrong": 629,
+    "wrongPer10kWords": 35.6,
+    "shareRight": 0.695,
+    "examples": [
+     [
+      "Dantès ~ Nantes",
+      298
+     ],
+     [
+      "Darnay ~ Darnah",
+      62
+     ],
+     [
+      "Carton ~ Carson",
+      59
+     ],
+     [
+      "France ~ Franca",
+      41
+     ],
+     [
+      "German ~ Kerman",
+      21
+     ],
+     [
+      "Caroline ~ Carolina",
+      15
+     ],
+     [
+      "Colonel ~ Coronel",
+      14
+     ],
+     [
+      "Maria ~ Maricá",
+      14
+     ]
+    ]
+   },
+   "1 from 6, 2 from 10; first letter the same": {
+    "exact": 1432,
+    "wrong": 1312,
+    "wrongPer10kWords": 74.3,
+    "shareRight": 0.522,
+    "examples": [
+     [
+      "cannot ~ Carnot",
+      87
+     ],
+     [
+      "Darnay ~ Darnah",
+      62
+     ],
+     [
+      "Carton ~ Carson",
+      59
+     ],
+     [
+      "up and ~ Upland",
+      47
+     ],
+     [
+      "change ~ Changde",
+      41
+     ],
+     [
+      "France ~ Franca",
+      41
+     ],
+     [
+      "strong ~ Sorong",
+      30
+     ],
+     [
+      "surprised ~ Surprise",
+      29
+     ]
+    ]
+   },
+   "1 from 6, 2 from 10; as many words": {
+    "exact": 1432,
+    "wrong": 1761,
+    "wrongPer10kWords": 99.8,
+    "shareRight": 0.448,
+    "examples": [
+     [
+      "Dantès ~ Nantes",
+      298
+     ],
+     [
+      "cannot ~ Carnot",
+      87
+     ],
+     [
+      "Darnay ~ Darnah",
+      62
+     ],
+     [
+      "Carton ~ Carson",
+      59
+     ],
+     [
+      "change ~ Changde",
+      41
+     ],
+     [
+      "France ~ Franca",
+      41
+     ],
+     [
+      "strong ~ Sorong",
+      30
+     ],
+     [
+      "a long ~ Hạ Long",
+      30
+     ]
+    ]
+   },
+   "1 from 6, 2 from 10; capital kept, as many words": {
+    "exact": 1432,
+    "wrong": 626,
+    "wrongPer10kWords": 35.5,
+    "shareRight": 0.696,
+    "examples": [
+     [
+      "Dantès ~ Nantes",
+      298
+     ],
+     [
+      "Darnay ~ Darnah",
+      62
+     ],
+     [
+      "Carton ~ Carson",
+      59
+     ],
+     [
+      "France ~ Franca",
+      41
+     ],
+     [
+      "German ~ Kerman",
+      21
+     ],
+     [
+      "Caroline ~ Carolina",
+      15
+     ],
+     [
+      "Colonel ~ Coronel",
+      14
+     ],
+     [
+      "Maria ~ Maricá",
+      14
+     ]
+    ]
+   },
+   "1 from 8, 2 from 12; none": {
+    "exact": 1432,
+    "wrong": 192,
+    "wrongPer10kWords": 10.9,
+    "shareRight": 0.882,
+    "examples": [
+     [
+      "surprised ~ Surprise",
+      29
+     ],
+     [
+      "chamber ~ Chamberí",
+      16
+     ],
+     [
+      "Caroline ~ Carolina",
+      15
+     ],
+     [
+      "love and ~ Loveland",
+      11
+     ],
+     [
+      "example ~ Eixample",
+      10
+     ],
+     [
+      "consideration ~ Confederation",
+      10
+     ],
+     [
+      "constant ~ Constanţa",
+      9
+     ],
+     [
+      "changing ~ Changning",
+      9
+     ]
+    ]
+   },
+   "1 from 8, 2 from 12; capital kept": {
+    "exact": 1432,
+    "wrong": 26,
+    "wrongPer10kWords": 1.5,
+    "shareRight": 0.982,
+    "examples": [
+     [
+      "Caroline ~ Carolina",
+      15
+     ],
+     [
+      "Pávlograd ~ Pavlohrad",
+      3
+     ],
+     [
+      "Saint Louis ~ Saint-Louis",
+      2
+     ],
+     [
+      "Puckering ~ Pickering",
+      1
+     ],
+     [
+      "Providence_ ~ Providence",
+      1
+     ],
+     [
+      "Beaufort ~ Beauport",
+      1
+     ],
+     [
+      "Chamber ~ Chamberí",
+      1
+     ],
+     [
+      "Americans ~ Americana",
+      1
+     ]
+    ]
+   },
+   "1 from 8, 2 from 12; first letter the same": {
+    "exact": 1432,
+    "wrong": 184,
+    "wrongPer10kWords": 10.4,
+    "shareRight": 0.886,
+    "examples": [
+     [
+      "surprised ~ Surprise",
+      29
+     ],
+     [
+      "chamber ~ Chamberí",
+      16
+     ],
+     [
+      "Caroline ~ Carolina",
+      15
+     ],
+     [
+      "love and ~ Loveland",
+      11
+     ],
+     [
+      "example ~ Eixample",
+      10
+     ],
+     [
+      "consideration ~ Confederation",
+      10
+     ],
+     [
+      "constant ~ Constanţa",
+      9
+     ],
+     [
+      "changing ~ Changning",
+      9
+     ]
+    ]
+   },
+   "1 from 8, 2 from 12; as many words": {
+    "exact": 1432,
+    "wrong": 175,
+    "wrongPer10kWords": 9.9,
+    "shareRight": 0.891,
+    "examples": [
+     [
+      "surprised ~ Surprise",
+      29
+     ],
+     [
+      "chamber ~ Chamberí",
+      16
+     ],
+     [
+      "Caroline ~ Carolina",
+      15
+     ],
+     [
+      "example ~ Eixample",
+      10
+     ],
+     [
+      "consideration ~ Confederation",
+      10
+     ],
+     [
+      "constant ~ Constanţa",
+      9
+     ],
+     [
+      "changing ~ Changning",
+      9
+     ],
+     [
+      "prepare ~ Parepare",
+      7
+     ]
+    ]
+   },
+   "1 from 8, 2 from 12; capital kept, as many words": {
+    "exact": 1432,
+    "wrong": 24,
+    "wrongPer10kWords": 1.4,
+    "shareRight": 0.984,
+    "examples": [
+     [
+      "Caroline ~ Carolina",
+      15
+     ],
+     [
+      "Pávlograd ~ Pavlohrad",
+      3
+     ],
+     [
+      "Puckering ~ Pickering",
+      1
+     ],
+     [
+      "Providence_ ~ Providence",
+      1
+     ],
+     [
+      "Beaufort ~ Beauport",
+      1
+     ],
+     [
+      "Chamber ~ Chamberí",
+      1
+     ],
+     [
+      "Americans ~ Americana",
+      1
+     ],
+     [
+      "Chambers ~ Chamberí",
+      1
+     ]
+    ]
+   },
+   "1 from 5, never 2; none": {
+    "exact": 1432,
+    "wrong": 8438,
+    "wrongPer10kWords": 478,
+    "shareRight": 0.145,
+    "examples": [
+     [
+      "said ~ Saïda",
+      818
+     ],
+     [
+      "this ~ Thiès",
+      631
+     ],
+     [
+      "Dantès ~ Nantes",
+      298
+     ],
+     [
+      "than ~ Thāne",
+      282
+     ],
+     [
+      "Miss ~ Miass",
+      214
+     ],
+     [
+      "upon ~ Lupon",
+      168
+     ],
+     [
+      "here ~ Herne",
+      159
+     ],
+     [
+      "came ~ Cambé",
+      153
+     ]
+    ]
+   },
+   "1 from 5, never 2; capital kept": {
+    "exact": 1432,
+    "wrong": 1380,
+    "wrongPer10kWords": 78.2,
+    "shareRight": 0.509,
+    "examples": [
+     [
+      "Dantès ~ Nantes",
+      298
+     ],
+     [
+      "Miss ~ Miass",
+      214
+     ],
+     [
+      "This ~ Thiès",
+      100
+     ],
+     [
+      "Jerry ~ Derry",
+      76
+     ],
+     [
+      "Borís ~ Borås",
+      66
+     ],
+     [
+      "Darnay ~ Darnah",
+      62
+     ],
+     [
+      "Carton ~ Carson",
+      59
+     ],
+     [
+      "Faria ~ Zaria",
+      48
+     ]
+    ]
+   },
+   "1 from 5, never 2; first letter the same": {
+    "exact": 1432,
+    "wrong": 6800,
+    "wrongPer10kWords": 385.2,
+    "shareRight": 0.174,
+    "examples": [
+     [
+      "said ~ Saïda",
+      818
+     ],
+     [
+      "this ~ Thiès",
+      631
+     ],
+     [
+      "than ~ Thāne",
+      282
+     ],
+     [
+      "Miss ~ Miass",
+      214
+     ],
+     [
+      "here ~ Herne",
+      159
+     ],
+     [
+      "came ~ Cambé",
+      153
+     ],
+     [
+      "make ~ Mbaké",
+      150
+     ],
+     [
+      "asked ~ Asker",
+      139
+     ]
+    ]
+   },
+   "1 from 5, never 2; as many words": {
+    "exact": 1432,
+    "wrong": 8155,
+    "wrongPer10kWords": 462,
+    "shareRight": 0.149,
+    "examples": [
+     [
+      "said ~ Saïda",
+      818
+     ],
+     [
+      "this ~ Thiès",
+      631
+     ],
+     [
+      "Dantès ~ Nantes",
+      298
+     ],
+     [
+      "than ~ Thāne",
+      282
+     ],
+     [
+      "Miss ~ Miass",
+      214
+     ],
+     [
+      "upon ~ Lupon",
+      168
+     ],
+     [
+      "here ~ Herne",
+      159
+     ],
+     [
+      "came ~ Cambé",
+      153
+     ]
+    ]
+   },
+   "1 from 5, never 2; capital kept, as many words": {
+    "exact": 1432,
+    "wrong": 1372,
+    "wrongPer10kWords": 77.7,
+    "shareRight": 0.511,
+    "examples": [
+     [
+      "Dantès ~ Nantes",
+      298
+     ],
+     [
+      "Miss ~ Miass",
+      214
+     ],
+     [
+      "This ~ Thiès",
+      100
+     ],
+     [
+      "Jerry ~ Derry",
+      76
+     ],
+     [
+      "Borís ~ Borås",
+      66
+     ],
+     [
+      "Darnay ~ Darnah",
+      62
+     ],
+     [
+      "Carton ~ Carson",
+      59
+     ],
+     [
+      "Faria ~ Zaria",
+      48
+     ]
+    ]
+   },
+   "1 from 8, never 2; none": {
+    "exact": 1432,
+    "wrong": 172,
+    "wrongPer10kWords": 9.7,
+    "shareRight": 0.893,
+    "examples": [
+     [
+      "surprised ~ Surprise",
+      29
+     ],
+     [
+      "chamber ~ Chamberí",
+      16
+     ],
+     [
+      "Caroline ~ Carolina",
+      15
+     ],
+     [
+      "love and ~ Loveland",
+      11
+     ],
+     [
+      "example ~ Eixample",
+      10
+     ],
+     [
+      "constant ~ Constanţa",
+      9
+     ],
+     [
+      "changing ~ Changning",
+      9
+     ],
+     [
+      "prepare ~ Parepare",
+      7
+     ]
+    ]
+   },
+   "1 from 8, never 2; capital kept": {
+    "exact": 1432,
+    "wrong": 26,
+    "wrongPer10kWords": 1.5,
+    "shareRight": 0.982,
+    "examples": [
+     [
+      "Caroline ~ Carolina",
+      15
+     ],
+     [
+      "Pávlograd ~ Pavlohrad",
+      3
+     ],
+     [
+      "Saint Louis ~ Saint-Louis",
+      2
+     ],
+     [
+      "Puckering ~ Pickering",
+      1
+     ],
+     [
+      "Providence_ ~ Providence",
+      1
+     ],
+     [
+      "Beaufort ~ Beauport",
+      1
+     ],
+     [
+      "Chamber ~ Chamberí",
+      1
+     ],
+     [
+      "Americans ~ Americana",
+      1
+     ]
+    ]
+   },
+   "1 from 8, never 2; first letter the same": {
+    "exact": 1432,
+    "wrong": 168,
+    "wrongPer10kWords": 9.5,
+    "shareRight": 0.895,
+    "examples": [
+     [
+      "surprised ~ Surprise",
+      29
+     ],
+     [
+      "chamber ~ Chamberí",
+      16
+     ],
+     [
+      "Caroline ~ Carolina",
+      15
+     ],
+     [
+      "love and ~ Loveland",
+      11
+     ],
+     [
+      "example ~ Eixample",
+      10
+     ],
+     [
+      "constant ~ Constanţa",
+      9
+     ],
+     [
+      "changing ~ Changning",
+      9
+     ],
+     [
+      "prepare ~ Parepare",
+      7
+     ]
+    ]
+   },
+   "1 from 8, never 2; as many words": {
+    "exact": 1432,
+    "wrong": 155,
+    "wrongPer10kWords": 8.8,
+    "shareRight": 0.902,
+    "examples": [
+     [
+      "surprised ~ Surprise",
+      29
+     ],
+     [
+      "chamber ~ Chamberí",
+      16
+     ],
+     [
+      "Caroline ~ Carolina",
+      15
+     ],
+     [
+      "example ~ Eixample",
+      10
+     ],
+     [
+      "constant ~ Constanţa",
+      9
+     ],
+     [
+      "changing ~ Changning",
+      9
+     ],
+     [
+      "prepare ~ Parepare",
+      7
+     ],
+     [
+      "chamber, ~ Chamberí",
+      6
+     ]
+    ]
+   },
+   "1 from 8, never 2; capital kept, as many words": {
+    "exact": 1432,
+    "wrong": 24,
+    "wrongPer10kWords": 1.4,
+    "shareRight": 0.984,
+    "examples": [
+     [
+      "Caroline ~ Carolina",
+      15
+     ],
+     [
+      "Pávlograd ~ Pavlohrad",
+      3
+     ],
+     [
+      "Puckering ~ Pickering",
+      1
+     ],
+     [
+      "Providence_ ~ Providence",
+      1
+     ],
+     [
+      "Beaufort ~ Beauport",
+      1
+     ],
+     [
+      "Chamber ~ Chamberí",
+      1
+     ],
+     [
+      "Americans ~ Americana",
+      1
+     ],
+     [
+      "Chambers ~ Chamberí",
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "Kubernetes glossary in its documentation": {
+  "terms": 163,
+  "words": 130016,
+  "rules": {
+   "1 from 4, 2 from 8; none": {
+    "exact": 16417,
+    "wrong": 2681,
+    "wrongPer10kWords": 206.2,
+    "shareRight": 0.86,
+    "examples": [
+     [
+      "note ~ Node",
+      257
+     ],
+     [
+      "same ~ Name",
+      228
+     ],
+     [
+      "-apiserver ~ API server",
+      140
+     ],
+     [
+      "application ~ Applications",
+      81
+     ],
+     [
+      "code ~ Node",
+      80
+     ],
+     [
+      "feature-gates ~ Feature gate",
+      56
+     ],
+     [
+      "match ~ Watch",
+      55
+     ],
+     [
+      "/kubernetes-api ~ Kubernetes API",
+      50
+     ]
+    ]
+   },
+   "1 from 4, 2 from 8; capital kept": {
+    "exact": 16417,
+    "wrong": 273,
+    "wrongPer10kWords": 21,
+    "shareRight": 0.984,
+    "examples": [
+     [
+      "group ~ cgroup",
+      33
+     ],
+     [
+      "keps ~ kOps",
+      18
+     ],
+     [
+      "Note ~ Node",
+      16
+     ],
+     [
+      "etc. ~ etcd",
+      15
+     ],
+     [
+      "Even ~ Event",
+      11
+     ],
+     [
+      "etc/ ~ etcd",
+      10
+     ],
+     [
+      "None ~ Node",
+      10
+     ],
+     [
+      "Match ~ Watch",
+      10
+     ]
+    ]
+   },
+   "1 from 4, 2 from 8; first letter the same": {
+    "exact": 16417,
+    "wrong": 1495,
+    "wrongPer10kWords": 115,
+    "shareRight": 0.917,
+    "examples": [
+     [
+      "note ~ Node",
+      257
+     ],
+     [
+      "application ~ Applications",
+      81
+     ],
+     [
+      "feature-gates ~ Feature gate",
+      56
+     ],
+     [
+      "dynamic-resource-allocation ~ Dynamic Resource Allocation",
+      44
+     ],
+     [
+      "named ~ Name",
+      41
+     ],
+     [
+      "even ~ Event",
+      39
+     ],
+     [
+      "admission-controllers ~ Admission Controller",
+      37
+     ],
+     [
+      "contains ~ Container",
+      36
+     ]
+    ]
+   },
+   "1 from 4, 2 from 8; as many words": {
+    "exact": 16417,
+    "wrong": 1891,
+    "wrongPer10kWords": 145.4,
+    "shareRight": 0.897,
+    "examples": [
+     [
+      "note ~ Node",
+      257
+     ],
+     [
+      "same ~ Name",
+      228
+     ],
+     [
+      "application ~ Applications",
+      81
+     ],
+     [
+      "code ~ Node",
+      80
+     ],
+     [
+      "match ~ Watch",
+      55
+     ],
+     [
+      "named ~ Name",
+      41
+     ],
+     [
+      "even ~ Event",
+      39
+     ],
+     [
+      "contains ~ Container",
+      36
+     ]
+    ]
+   },
+   "1 from 4, 2 from 8; capital kept, as many words": {
+    "exact": 16417,
+    "wrong": 223,
+    "wrongPer10kWords": 17.2,
+    "shareRight": 0.987,
+    "examples": [
+     [
+      "group ~ cgroup",
+      33
+     ],
+     [
+      "keps ~ kOps",
+      18
+     ],
+     [
+      "Note ~ Node",
+      16
+     ],
+     [
+      "etc. ~ etcd",
+      15
+     ],
+     [
+      "Even ~ Event",
+      11
+     ],
+     [
+      "etc/ ~ etcd",
+      10
+     ],
+     [
+      "None ~ Node",
+      10
+     ],
+     [
+      "Match ~ Watch",
+      10
+     ]
+    ]
+   },
+   "1 from 5, 2 from 9; none": {
+    "exact": 16421,
+    "wrong": 1713,
+    "wrongPer10kWords": 131.8,
+    "shareRight": 0.906,
+    "examples": [
+     [
+      "-apiserver ~ API server",
+      140
+     ],
+     [
+      "application ~ Applications",
+      81
+     ],
+     [
+      "feature-gates ~ Feature gate",
+      56
+     ],
+     [
+      "match ~ Watch",
+      55
+     ],
+     [
+      "/kubernetes-api ~ Kubernetes API",
+      50
+     ],
+     [
+      "dynamic-resource-allocation ~ Dynamic Resource Allocation",
+      44
+     ],
+     [
+      "even ~ Event",
+      39
+     ],
+     [
+      "group ~ cgroup",
+      39
+     ]
+    ]
+   },
+   "1 from 5, 2 from 9; capital kept": {
+    "exact": 16421,
+    "wrong": 185,
+    "wrongPer10kWords": 14.2,
+    "shareRight": 0.989,
+    "examples": [
+     [
+      "group ~ cgroup",
+      39
+     ],
+     [
+      "Even ~ Event",
+      11
+     ],
+     [
+      "Match ~ Watch",
+      10
+     ],
+     [
+      "HorizontalPodAutoscaler ~ Horizontal Pod Autoscaler",
+      7
+     ],
+     [
+      "-group ~ cgroup",
+      7
+     ],
+     [
+      "Addons ~ Add-ons",
+      6
+     ],
+     [
+      "PodDisruptionBudget ~ Pod Disruption Budget",
+      6
+     ],
+     [
+      "PATCH ~ Watch",
+      5
+     ]
+    ]
+   },
+   "1 from 5, 2 from 9; first letter the same": {
+    "exact": 16421,
+    "wrong": 946,
+    "wrongPer10kWords": 72.8,
+    "shareRight": 0.946,
+    "examples": [
+     [
+      "application ~ Applications",
+      81
+     ],
+     [
+      "feature-gates ~ Feature gate",
+      56
+     ],
+     [
+      "dynamic-resource-allocation ~ Dynamic Resource Allocation",
+      44
+     ],
+     [
+      "even ~ Event",
+      39
+     ],
+     [
+      "admission-controllers ~ Admission Controller",
+      37
+     ],
+     [
+      "contains ~ Container",
+      36
+     ],
+     [
+      "extension ~ Extensions",
+      30
+     ],
+     [
+      "endpoint ~ Endpoints",
+      28
+     ]
+    ]
+   },
+   "1 from 5, 2 from 9; as many words": {
+    "exact": 16421,
+    "wrong": 954,
+    "wrongPer10kWords": 73.4,
+    "shareRight": 0.945,
+    "examples": [
+     [
+      "application ~ Applications",
+      81
+     ],
+     [
+      "match ~ Watch",
+      55
+     ],
+     [
+      "even ~ Event",
+      39
+     ],
+     [
+      "group ~ cgroup",
+      39
+     ],
+     [
+      "contains ~ Container",
+      36
+     ],
+     [
+      "patch ~ Watch",
+      34
+     ],
+     [
+      "operation ~ Toleration",
+      32
+     ],
+     [
+      "extension ~ Extensions",
+      30
+     ]
+    ]
+   },
+   "1 from 5, 2 from 9; capital kept, as many words": {
+    "exact": 16421,
+    "wrong": 136,
+    "wrongPer10kWords": 10.5,
+    "shareRight": 0.992,
+    "examples": [
+     [
+      "group ~ cgroup",
+      39
+     ],
+     [
+      "Even ~ Event",
+      11
+     ],
+     [
+      "Match ~ Watch",
+      10
+     ],
+     [
+      "-group ~ cgroup",
+      7
+     ],
+     [
+      "Addons ~ Add-ons",
+      6
+     ],
+     [
+      "PATCH ~ Watch",
+      5
+     ],
+     [
+      "Extension ~ Extensions",
+      5
+     ],
+     [
+      "Group ~ cgroup",
+      5
+     ]
+    ]
+   },
+   "1 from 6, 2 from 10; none": {
+    "exact": 16422,
+    "wrong": 1401,
+    "wrongPer10kWords": 107.8,
+    "shareRight": 0.921,
+    "examples": [
+     [
+      "apiserver ~ API server",
+      187
+     ],
+     [
+      "application ~ Applications",
+      81
+     ],
+     [
+      "feature-gates ~ Feature gate",
+      56
+     ],
+     [
+      "/kubernetes-api ~ Kubernetes API",
+      50
+     ],
+     [
+      "dynamic-resource-allocation ~ Dynamic Resource Allocation",
+      44
+     ],
+     [
+      "group ~ cgroup",
+      39
+     ],
+     [
+      "endpoint ~ Endpoints",
+      37
+     ],
+     [
+      "admission-controllers ~ Admission Controller",
+      37
+     ]
+    ]
+   },
+   "1 from 6, 2 from 10; capital kept": {
+    "exact": 16422,
+    "wrong": 179,
+    "wrongPer10kWords": 13.8,
+    "shareRight": 0.989,
+    "examples": [
+     [
+      "group ~ cgroup",
+      39
+     ],
+     [
+      "containerfs ~ containerd",
+      28
+     ],
+     [
+      "HorizontalPodAutoscaler ~ Horizontal Pod Autoscaler",
+      7
+     ],
+     [
+      "-group ~ cgroup",
+      7
+     ],
+     [
+      "Addons ~ Add-ons",
+      6
+     ],
+     [
+      "PodDisruptionBudget ~ Pod Disruption Budget",
+      6
+     ],
+     [
+      "Extension ~ Extensions",
+      5
+     ],
+     [
+      "Group ~ cgroup",
+      5
+     ]
+    ]
+   },
+   "1 from 6, 2 from 10; first letter the same": {
+    "exact": 16422,
+    "wrong": 962,
+    "wrongPer10kWords": 74,
+    "shareRight": 0.945,
+    "examples": [
+     [
+      "apiserver ~ API server",
+      187
+     ],
+     [
+      "application ~ Applications",
+      81
+     ],
+     [
+      "feature-gates ~ Feature gate",
+      56
+     ],
+     [
+      "dynamic-resource-allocation ~ Dynamic Resource Allocation",
+      44
+     ],
+     [
+      "endpoint ~ Endpoints",
+      37
+     ],
+     [
+      "admission-controllers ~ Admission Controller",
+      37
+     ],
+     [
+      "endpoint- ~ Endpoints",
+      32
+     ],
+     [
+      "extension ~ Extensions",
+      30
+     ]
+    ]
+   },
+   "1 from 6, 2 from 10; as many words": {
+    "exact": 16422,
+    "wrong": 674,
+    "wrongPer10kWords": 51.8,
+    "shareRight": 0.961,
+    "examples": [
+     [
+      "application ~ Applications",
+      81
+     ],
+     [
+      "group ~ cgroup",
+      39
+     ],
+     [
+      "endpoint ~ Endpoints",
+      37
+     ],
+     [
+      "operation ~ Toleration",
+      32
+     ],
+     [
+      "endpoint- ~ Endpoints",
+      32
+     ],
+     [
+      "extension ~ Extensions",
+      30
+     ],
+     [
+      "containerfs ~ containerd",
+      28
+     ],
+     [
+      "-extension/ ~ Extensions",
+      22
+     ]
+    ]
+   },
+   "1 from 6, 2 from 10; capital kept, as many words": {
+    "exact": 16422,
+    "wrong": 132,
+    "wrongPer10kWords": 10.2,
+    "shareRight": 0.992,
+    "examples": [
+     [
+      "group ~ cgroup",
+      39
+     ],
+     [
+      "containerfs ~ containerd",
+      28
+     ],
+     [
+      "-group ~ cgroup",
+      7
+     ],
+     [
+      "Addons ~ Add-ons",
+      6
+     ],
+     [
+      "Extension ~ Extensions",
+      5
+     ],
+     [
+      "Group ~ cgroup",
+      5
+     ],
+     [
+      "Kubernetes and ~ Kubernetes API",
+      4
+     ],
+     [
+      "API server_ ~ API server",
+      4
+     ]
+    ]
+   },
+   "1 from 8, 2 from 12; none": {
+    "exact": 16425,
+    "wrong": 1145,
+    "wrongPer10kWords": 88.1,
+    "shareRight": 0.935,
+    "examples": [
+     [
+      "apiserver ~ API server",
+      187
+     ],
+     [
+      "application ~ Applications",
+      81
+     ],
+     [
+      "/kubernetes-api ~ Kubernetes API",
+      50
+     ],
+     [
+      "dynamic-resource-allocation ~ Dynamic Resource Allocation",
+      44
+     ],
+     [
+      "endpoint ~ Endpoints",
+      37
+     ],
+     [
+      "admission-controllers ~ Admission Controller",
+      37
+     ],
+     [
+      "extension ~ Extensions",
+      32
+     ],
+     [
+      "endpoint- ~ Endpoints",
+      32
+     ]
+    ]
+   },
+   "1 from 8, 2 from 12; capital kept": {
+    "exact": 16425,
+    "wrong": 86,
+    "wrongPer10kWords": 6.6,
+    "shareRight": 0.995,
+    "examples": [
+     [
+      "HorizontalPodAutoscaler ~ Horizontal Pod Autoscaler",
+      7
+     ],
+     [
+      "Extension ~ Extensions",
+      6
+     ],
+     [
+      "PodDisruptionBudget ~ Pod Disruption Budget",
+      6
+     ],
+     [
+      "PersistentVolumeClaim ~ Persistent Volume Claim",
+      5
+     ],
+     [
+      "Kubernetes and ~ Kubernetes API",
+      4
+     ],
+     [
+      "PersistentVolumes ~ Persistent Volume",
+      4
+     ],
+     [
+      "API server_ ~ API server",
+      4
+     ],
+     [
+      "Endpoint ~ Endpoints",
+      4
+     ]
+    ]
+   },
+   "1 from 8, 2 from 12; first letter the same": {
+    "exact": 16425,
+    "wrong": 882,
+    "wrongPer10kWords": 67.8,
+    "shareRight": 0.949,
+    "examples": [
+     [
+      "apiserver ~ API server",
+      187
+     ],
+     [
+      "application ~ Applications",
+      81
+     ],
+     [
+      "dynamic-resource-allocation ~ Dynamic Resource Allocation",
+      44
+     ],
+     [
+      "endpoint ~ Endpoints",
+      37
+     ],
+     [
+      "admission-controllers ~ Admission Controller",
+      37
+     ],
+     [
+      "extension ~ Extensions",
+      32
+     ],
+     [
+      "endpoint- ~ Endpoints",
+      32
+     ],
+     [
+      "controlled ~ Controller",
+      31
+     ]
+    ]
+   },
+   "1 from 8, 2 from 12; as many words": {
+    "exact": 16425,
+    "wrong": 478,
+    "wrongPer10kWords": 36.8,
+    "shareRight": 0.972,
+    "examples": [
+     [
+      "application ~ Applications",
+      81
+     ],
+     [
+      "endpoint ~ Endpoints",
+      37
+     ],
+     [
+      "extension ~ Extensions",
+      32
+     ],
+     [
+      "endpoint- ~ Endpoints",
+      32
+     ],
+     [
+      "controlled ~ Controller",
+      31
+     ],
+     [
+      "extension/ ~ Extensions",
+      22
+     ],
+     [
+      "namespaced ~ Namespace",
+      18
+     ],
+     [
+      "-application/ ~ Applications",
+      17
+     ]
+    ]
+   },
+   "1 from 8, 2 from 12; capital kept, as many words": {
+    "exact": 16425,
+    "wrong": 41,
+    "wrongPer10kWords": 3.2,
+    "shareRight": 0.998,
+    "examples": [
+     [
+      "Extension ~ Extensions",
+      6
+     ],
+     [
+      "Kubernetes and ~ Kubernetes API",
+      4
+     ],
+     [
+      "API server_ ~ API server",
+      4
+     ],
+     [
+      "Endpoint ~ Endpoints",
+      4
+     ],
+     [
+      "Namespaced ~ Namespace",
+      3
+     ],
+     [
+      "Kubernetes UI ~ Kubernetes API",
+      3
+     ],
+     [
+      "kubescheduler. ~ kube-scheduler",
+      3
+     ],
+     [
+      "Application ~ Applications",
+      2
+     ]
+    ]
+   },
+   "1 from 5, never 2; none": {
+    "exact": 16582,
+    "wrong": 1227,
+    "wrongPer10kWords": 94.4,
+    "shareRight": 0.931,
+    "examples": [
+     [
+      "apiserver ~ API server",
+      187
+     ],
+     [
+      "application ~ Applications",
+      90
+     ],
+     [
+      "match ~ Watch",
+      55
+     ],
+     [
+      "kubernetes-api ~ Kubernetes API",
+      50
+     ],
+     [
+      "even ~ Event",
+      39
+     ],
+     [
+      "group ~ cgroup",
+      39
+     ],
+     [
+      "endpoint ~ Endpoints",
+      37
+     ],
+     [
+      "patch ~ Watch",
+      34
+     ]
+    ]
+   },
+   "1 from 5, never 2; capital kept": {
+    "exact": 16582,
+    "wrong": 158,
+    "wrongPer10kWords": 12.2,
+    "shareRight": 0.991,
+    "examples": [
+     [
+      "group ~ cgroup",
+      39
+     ],
+     [
+      "Even ~ Event",
+      11
+     ],
+     [
+      "Match ~ Watch",
+      10
+     ],
+     [
+      "PersistentVolume ~ Persistent Volume",
+      9
+     ],
+     [
+      "-group ~ cgroup",
+      7
+     ],
+     [
+      "Addons ~ Add-ons",
+      6
+     ],
+     [
+      "Extension ~ Extensions",
+      6
+     ],
+     [
+      "StorageClass ~ Storage Class",
+      5
+     ]
+    ]
+   },
+   "1 from 5, never 2; first letter the same": {
+    "exact": 16582,
+    "wrong": 1039,
+    "wrongPer10kWords": 79.9,
+    "shareRight": 0.941,
+    "examples": [
+     [
+      "apiserver ~ API server",
+      187
+     ],
+     [
+      "application ~ Applications",
+      90
+     ],
+     [
+      "kubernetes-api ~ Kubernetes API",
+      50
+     ],
+     [
+      "even ~ Event",
+      39
+     ],
+     [
+      "endpoint ~ Endpoints",
+      37
+     ],
+     [
+      "application/ ~ Applications",
+      32
+     ],
+     [
+      "extension ~ Extensions",
+      32
+     ],
+     [
+      "endpoint- ~ Endpoints",
+      32
+     ]
+    ]
+   },
+   "1 from 5, never 2; as many words": {
+    "exact": 16582,
+    "wrong": 742,
+    "wrongPer10kWords": 57.1,
+    "shareRight": 0.957,
+    "examples": [
+     [
+      "application ~ Applications",
+      90
+     ],
+     [
+      "match ~ Watch",
+      55
+     ],
+     [
+      "even ~ Event",
+      39
+     ],
+     [
+      "group ~ cgroup",
+      39
+     ],
+     [
+      "endpoint ~ Endpoints",
+      37
+     ],
+     [
+      "patch ~ Watch",
+      34
+     ],
+     [
+      "application/ ~ Applications",
+      32
+     ],
+     [
+      "extension ~ Extensions",
+      32
+     ]
+    ]
+   },
+   "1 from 5, never 2; capital kept, as many words": {
+    "exact": 16582,
+    "wrong": 124,
+    "wrongPer10kWords": 9.5,
+    "shareRight": 0.993,
+    "examples": [
+     [
+      "group ~ cgroup",
+      39
+     ],
+     [
+      "Even ~ Event",
+      11
+     ],
+     [
+      "Match ~ Watch",
+      10
+     ],
+     [
+      "-group ~ cgroup",
+      7
+     ],
+     [
+      "Addons ~ Add-ons",
+      6
+     ],
+     [
+      "Extension ~ Extensions",
+      6
+     ],
+     [
+      "Application ~ Applications",
+      5
+     ],
+     [
+      "PATCH ~ Watch",
+      5
+     ]
+    ]
+   },
+   "1 from 8, never 2; none": {
+    "exact": 16582,
+    "wrong": 943,
+    "wrongPer10kWords": 72.5,
+    "shareRight": 0.946,
+    "examples": [
+     [
+      "apiserver ~ API server",
+      187
+     ],
+     [
+      "application ~ Applications",
+      90
+     ],
+     [
+      "kubernetes-api ~ Kubernetes API",
+      50
+     ],
+     [
+      "endpoint ~ Endpoints",
+      37
+     ],
+     [
+      "application/ ~ Applications",
+      32
+     ],
+     [
+      "extension ~ Extensions",
+      32
+     ],
+     [
+      "endpoint- ~ Endpoints",
+      32
+     ],
+     [
+      "controlled ~ Controller",
+      31
+     ]
+    ]
+   },
+   "1 from 8, never 2; capital kept": {
+    "exact": 16582,
+    "wrong": 64,
+    "wrongPer10kWords": 4.9,
+    "shareRight": 0.996,
+    "examples": [
+     [
+      "PersistentVolume ~ Persistent Volume",
+      9
+     ],
+     [
+      "Extension ~ Extensions",
+      6
+     ],
+     [
+      "StorageClass ~ Storage Class",
+      5
+     ],
+     [
+      "Application ~ Applications",
+      5
+     ],
+     [
+      "API server_ ~ API server",
+      4
+     ],
+     [
+      "Endpoint ~ Endpoints",
+      4
+     ],
+     [
+      "Namespaced ~ Namespace",
+      3
+     ],
+     [
+      "Pod template ~ PodTemplate",
+      3
+     ]
+    ]
+   },
+   "1 from 8, never 2; first letter the same": {
+    "exact": 16582,
+    "wrong": 939,
+    "wrongPer10kWords": 72.2,
+    "shareRight": 0.946,
+    "examples": [
+     [
+      "apiserver ~ API server",
+      187
+     ],
+     [
+      "application ~ Applications",
+      90
+     ],
+     [
+      "kubernetes-api ~ Kubernetes API",
+      50
+     ],
+     [
+      "endpoint ~ Endpoints",
+      37
+     ],
+     [
+      "application/ ~ Applications",
+      32
+     ],
+     [
+      "extension ~ Extensions",
+      32
+     ],
+     [
+      "endpoint- ~ Endpoints",
+      32
+     ],
+     [
+      "controlled ~ Controller",
+      31
+     ]
+    ]
+   },
+   "1 from 8, never 2; as many words": {
+    "exact": 16582,
+    "wrong": 460,
+    "wrongPer10kWords": 35.4,
+    "shareRight": 0.973,
+    "examples": [
+     [
+      "application ~ Applications",
+      90
+     ],
+     [
+      "endpoint ~ Endpoints",
+      37
+     ],
+     [
+      "application/ ~ Applications",
+      32
+     ],
+     [
+      "extension ~ Extensions",
+      32
+     ],
+     [
+      "endpoint- ~ Endpoints",
+      32
+     ],
+     [
+      "controlled ~ Controller",
+      31
+     ],
+     [
+      "extension/ ~ Extensions",
+      22
+     ],
+     [
+      "service-account ~ ServiceAccount",
+      19
+     ]
+    ]
+   },
+   "1 from 8, never 2; capital kept, as many words": {
+    "exact": 16582,
+    "wrong": 32,
+    "wrongPer10kWords": 2.5,
+    "shareRight": 0.998,
+    "examples": [
+     [
+      "Extension ~ Extensions",
+      6
+     ],
+     [
+      "Application ~ Applications",
+      5
+     ],
+     [
+      "API server_ ~ API server",
+      4
+     ],
+     [
+      "Endpoint ~ Endpoints",
+      4
+     ],
+     [
+      "Namespaced ~ Namespace",
+      3
+     ],
+     [
+      "kubescheduler ~ kube-scheduler",
+      3
+     ],
+     [
+      "Kubernetes [API ~ Kubernetes API",
+      1
+     ],
+     [
+      "Container lifecycle hook ~ Container Lifecycle Hooks",
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "ordinary words (the words of the misspelling list)": {
+  "terms": 2919,
+  "words": 52696,
+  "rules": {
+   "1 from 4, 2 from 8; none": {
+    "exact": 15695,
+    "wrong": 6519,
+    "wrongPer10kWords": 1237.1,
+    "shareRight": 0.707,
+    "examples": [
+     [
+      "her ~ hero",
+      745
+     ],
+     [
+      "his ~ this",
+      535
+     ],
+     [
+      "said ~ laid",
+      232
+     ],
+     [
+      "could ~ would",
+      189
+     ],
+     [
+      "them ~ they",
+      161
+     ],
+     [
+      "there ~ these",
+      105
+     ],
+     [
+      "must ~ just",
+      96
+     ],
+     [
+      "can ~ cyan",
+      91
+     ]
+    ]
+   },
+   "1 from 4, 2 from 8; capital kept": {
+    "exact": 15695,
+    "wrong": 6519,
+    "wrongPer10kWords": 1237.1,
+    "shareRight": 0.707,
+    "examples": [
+     [
+      "her ~ hero",
+      745
+     ],
+     [
+      "his ~ this",
+      535
+     ],
+     [
+      "said ~ laid",
+      232
+     ],
+     [
+      "could ~ would",
+      189
+     ],
+     [
+      "them ~ they",
+      161
+     ],
+     [
+      "there ~ these",
+      105
+     ],
+     [
+      "must ~ just",
+      96
+     ],
+     [
+      "can ~ cyan",
+      91
+     ]
+    ]
+   },
+   "1 from 4, 2 from 8; first letter the same": {
+    "exact": 15695,
+    "wrong": 3764,
+    "wrongPer10kWords": 714.3,
+    "shareRight": 0.807,
+    "examples": [
+     [
+      "her ~ hero",
+      745
+     ],
+     [
+      "them ~ they",
+      161
+     ],
+     [
+      "there ~ these",
+      105
+     ],
+     [
+      "can ~ cyan",
+      91
+     ],
+     [
+      "dear ~ dead",
+      84
+     ],
+     [
+      "her, ~ hero",
+      59
+     ],
+     [
+      "made ~ make",
+      58
+     ],
+     [
+      "too ~ took",
+      55
+     ]
+    ]
+   },
+   "1 from 4, 2 from 8; as many words": {
+    "exact": 15695,
+    "wrong": 6362,
+    "wrongPer10kWords": 1207.3,
+    "shareRight": 0.712,
+    "examples": [
+     [
+      "her ~ hero",
+      745
+     ],
+     [
+      "his ~ this",
+      535
+     ],
+     [
+      "said ~ laid",
+      232
+     ],
+     [
+      "could ~ would",
+      189
+     ],
+     [
+      "them ~ they",
+      161
+     ],
+     [
+      "there ~ these",
+      105
+     ],
+     [
+      "must ~ just",
+      96
+     ],
+     [
+      "can ~ cyan",
+      91
+     ]
+    ]
+   },
+   "1 from 4, 2 from 8; capital kept, as many words": {
+    "exact": 15695,
+    "wrong": 6362,
+    "wrongPer10kWords": 1207.3,
+    "shareRight": 0.712,
+    "examples": [
+     [
+      "her ~ hero",
+      745
+     ],
+     [
+      "his ~ this",
+      535
+     ],
+     [
+      "said ~ laid",
+      232
+     ],
+     [
+      "could ~ would",
+      189
+     ],
+     [
+      "them ~ they",
+      161
+     ],
+     [
+      "there ~ these",
+      105
+     ],
+     [
+      "must ~ just",
+      96
+     ],
+     [
+      "can ~ cyan",
+      91
+     ]
+    ]
+   },
+   "1 from 5, 2 from 9; none": {
+    "exact": 15695,
+    "wrong": 2226,
+    "wrongPer10kWords": 422.4,
+    "shareRight": 0.876,
+    "examples": [
+     [
+      "could ~ would",
+      189
+     ],
+     [
+      "there ~ these",
+      105
+     ],
+     [
+      "though ~ through",
+      79
+     ],
+     [
+      "mother ~ other",
+      58
+     ],
+     [
+      "ever ~ every",
+      38
+     ],
+     [
+      "conversation ~ conversion",
+      38
+     ],
+     [
+      "hear ~ heard",
+      31
+     ],
+     [
+      "a most ~ almost",
+      25
+     ]
+    ]
+   },
+   "1 from 5, 2 from 9; capital kept": {
+    "exact": 15695,
+    "wrong": 2226,
+    "wrongPer10kWords": 422.4,
+    "shareRight": 0.876,
+    "examples": [
+     [
+      "could ~ would",
+      189
+     ],
+     [
+      "there ~ these",
+      105
+     ],
+     [
+      "though ~ through",
+      79
+     ],
+     [
+      "mother ~ other",
+      58
+     ],
+     [
+      "ever ~ every",
+      38
+     ],
+     [
+      "conversation ~ conversion",
+      38
+     ],
+     [
+      "hear ~ heard",
+      31
+     ],
+     [
+      "a most ~ almost",
+      25
+     ]
+    ]
+   },
+   "1 from 5, 2 from 9; first letter the same": {
+    "exact": 15695,
+    "wrong": 1484,
+    "wrongPer10kWords": 281.6,
+    "shareRight": 0.914,
+    "examples": [
+     [
+      "there ~ these",
+      105
+     ],
+     [
+      "though ~ through",
+      79
+     ],
+     [
+      "ever ~ every",
+      38
+     ],
+     [
+      "conversation ~ conversion",
+      38
+     ],
+     [
+      "hear ~ heard",
+      31
+     ],
+     [
+      "a most ~ almost",
+      25
+     ],
+     [
+      "There ~ these",
+      24
+     ],
+     [
+      "whose ~ whole",
+      24
+     ]
+    ]
+   },
+   "1 from 5, 2 from 9; as many words": {
+    "exact": 15695,
+    "wrong": 2155,
+    "wrongPer10kWords": 408.9,
+    "shareRight": 0.879,
+    "examples": [
+     [
+      "could ~ would",
+      189
+     ],
+     [
+      "there ~ these",
+      105
+     ],
+     [
+      "though ~ through",
+      79
+     ],
+     [
+      "mother ~ other",
+      58
+     ],
+     [
+      "ever ~ every",
+      38
+     ],
+     [
+      "conversation ~ conversion",
+      38
+     ],
+     [
+      "hear ~ heard",
+      31
+     ],
+     [
+      "There ~ these",
+      24
+     ]
+    ]
+   },
+   "1 from 5, 2 from 9; capital kept, as many words": {
+    "exact": 15695,
+    "wrong": 2155,
+    "wrongPer10kWords": 408.9,
+    "shareRight": 0.879,
+    "examples": [
+     [
+      "could ~ would",
+      189
+     ],
+     [
+      "there ~ these",
+      105
+     ],
+     [
+      "though ~ through",
+      79
+     ],
+     [
+      "mother ~ other",
+      58
+     ],
+     [
+      "ever ~ every",
+      38
+     ],
+     [
+      "conversation ~ conversion",
+      38
+     ],
+     [
+      "hear ~ heard",
+      31
+     ],
+     [
+      "There ~ these",
+      24
+     ]
+    ]
+   },
+   "1 from 6, 2 from 10; none": {
+    "exact": 15695,
+    "wrong": 1017,
+    "wrongPer10kWords": 193,
+    "shareRight": 0.939,
+    "examples": [
+     [
+      "though ~ through",
+      79
+     ],
+     [
+      "conversation ~ conversion",
+      38
+     ],
+     [
+      "a most ~ almost",
+      25
+     ],
+     [
+      "invitation ~ initiation",
+      23
+     ],
+     [
+      "assure ~ assume",
+      23
+     ],
+     [
+      "understand ~ understood",
+      19
+     ],
+     [
+      "carriage ~ marriage",
+      19
+     ],
+     [
+      "neither ~ either",
+      15
+     ]
+    ]
+   },
+   "1 from 6, 2 from 10; capital kept": {
+    "exact": 15695,
+    "wrong": 1017,
+    "wrongPer10kWords": 193,
+    "shareRight": 0.939,
+    "examples": [
+     [
+      "though ~ through",
+      79
+     ],
+     [
+      "conversation ~ conversion",
+      38
+     ],
+     [
+      "a most ~ almost",
+      25
+     ],
+     [
+      "invitation ~ initiation",
+      23
+     ],
+     [
+      "assure ~ assume",
+      23
+     ],
+     [
+      "understand ~ understood",
+      19
+     ],
+     [
+      "carriage ~ marriage",
+      19
+     ],
+     [
+      "neither ~ either",
+      15
+     ]
+    ]
+   },
+   "1 from 6, 2 from 10; first letter the same": {
+    "exact": 15695,
+    "wrong": 755,
+    "wrongPer10kWords": 143.3,
+    "shareRight": 0.954,
+    "examples": [
+     [
+      "though ~ through",
+      79
+     ],
+     [
+      "conversation ~ conversion",
+      38
+     ],
+     [
+      "a most ~ almost",
+      25
+     ],
+     [
+      "invitation ~ initiation",
+      23
+     ],
+     [
+      "assure ~ assume",
+      23
+     ],
+     [
+      "understand ~ understood",
+      19
+     ],
+     [
+      "saying ~ saving",
+      15
+     ],
+     [
+      "regard ~ regards",
+      15
+     ]
+    ]
+   },
+   "1 from 6, 2 from 10; as many words": {
+    "exact": 15695,
+    "wrong": 973,
+    "wrongPer10kWords": 184.6,
+    "shareRight": 0.942,
+    "examples": [
+     [
+      "though ~ through",
+      79
+     ],
+     [
+      "conversation ~ conversion",
+      38
+     ],
+     [
+      "invitation ~ initiation",
+      23
+     ],
+     [
+      "assure ~ assume",
+      23
+     ],
+     [
+      "understand ~ understood",
+      19
+     ],
+     [
+      "carriage ~ marriage",
+      19
+     ],
+     [
+      "neither ~ either",
+      15
+     ],
+     [
+      "saying ~ saving",
+      15
+     ]
+    ]
+   },
+   "1 from 6, 2 from 10; capital kept, as many words": {
+    "exact": 15695,
+    "wrong": 973,
+    "wrongPer10kWords": 184.6,
+    "shareRight": 0.942,
+    "examples": [
+     [
+      "though ~ through",
+      79
+     ],
+     [
+      "conversation ~ conversion",
+      38
+     ],
+     [
+      "invitation ~ initiation",
+      23
+     ],
+     [
+      "assure ~ assume",
+      23
+     ],
+     [
+      "understand ~ understood",
+      19
+     ],
+     [
+      "carriage ~ marriage",
+      19
+     ],
+     [
+      "neither ~ either",
+      15
+     ],
+     [
+      "saying ~ saving",
+      15
+     ]
+    ]
+   },
+   "1 from 8, 2 from 12; none": {
+    "exact": 15698,
+    "wrong": 286,
+    "wrongPer10kWords": 54.3,
+    "shareRight": 0.982,
+    "examples": [
+     [
+      "carriage ~ marriage",
+      19
+     ],
+     [
+      "_Copyright ~ copyright",
+      11
+     ],
+     [
+      "influence ~ influenced",
+      9
+     ],
+     [
+      "whenever ~ wherever",
+      9
+     ],
+     [
+      "officer ~ officers",
+      9
+     ],
+     [
+      "marrying ~ carrying",
+      7
+     ],
+     [
+      "consequence ~ consequences",
+      6
+     ],
+     [
+      "interrupted ~ uninterrupted",
+      5
+     ]
+    ]
+   },
+   "1 from 8, 2 from 12; capital kept": {
+    "exact": 15698,
+    "wrong": 286,
+    "wrongPer10kWords": 54.3,
+    "shareRight": 0.982,
+    "examples": [
+     [
+      "carriage ~ marriage",
+      19
+     ],
+     [
+      "_Copyright ~ copyright",
+      11
+     ],
+     [
+      "influence ~ influenced",
+      9
+     ],
+     [
+      "whenever ~ wherever",
+      9
+     ],
+     [
+      "officer ~ officers",
+      9
+     ],
+     [
+      "marrying ~ carrying",
+      7
+     ],
+     [
+      "consequence ~ consequences",
+      6
+     ],
+     [
+      "interrupted ~ uninterrupted",
+      5
+     ]
+    ]
+   },
+   "1 from 8, 2 from 12; first letter the same": {
+    "exact": 15698,
+    "wrong": 219,
+    "wrongPer10kWords": 41.6,
+    "shareRight": 0.986,
+    "examples": [
+     [
+      "influence ~ influenced",
+      9
+     ],
+     [
+      "whenever ~ wherever",
+      9
+     ],
+     [
+      "officer ~ officers",
+      9
+     ],
+     [
+      "consequence ~ consequences",
+      6
+     ],
+     [
+      "trouble ~ troubles",
+      5
+     ],
+     [
+      "visitor. ~ visitors",
+      5
+     ],
+     [
+      "excellency ~ excellence",
+      5
+     ],
+     [
+      "improvement ~ improvements",
+      4
+     ]
+    ]
+   },
+   "1 from 8, 2 from 12; as many words": {
+    "exact": 15698,
+    "wrong": 283,
+    "wrongPer10kWords": 53.7,
+    "shareRight": 0.982,
+    "examples": [
+     [
+      "carriage ~ marriage",
+      19
+     ],
+     [
+      "_Copyright ~ copyright",
+      11
+     ],
+     [
+      "influence ~ influenced",
+      9
+     ],
+     [
+      "whenever ~ wherever",
+      9
+     ],
+     [
+      "officer ~ officers",
+      9
+     ],
+     [
+      "marrying ~ carrying",
+      7
+     ],
+     [
+      "consequence ~ consequences",
+      6
+     ],
+     [
+      "interrupted ~ uninterrupted",
+      5
+     ]
+    ]
+   },
+   "1 from 8, 2 from 12; capital kept, as many words": {
+    "exact": 15698,
+    "wrong": 283,
+    "wrongPer10kWords": 53.7,
+    "shareRight": 0.982,
+    "examples": [
+     [
+      "carriage ~ marriage",
+      19
+     ],
+     [
+      "_Copyright ~ copyright",
+      11
+     ],
+     [
+      "influence ~ influenced",
+      9
+     ],
+     [
+      "whenever ~ wherever",
+      9
+     ],
+     [
+      "officer ~ officers",
+      9
+     ],
+     [
+      "marrying ~ carrying",
+      7
+     ],
+     [
+      "consequence ~ consequences",
+      6
+     ],
+     [
+      "interrupted ~ uninterrupted",
+      5
+     ]
+    ]
+   },
+   "1 from 5, never 2; none": {
+    "exact": 15696,
+    "wrong": 1588,
+    "wrongPer10kWords": 301.4,
+    "shareRight": 0.908,
+    "examples": [
+     [
+      "could ~ would",
+      189
+     ],
+     [
+      "there ~ these",
+      105
+     ],
+     [
+      "though ~ through",
+      79
+     ],
+     [
+      "mother ~ other",
+      58
+     ],
+     [
+      "ever ~ every",
+      38
+     ],
+     [
+      "hear ~ heard",
+      31
+     ],
+     [
+      "a most ~ almost",
+      25
+     ],
+     [
+      "There ~ these",
+      24
+     ]
+    ]
+   },
+   "1 from 5, never 2; capital kept": {
+    "exact": 15696,
+    "wrong": 1588,
+    "wrongPer10kWords": 301.4,
+    "shareRight": 0.908,
+    "examples": [
+     [
+      "could ~ would",
+      189
+     ],
+     [
+      "there ~ these",
+      105
+     ],
+     [
+      "though ~ through",
+      79
+     ],
+     [
+      "mother ~ other",
+      58
+     ],
+     [
+      "ever ~ every",
+      38
+     ],
+     [
+      "hear ~ heard",
+      31
+     ],
+     [
+      "a most ~ almost",
+      25
+     ],
+     [
+      "There ~ these",
+      24
+     ]
+    ]
+   },
+   "1 from 5, never 2; first letter the same": {
+    "exact": 15696,
+    "wrong": 1014,
+    "wrongPer10kWords": 192.4,
+    "shareRight": 0.939,
+    "examples": [
+     [
+      "there ~ these",
+      105
+     ],
+     [
+      "though ~ through",
+      79
+     ],
+     [
+      "ever ~ every",
+      38
+     ],
+     [
+      "hear ~ heard",
+      31
+     ],
+     [
+      "a most ~ almost",
+      25
+     ],
+     [
+      "There ~ these",
+      24
+     ],
+     [
+      "whose ~ whole",
+      24
+     ],
+     [
+      "assure ~ assume",
+      23
+     ]
+    ]
+   },
+   "1 from 5, never 2; as many words": {
+    "exact": 15696,
+    "wrong": 1548,
+    "wrongPer10kWords": 293.8,
+    "shareRight": 0.91,
+    "examples": [
+     [
+      "could ~ would",
+      189
+     ],
+     [
+      "there ~ these",
+      105
+     ],
+     [
+      "though ~ through",
+      79
+     ],
+     [
+      "mother ~ other",
+      58
+     ],
+     [
+      "ever ~ every",
+      38
+     ],
+     [
+      "hear ~ heard",
+      31
+     ],
+     [
+      "There ~ these",
+      24
+     ],
+     [
+      "whose ~ whole",
+      24
+     ]
+    ]
+   },
+   "1 from 5, never 2; capital kept, as many words": {
+    "exact": 15696,
+    "wrong": 1548,
+    "wrongPer10kWords": 293.8,
+    "shareRight": 0.91,
+    "examples": [
+     [
+      "could ~ would",
+      189
+     ],
+     [
+      "there ~ these",
+      105
+     ],
+     [
+      "though ~ through",
+      79
+     ],
+     [
+      "mother ~ other",
+      58
+     ],
+     [
+      "ever ~ every",
+      38
+     ],
+     [
+      "hear ~ heard",
+      31
+     ],
+     [
+      "There ~ these",
+      24
+     ],
+     [
+      "whose ~ whole",
+      24
+     ]
+    ]
+   },
+   "1 from 8, never 2; none": {
+    "exact": 15698,
+    "wrong": 251,
+    "wrongPer10kWords": 47.6,
+    "shareRight": 0.984,
+    "examples": [
+     [
+      "carriage ~ marriage",
+      19
+     ],
+     [
+      "_Copyright ~ copyright",
+      11
+     ],
+     [
+      "influence ~ influenced",
+      9
+     ],
+     [
+      "whenever ~ wherever",
+      9
+     ],
+     [
+      "officer ~ officers",
+      9
+     ],
+     [
+      "marrying ~ carrying",
+      7
+     ],
+     [
+      "consequence ~ consequences",
+      6
+     ],
+     [
+      "consequence, ~ consequences",
+      5
+     ]
+    ]
+   },
+   "1 from 8, never 2; capital kept": {
+    "exact": 15698,
+    "wrong": 251,
+    "wrongPer10kWords": 47.6,
+    "shareRight": 0.984,
+    "examples": [
+     [
+      "carriage ~ marriage",
+      19
+     ],
+     [
+      "_Copyright ~ copyright",
+      11
+     ],
+     [
+      "influence ~ influenced",
+      9
+     ],
+     [
+      "whenever ~ wherever",
+      9
+     ],
+     [
+      "officer ~ officers",
+      9
+     ],
+     [
+      "marrying ~ carrying",
+      7
+     ],
+     [
+      "consequence ~ consequences",
+      6
+     ],
+     [
+      "consequence, ~ consequences",
+      5
+     ]
+    ]
+   },
+   "1 from 8, never 2; first letter the same": {
+    "exact": 15698,
+    "wrong": 196,
+    "wrongPer10kWords": 37.2,
+    "shareRight": 0.988,
+    "examples": [
+     [
+      "influence ~ influenced",
+      9
+     ],
+     [
+      "whenever ~ wherever",
+      9
+     ],
+     [
+      "officer ~ officers",
+      9
+     ],
+     [
+      "consequence ~ consequences",
+      6
+     ],
+     [
+      "consequence, ~ consequences",
+      5
+     ],
+     [
+      "trouble ~ troubles",
+      5
+     ],
+     [
+      "visitor. ~ visitors",
+      5
+     ],
+     [
+      "excellency ~ excellence",
+      5
+     ]
+    ]
+   },
+   "1 from 8, never 2; as many words": {
+    "exact": 15698,
+    "wrong": 250,
+    "wrongPer10kWords": 47.4,
+    "shareRight": 0.984,
+    "examples": [
+     [
+      "carriage ~ marriage",
+      19
+     ],
+     [
+      "_Copyright ~ copyright",
+      11
+     ],
+     [
+      "influence ~ influenced",
+      9
+     ],
+     [
+      "whenever ~ wherever",
+      9
+     ],
+     [
+      "officer ~ officers",
+      9
+     ],
+     [
+      "marrying ~ carrying",
+      7
+     ],
+     [
+      "consequence ~ consequences",
+      6
+     ],
+     [
+      "consequence, ~ consequences",
+      5
+     ]
+    ]
+   },
+   "1 from 8, never 2; capital kept, as many words": {
+    "exact": 15698,
+    "wrong": 250,
+    "wrongPer10kWords": 47.4,
+    "shareRight": 0.984,
+    "examples": [
+     [
+      "carriage ~ marriage",
+      19
+     ],
+     [
+      "_Copyright ~ copyright",
+      11
+     ],
+     [
+      "influence ~ influenced",
+      9
+     ],
+     [
+      "whenever ~ wherever",
+      9
+     ],
+     [
+      "officer ~ officers",
+      9
+     ],
+     [
+      "marrying ~ carrying",
+      7
+     ],
+     [
+      "consequence ~ consequences",
+      6
+     ],
+     [
+      "consequence, ~ consequences",
+      5
+     ]
+    ]
+   }
+  }
+ }
+}

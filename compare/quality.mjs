@@ -18,10 +18,14 @@ const rules = {
 };
 const capital = (s) => /^\p{Lu}/u.test(s);
 // Extra conditions on a match with edits, tried here to see what they are worth.
+const words = (s) => s.trim().split(/\s+/).length;
 const filters = {
   none: () => true,
   "capital kept": (m, text) => !capital(m.term) || capital(text.slice(m.start)),
   "first letter the same": (m, text) => text[m.start].toLowerCase() === m.term[0].toLowerCase(),
+  "as many words": (m, text) => words(text.slice(m.start, m.end)) === words(m.term),
+  "capital kept, as many words": (m, text) =>
+    (!capital(m.term) || capital(text.slice(m.start))) && words(text.slice(m.start, m.end)) === words(m.term),
 };
 const lists = {
   "characters of the books": characters(),
@@ -36,7 +40,7 @@ function clean(label, terms, text) {
   const words = text.split(/\s+/).length;
   out[label] = { terms: terms.length, words, rules: {} };
   for (const [name, edits] of Object.entries(rules)) {
-    const found = termFinder(terms, { edits, plurals: true }).find(text);
+    const found = termFinder(terms, { edits, plurals: true, ignoreAccents: true, keepCapitals: false }).find(text);
     const exact = found.filter((m) => m.edits === 0).length;
     for (const [filter, keep] of Object.entries(filters)) {
       const wrong = found.filter((m) => m.edits > 0 && keep(m, text));
