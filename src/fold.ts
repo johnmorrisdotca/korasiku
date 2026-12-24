@@ -30,7 +30,10 @@ const isSpace = (c: number): boolean =>
 /** Whether the code point at `i` belongs to the character before it. */
 function joins(text: string, i: number): number {
   const c = text.codePointAt(i) as number;
-  if (c < 0x300) return 0;
+  // Punctuation, kana and ideographs never join: asking the pattern for each would be most of the time in Japanese.
+  if (c < 0x300 || (c >= 0x2010 && c <= 0x206f) || (c >= 0x3000 && c <= 0x3029) || (c >= 0x3030 && c <= 0x3098))
+    return 0;
+  if ((c >= 0x309b && c <= 0x30ff) || (c >= 0x4e00 && c <= 0x9fff)) return 0;
   if (c === 0x200d) return i + 1 < text.length ? 1 + ((text.codePointAt(i + 1) as number) > 0xffff ? 2 : 1) : 1;
   if (c === 0xff9e || c === 0xff9f) return 1;
   if (c >= 0x1f3fb && c <= 0x1f3ff) return 2;
@@ -149,7 +152,11 @@ export function spacesEnd(text: string, i: number): number {
  * `end` is where it ends.
  */
 export function foldAt(text: string, i: number, options: FoldOptions): { folded: string; end: number } {
-  if (isSpace(text.charCodeAt(i))) return { folded: " ", end: spacesEnd(text, i + 1) };
+  const c = text.charCodeAt(i);
+  if (isSpace(c)) return { folded: " ", end: spacesEnd(text, i + 1) };
+  // An ideograph followed by another, by kana or by punctuation folds to itself.
+  if (c >= 0x4e00 && c <= 0x9fff && i + 1 < text.length && joins(text, i + 1) === 0)
+    return { folded: text[i] as string, end: i + 1 };
   const end = characterEnd(text, i);
   const character = text.slice(i, end);
   const cache = caches[(options.ignoreCase ? 1 : 0) + (options.ignoreAccents ? 2 : 0)] as Map<string, string>;

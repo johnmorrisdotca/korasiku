@@ -1,0 +1,27 @@
+{
+  "terms": 5870,
+  "characters": 321950,
+  "load": 27.18212890625,
+  "packages": {
+    "corassic": {
+      "ms": 23.82,
+      "matches": 192,
+      "same": true
+    },
+    "regex": {
+      "ms": 30.51,
+      "matches": 192,
+      "same": true
+    },
+    "modern-ahocorasick/text": {
+      "ms": 137.86,
+      "matches": 192,
+      "same": true
+    },
+    "@stll/aho-corasick": {
+      "ms": 4.3,
+      "matches": 192,
+      "same": true
+    }
+  }
+}
