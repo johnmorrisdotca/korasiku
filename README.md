@@ -1,8 +1,8 @@
-# Korasiku コラシク
+# Korasiku コラシック
 
 Finds every place where any of thousands of names or terms appears in a text, also when a term is misspelled: for highlighting, linking, tagging and moderation.
 
-The name is Corasick as Japanese says it, コラシック, cut a little short. Margaret Corasick and Alfred Aho published the Aho–Corasick method of searching for many words at once in 1975. She has nothing to do with this package. Nothing is published yet.
+Korasiku is how Corasick is pronounced in Japanese (コラシック). Margaret Corasick and Alfred Aho published the Aho–Corasick method of searching for many words at once in 1975. She has nothing to do with this package. Nothing is published yet.
 
 ## Example
 
