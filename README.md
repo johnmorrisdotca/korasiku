@@ -34,7 +34,12 @@ Any run of spaces or line breaks matches a space in a term, and curly apostrophe
 
 ## Results so far
 
-Trial results, measured on a busy computer and provisional. See [TRIAL.md](TRIAL.md) for the tables.
+Trial results, measured on a busy computer and so provisional. The tables are in [TRIAL.md](TRIAL.md).
+
+- With typos and 1,000 or more terms, 40 to 60 times faster than the best other way we found on npm.
+- Right on 34 of 34 cases of capitals, accents, offsets, overlaps, line breaks and Japanese; the best other package on 23.
+- Not faster than one big regular expression for exact search.
+- 4.3 kB minified and gzipped, no dependencies.
 
 ## What it does not do
 

@@ -75,6 +75,10 @@ const results = { terms: count, load: loadavg()[0], prepare: {}, search: {}, sam
 const searches = {};
 const now = () => performance.now();
 
+// For a shorter run: ONLY names packages and TEXTS names texts, each with commas between.
+for (const name of Object.keys(packages)) if (process.env.ONLY && !process.env.ONLY.split(",").includes(name)) delete packages[name];
+for (const label of Object.keys(texts)) if (process.env.TEXTS && !process.env.TEXTS.split(",").includes(label)) delete texts[label];
+
 for (const [name, make] of Object.entries(packages)) {
   let best = Number.POSITIVE_INFINITY;
   let spent = 0;

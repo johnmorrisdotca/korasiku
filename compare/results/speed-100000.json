@@ -1,0 +1,45 @@
+{
+ "terms": 100000,
+ "load": 36.72705078125,
+ "prepare": {
+  "corassic": 235.1584580000001,
+  "regex (plain)": 153.32383299999947,
+  "regex (Unicode)": 49.623875000000226,
+  "@stll/aho-corasick": 158.54050000000007,
+  "@monyone/aho-corasick + words": 819.7639999999992
+ },
+ "search": {
+  "page": {
+   "corassic": 0.14506250000004,
+   "regex (plain)": 0.1705604499999936,
+   "regex (Unicode)": 0.3261395999999877,
+   "@stll/aho-corasick": 0.05674584999997023,
+   "@monyone/aho-corasick + words": 0.19683334999999716
+  },
+  "book": {
+   "corassic": 24.7203329999993,
+   "regex (plain)": 30.76508300000023,
+   "regex (Unicode)": 63.99858300000051,
+   "@stll/aho-corasick": 12.352917000000161,
+   "@monyone/aho-corasick + words": 37.72070800000074
+  }
+ },
+ "same": {
+  "page": {
+   "corassic": "same",
+   "regex (plain)": "same",
+   "regex (Unicode)": "same",
+   "@stll/aho-corasick": "same",
+   "@monyone/aho-corasick + words": "same"
+  },
+  "book": {
+   "corassic": "same",
+   "regex (plain)": "4534 against 4535",
+   "regex (Unicode)": "4534 against 4535",
+   "@stll/aho-corasick": "4547 against 4535",
+   "@monyone/aho-corasick + words": "4534 against 4535"
+  }
+ },
+ "errors": {},
+ "loadAfter": 39.1103515625
+}
