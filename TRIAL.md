@@ -1,5 +1,8 @@
 # Trial: korasiku
 
+The record of the trial that came before the package. Its figures are those of the trial; current ones are in
+[How it compares](docs/guides/comparison.md).
+
 Problem: find every place where any of thousands of names or terms appears in a text, also when a term is misspelled.
 
 ## What "better" means (written before any code, 24 December 2026)

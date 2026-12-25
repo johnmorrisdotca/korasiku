@@ -1,0 +1,20 @@
+{
+  "title": "Korasiku",
+  "kana": "コラシック",
+  "job": "Many terms in a text",
+  "home": "overview",
+  "pitch": {
+    "en": "Finds every place where any of thousands of names or terms appears in a text, also when misspelled.",
+    "ja": "何千もの名前や用語が文章のどこに出てくるかを、打ち間違いも含めてまとめて見つけます。"
+  },
+  "name": {
+    "en": "Korasiku is how Corasick is pronounced in Japanese (コラシック).",
+    "ja": "Korasiku（コラシック）は、Corasickの日本語読みです。"
+  },
+  "entries": {
+    ".": {
+      "en": "Every function",
+      "ja": "すべての関数"
+    }
+  }
+}

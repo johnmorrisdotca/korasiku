@@ -1,0 +1,228 @@
+/* The page's colours, light then dark, each written once. The graphs use the same values. */
+:root,
+:root:not([data-theme="light"]),
+:root[data-theme="dark"] {
+  --paper: light-dark(#f4efe4, #141614);
+  --card: light-dark(#fbf8f1, #1d201e);
+  --text-colour: light-dark(#1f2320, #ece8dc);
+  --quiet-text: light-dark(#5f635c, #aeaba1);
+  --line: light-dark(#ddd6c6, #3a3d38);
+  --green: light-dark(#2f5d4a, #39755c);
+  --green-text: light-dark(#2f5d4a, #9bb4a2);
+  --page: var(--paper);
+  --surface: var(--card);
+  --ink: var(--text-colour);
+  --muted: var(--quiet-text);
+  --rule: var(--line);
+  --primary: var(--green);
+  --on: var(--green-text);
+  --accent: light-dark(#b5452c, #c87e6a);
+}
+
+fieldset {
+  margin: 0;
+  min-width: 0;
+  border: 0;
+  padding: 0;
+}
+fieldset.fam-seg {
+  padding: 3px;
+  justify-self: start;
+}
+
+.two {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 16px;
+}
+@media (max-width: 759px) {
+  /* One column: the text, then what comes of it, then the examples and the other choices. */
+  .two {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .two > .side {
+    display: contents;
+  }
+  .side > fieldset {
+    align-self: flex-start;
+  }
+}
+.side {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+textarea {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  width: 100%;
+  box-sizing: border-box;
+}
+.quiet {
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin: 0;
+}
+
+/* The visitor's text with its marks behind it: both have the same letters, so the marks lie under the words. */
+.marker {
+  display: grid;
+}
+.marker > * {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+.marker > .marks,
+.marker > textarea {
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  font: inherit;
+  font-size: 1.15rem;
+  line-height: 1.8;
+  letter-spacing: normal;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  word-break: normal;
+  min-height: 9.5em;
+}
+.marker > .marks {
+  color: transparent;
+  background: var(--surface);
+  border-color: transparent;
+  pointer-events: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.marker > textarea {
+  height: 100%;
+  resize: none;
+  overflow: hidden;
+  background: transparent;
+  color: var(--ink);
+}
+mark {
+  background: color-mix(in srgb, var(--on) 28%, transparent);
+  color: inherit;
+  border-radius: 3px;
+}
+.marks mark {
+  color: transparent;
+}
+mark[data-typo] {
+  background: color-mix(in srgb, var(--accent) 30%, transparent);
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+.found {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.found small {
+  color: var(--muted);
+}
+.checks {
+  display: grid;
+  gap: 4px;
+}
+.checks label {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 28px;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.table {
+  overflow: auto;
+  max-height: min(60vh, 34rem);
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.92rem;
+}
+th,
+td {
+  text-align: left;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+}
+td.number {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+thead th {
+  position: sticky;
+  top: 0;
+  background: var(--surface);
+}
+th button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 4px 0;
+  min-height: 24px;
+  text-align: inherit;
+  cursor: pointer;
+}
+th button::after {
+  content: "\00a0↕";
+  color: var(--muted);
+}
+th[aria-sort="ascending"] button::after {
+  content: "\00a0↑";
+  color: var(--accent);
+}
+th[aria-sort="descending"] button::after {
+  content: "\00a0↓";
+  color: var(--accent);
+}
+tbody th {
+  font-size: inherit;
+  font-weight: 600;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--ink);
+}
+tr[data-ours] th {
+  color: var(--on);
+}
+
+/* The family styles take the line off the last row's cells; its row heading goes with them. */
+tbody tr:last-child > th {
+  border-bottom: 0;
+}
+footer {
+  padding-bottom: 12px;
+}
+
+/* On a phone the tables are chosen from one list, which leaves the screen to the table. */
+.pick {
+  display: none;
+}
+@media (max-width: 599px) {
+  fieldset#tables {
+    display: none;
+  }
+  .pick {
+    display: grid;
+    gap: 4px;
+  }
+}
+
+/* A term is one line: a narrow screen scrolls the table sideways. */
+#pieces th,
+#pieces td {
+  white-space: nowrap;
+}
