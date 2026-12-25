@@ -22,7 +22,7 @@ export function slowFind(text: string, terms: readonly string[], options: FindOp
   const fold = { ignoreCase: options.ignoreCase ?? true, ignoreAccents: options.ignoreAccents ?? false };
   const wholeWords = options.wholeWords ?? true;
   const all = options.overlap === "all";
-  const { units, length, starts } = foldText(text, fold);
+  const { units, length, starts, ends: stops } = foldText(text, fold);
   // One entry for each code point.
   const folded = Array.from(units.subarray(0, length), (c) => String.fromCodePoint(c));
   const forms = terms.map((t) =>
@@ -86,7 +86,7 @@ export function slowFind(text: string, terms: readonly string[], options: FindOp
   const late = (c: (typeof found)[number]) => {
     if (c.edits === 0) return 0;
     const touching = found.filter((e) => e.edits === 0 && e.from < c.to && c.from < e.to);
-    const short = (e: typeof c) => starts[c.to] - starts[c.from] - (starts[e.to] - starts[e.from]) >= 4 * c.edits;
+    const short = (e: typeof c) => stops[c.to - 1] - starts[c.from] - (stops[e.to - 1] - starts[e.from]) >= 4 * c.edits;
     return !all && touching.length > 0 && touching.every((e) => e.from >= c.from && e.to <= c.to && short(e)) ? 0 : 1;
   };
   found.sort((a, b) => late(a) - late(b) || a.from - b.from || b.to - a.to || a.edits - b.edits || a.term - b.term);
@@ -97,5 +97,5 @@ export function slowFind(text: string, terms: readonly string[], options: FindOp
   }
   return kept
     .sort((a, b) => a.from - b.from || b.to - a.to || a.term - b.term)
-    .map((c) => ({ term: terms[c.term], index: c.term, start: starts[c.from], end: starts[c.to], edits: c.edits }));
+    .map((c) => ({ term: terms[c.term], index: c.term, start: starts[c.from], end: stops[c.to - 1], edits: c.edits }));
 }

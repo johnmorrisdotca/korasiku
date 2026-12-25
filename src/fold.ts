@@ -9,6 +9,8 @@ export interface Folded {
   length: number;
   /** For each folded code point, the offset in the original text where its character starts, or -1 inside a character. */
   starts: Int32Array;
+  /** For each folded code point, where its character ends. What folds to nothing after it is not counted. */
+  ends: Int32Array;
 }
 
 const MARK = /\p{M}/u;
@@ -77,21 +79,24 @@ export function foldText(text: string, options: FoldOptions): Folded {
   const cache = caches[(options.ignoreCase ? 1 : 0) + (options.ignoreAccents ? 2 : 0)] as Map<string, string>;
   let units = new Uint32Array(n + 16);
   let starts = new Int32Array(n + 17);
+  let ends = new Int32Array(n + 17);
   let length = 0;
   const lower = options.ignoreCase;
   for (let i = 0; i < n; ) {
     let c = text.charCodeAt(i);
-    if (length + 1 >= units.length) [units, starts] = grow(units, starts, length + 64);
+    if (length + 1 >= units.length) [units, starts, ends] = grow(units, starts, ends, length + 64);
     if (isSpace(c)) {
       starts[length] = i;
-      units[length++] = SPACE;
+      units[length] = SPACE;
       do i++;
       while (i < n && isSpace(text.charCodeAt(i)));
+      ends[length++] = i;
       continue;
     }
     if (c < 0x80 && (i + 1 === n || text.charCodeAt(i + 1) < 0x300)) {
       if (lower && c >= 65 && c <= 90) c += 32;
       starts[length] = i++;
+      ends[length] = i;
       units[length++] = c;
       continue;
     }
@@ -102,30 +107,34 @@ export function foldText(text: string, options: FoldOptions): Folded {
       folded = foldCharacter(character, options);
       if (cache.size < 20_000) cache.set(character, folded);
     }
-    if (length + folded.length >= units.length) [units, starts] = grow(units, starts, length + folded.length + 64);
+    if (length + folded.length >= units.length) [units, starts, ends] = grow(units, starts, ends, length + folded.length + 64);
     for (let j = 0; j < folded.length; ) {
       const code = folded.codePointAt(j) as number;
       starts[length] = j === 0 ? i : -1;
+      ends[length] = end;
       units[length++] = code;
       j += code > 0xffff ? 2 : 1;
     }
     i = end;
   }
   starts[length] = n;
-  return { units, length, starts };
+  return { units, length, starts, ends };
 }
 
 function grow(
   units: Uint32Array,
   starts: Int32Array,
+  ends: Int32Array,
   need: number,
-): [Uint32Array<ArrayBuffer>, Int32Array<ArrayBuffer>] {
+): [Uint32Array<ArrayBuffer>, Int32Array<ArrayBuffer>, Int32Array<ArrayBuffer>] {
   const size = Math.max(need, units.length * 2);
   const u = new Uint32Array(size);
   const s = new Int32Array(size + 1);
+  const e = new Int32Array(size + 1);
   u.set(units);
   s.set(starts);
-  return [u, s];
+  e.set(ends);
+  return [u, s, e];
 }
 
 const asciiTables: Uint8Array[] = [];

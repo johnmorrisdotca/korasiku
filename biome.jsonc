@@ -1,5 +1,5 @@
 {
   "$schema": "https://biomejs.dev/schemas/2.6.10/schema.json",
-  "files": { "includes": ["**", "!{dist,coverage}", "!compare/data", "!compare/results", "!**/*.md", "!site", "!**/package-lock.json"] },
+  "files": { "includes": ["**", "!{dist,coverage}", "!compare/data", "!compare/results", "!**/*.md", "!test/cases.json", "!site", "!**/package-lock.json"] },
   "formatter": { "indentStyle": "space", "lineWidth": 120 }
 }

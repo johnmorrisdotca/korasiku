@@ -60,7 +60,7 @@ export function nearSearch(list: TermList, fold: FoldOptions, wholeWords: boolea
 
   return (text) => {
     const source = foldText(text, fold);
-    const { units, length, starts } = source;
+    const { units, length, starts, ends: stops } = source;
     // Where a match may begin or end, worked out once: many pieces are found near the same places.
     const edges = new Uint8Array(length + 1);
     for (let i = 0; i <= length; i++) {
@@ -91,7 +91,7 @@ export function nearSearch(list: TermList, fold: FoldOptions, wholeWords: boolea
         if (d === 0 || units[to - 1] === 32 || edges[to] !== 1) return;
         if (endsWithLetter[term] === 1 && !isLetter(units[to - 1] as number)) return;
         const ends = (units[from] === form[0] ? 0 : 1) + (units[to - 1] === form.at(-1) ? 0 : 1);
-        near.push({ term, from: offset, to: starts[to] as number, edits: d, length: to - from, ends });
+        near.push({ term, from: offset, to: stops[to - 1] as number, edits: d, length: to - from, ends });
       });
     };
 
