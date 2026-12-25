@@ -14,6 +14,7 @@ const alphabets: Record<string, string[]> = {
   small: ["a", "b", "c", " "],
   folding: ["a", "A", "s", "ß", "é", "e\u0301", "İ", "i", " ", "  ", "\n", ".", "😀", "'", "’", "Ｓ"],
   japanese: ["東", "京", "の", "ア", "メ", "ー", "ｶ", "ﾞ", "a", " ", "。"],
+  astral: ["𠮷", "野", "家", "a", "A", " ", "😀", "👨‍👩‍👧", "🇯🇵", "\ue000", "\ufb01"],
 };
 
 describe("the same matches as the obvious way", () => {

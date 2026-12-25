@@ -4,10 +4,10 @@ export interface FoldOptions {
 }
 
 export interface Folded {
-  /** The folded text, as UTF-16 code units. Only the first `length` count. */
-  units: Uint16Array;
+  /** The folded text, as code points. Only the first `length` count. */
+  units: Uint32Array;
   length: number;
-  /** For each folded unit, the offset in the original text where its character starts, or -1 inside a character. */
+  /** For each folded code point, the offset in the original text where its character starts, or -1 inside a character. */
   starts: Int32Array;
 }
 
@@ -75,7 +75,7 @@ const caches: Map<string, string>[] = [new Map(), new Map(), new Map(), new Map(
 export function foldText(text: string, options: FoldOptions): Folded {
   const n = text.length;
   const cache = caches[(options.ignoreCase ? 1 : 0) + (options.ignoreAccents ? 2 : 0)] as Map<string, string>;
-  let units = new Uint16Array(n + 16);
+  let units = new Uint32Array(n + 16);
   let starts = new Int32Array(n + 17);
   let length = 0;
   const lower = options.ignoreCase;
@@ -103,9 +103,11 @@ export function foldText(text: string, options: FoldOptions): Folded {
       if (cache.size < 20_000) cache.set(character, folded);
     }
     if (length + folded.length >= units.length) [units, starts] = grow(units, starts, length + folded.length + 64);
-    for (let j = 0; j < folded.length; j++) {
+    for (let j = 0; j < folded.length; ) {
+      const code = folded.codePointAt(j) as number;
       starts[length] = j === 0 ? i : -1;
-      units[length++] = folded.charCodeAt(j);
+      units[length++] = code;
+      j += code > 0xffff ? 2 : 1;
     }
     i = end;
   }
@@ -114,12 +116,12 @@ export function foldText(text: string, options: FoldOptions): Folded {
 }
 
 function grow(
-  units: Uint16Array,
+  units: Uint32Array,
   starts: Int32Array,
   need: number,
-): [Uint16Array<ArrayBuffer>, Int32Array<ArrayBuffer>] {
+): [Uint32Array<ArrayBuffer>, Int32Array<ArrayBuffer>] {
   const size = Math.max(need, units.length * 2);
-  const u = new Uint16Array(size);
+  const u = new Uint32Array(size);
   const s = new Int32Array(size + 1);
   u.set(units);
   s.set(starts);
@@ -168,10 +170,12 @@ export function foldAt(text: string, i: number, options: FoldOptions): { folded:
   return { folded, end };
 }
 
-/** The folded form of a term, without spaces at either end. */
-export function foldTerm(term: string, options: FoldOptions): string {
+/** The folded form of a term as code points, without spaces at either end. */
+export function foldTerm(term: string, options: FoldOptions): number[] {
   const { units, length } = foldText(term, options);
-  let s = "";
-  for (let i = 0; i < length; i++) s += String.fromCharCode(units[i] as number);
-  return s.trim();
+  let from = 0;
+  let to = length;
+  while (from < to && units[from] === SPACE) from++;
+  while (to > from && units[to - 1] === SPACE) to--;
+  return Array.from(units.subarray(from, to));
 }

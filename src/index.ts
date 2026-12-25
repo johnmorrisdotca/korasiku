@@ -1,1 +1,2 @@
-export { type FindOptions, findTerms, type TermFinder, type TermMatch, termFinder } from "./finder.js";
+export { findTerms, termFinder } from "./finder.js";
+export type { FindOptions, HighlightOptions, TermFinder, TermMatch, TextPart } from "./types.js";

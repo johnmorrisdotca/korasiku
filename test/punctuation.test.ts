@@ -3,8 +3,10 @@ import { findTerms, termFinder } from "../src/index.js";
 
 // Every punctuation mark and symbol of the basic plane: none may become part of a misspelled word.
 // The low line is left out: it is part of a word, for exact matches too.
-const MARKS = Array.from({ length: 0x10000 }, (_, c) => String.fromCharCode(c)).filter((c) => /^[\p{P}\p{S}]$/u.test(c) && c !== "_");
-const PAIRS = ["\"\"", "''", "“”", "‘’", "()", "[]", "{}", "<>", "«»", "「」", "『』", "（）", "【】", "〈〉", "《》"];
+const MARKS = Array.from({ length: 0x10000 }, (_, c) => String.fromCharCode(c)).filter(
+  (c) => /^[\p{P}\p{S}]$/u.test(c) && c !== "_",
+);
+const PAIRS = ['""', "''", "“”", "‘’", "()", "[]", "{}", "<>", "«»", "「」", "『』", "（）", "【】", "〈〉", "《》"];
 
 /** What was matched, as the text itself has it, and the number of edits. */
 const found = (text: string, term: string) =>
@@ -37,9 +39,12 @@ describe("a misspelled word beside punctuation", () => {
     expect(found(`${pair[0]}Elisabeth.${pair[1]} said`, "Elizabeth")).toEqual(["Elisabeth 1"]);
   });
 
-  it.each([".", "...", "?!", "。", "、", "」。", ",\n", "\n", " —", "'s", "’s"])("before %j and the end of the text", (end) => {
-    expect(found(`Elisabeth${end}`, "Elizabeth")).toEqual(["Elisabeth 1"]);
-  });
+  it.each([".", "...", "?!", "。", "、", "」。", ",\n", "\n", " —", "'s", "’s"])(
+    "before %j and the end of the text",
+    (end) => {
+      expect(found(`Elisabeth${end}`, "Elizabeth")).toEqual(["Elisabeth 1"]);
+    },
+  );
 
   it("works in Japanese", () => {
     expect(found("彼は「とうきょうタワ」、と言った。", "とうきょうタワー")).toEqual(["とうきょうタワ 1"]);

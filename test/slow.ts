@@ -5,7 +5,8 @@ import { foldTerm, foldText } from "../src/fold.js";
 import type { FindOptions, TermMatch } from "../src/index.js";
 
 /** Edit distance with swaps of neighbours, by the whole table. */
-export function osa(a: string, b: string): number {
+export function osa(first: string, second: string): number {
+  const [a, b] = [[...first], [...second]];
   const d = Array.from({ length: a.length + 1 }, (_, i) => Array.from({ length: b.length + 1 }, (_, j) => i || j));
   for (let i = 1; i <= a.length; i++) {
     for (let j = 1; j <= b.length; j++) {
@@ -22,8 +23,13 @@ export function slowFind(text: string, terms: readonly string[], options: FindOp
   const wholeWords = options.wholeWords ?? true;
   const all = options.overlap === "all";
   const { units, length, starts } = foldText(text, fold);
-  const folded = String.fromCharCode(...units.subarray(0, length));
-  const forms = terms.map((t) => foldTerm(t, fold));
+  // One entry for each code point.
+  const folded = Array.from(units.subarray(0, length), (c) => String.fromCodePoint(c));
+  const forms = terms.map((t) =>
+    foldTerm(t, fold)
+      .map((c) => String.fromCodePoint(c))
+      .join(""),
+  );
   const edge = (i: number) => starts[i] >= 0 && (!wholeWords || isWordEdge(text, starts[i]));
 
   const owner = new Map<string, number>();
@@ -44,17 +50,18 @@ export function slowFind(text: string, terms: readonly string[], options: FindOp
     if (!edge(from)) continue;
     for (let to = from + 1; to <= length; to++) {
       if (!edge(to)) continue;
-      const part = folded.slice(from, to);
+      const part = folded.slice(from, to).join("");
       const exact = owner.get(part);
       if (exact !== undefined) found.push({ term: exact, from, to, edits: 0 });
       if (part[0] === " " || part.at(-1) === " ") continue;
       for (const [form, i] of own) {
         const option = options.edits ?? 0;
-        const n = form.replaceAll(" ", "").length;
+        const size = [...form].length;
+        const n = [...form.replaceAll(" ", "")].length;
         const wanted =
-          typeof option === "number" ? option : option === "auto" ? (n < 5 ? 0 : n < 9 ? 1 : 2) : option(terms[i]);
-        const k = Math.max(0, Math.min(Math.floor(wanted), Math.ceil(form.length / 2) - 1));
-        if (k === 0 || Math.abs(part.length - form.length) > k) continue;
+          typeof option === "number" ? option : option === "auto" ? (n < 7 ? 0 : n < 10 ? 1 : 2) : option(terms[i]);
+        const k = Math.max(0, Math.min(Math.floor(wanted), Math.ceil(size / 2) - 1));
+        if (k === 0 || Math.abs(to - from - size) > k) continue;
         const small = /^\p{Ll}/u.test(text.slice(starts[from]));
         if ((options.keepCapitals ?? true) && /^\s*\p{Lu}/u.test(terms[i]) && small) continue;
         const letter = /^[\p{L}\p{N}\p{M}]$/u;
@@ -68,9 +75,9 @@ export function slowFind(text: string, terms: readonly string[], options: FindOp
   }
   // Of one term's matches with edits that overlap, the best stays: fewest edits, then nearest in length.
   const near = found.filter((c) => c.edits > 0);
-  const off = (c: (typeof found)[number]) => Math.abs(c.to - c.from - forms[c.term].length);
+  const off = (c: (typeof found)[number]) => Math.abs(c.to - c.from - [...forms[c.term]].length);
   const ends = (c: (typeof found)[number]) =>
-    (folded[c.from] === forms[c.term][0] ? 0 : 1) + (folded[c.to - 1] === forms[c.term].at(-1) ? 0 : 1);
+    (folded[c.from] === [...forms[c.term]][0] ? 0 : 1) + (folded[c.to - 1] === [...forms[c.term]].at(-1) ? 0 : 1);
   near.sort((a, b) => a.edits - b.edits || ends(a) - ends(b) || off(a) - off(b) || a.from - b.from || b.to - a.to);
   const best: typeof found = [];
   for (const c of near) if (!best.some((o) => o.term === c.term && o.from < c.to && c.from < o.to)) best.push(c);
