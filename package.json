@@ -1,37 +1,119 @@
 {
   "name": "@johnmorrisdotca/korasiku",
-  "version": "0.0.0",
-  "private": true,
-  "description": "Find where any of thousands of terms appear in a text, also when misspelled.",
-  "author": "John Morris",
+  "version": "0.1.0",
+  "description": "Korasiku コラシック — Many terms in a text: finds every place where any of thousands of names or terms appears in a text, also when misspelled. No dependencies. 多くの語をまとめて検索。",
+  "keywords": [
+    "aho-corasick",
+    "corasick",
+    "multi-pattern-search",
+    "string-matching",
+    "text-search",
+    "keyword-search",
+    "keyword-matching",
+    "keyword-extraction",
+    "highlight",
+    "highlighter",
+    "highlight-words",
+    "find-and-replace",
+    "dictionary-matching",
+    "glossary",
+    "autolink",
+    "gazetteer",
+    "names",
+    "tagging",
+    "moderation",
+    "wordlist",
+    "fuzzy-search",
+    "fuzzy-matching",
+    "typo-tolerant",
+    "misspelling",
+    "edit-distance",
+    "unicode",
+    "case-insensitive",
+    "accent-insensitive",
+    "whole-word",
+    "japanese",
+    "typescript",
+    "zero-dependencies",
+    "browser",
+    "esm",
+    "検索",
+    "複数キーワード",
+    "ハイライト",
+    "誤字",
+    "日本語"
+  ],
+  "homepage": "https://johnmorrisdotca.github.io/korasiku/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/johnmorrisdotca/korasiku.git"
+  },
+  "bugs": {
+    "url": "https://github.com/johnmorrisdotca/korasiku/issues"
+  },
   "license": "MIT",
+  "author": "John Morris",
   "type": "module",
   "sideEffects": false,
-  "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
-    }
+    },
+    "./package.json": "./package.json"
   },
   "files": [
-    "dist"
+    "dist",
+    "CHANGELOG.md"
   ],
   "engines": {
     "node": ">=22"
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
-    "lint": "biome lint --error-on-warnings .",
-    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "prepack": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\" && pnpm build",
     "test": "vitest run",
-    "check": "pnpm lint && pnpm build && pnpm test"
+    "lint": "biome lint --error-on-warnings .",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p demo/tsconfig.json",
+    "site": "pnpm build && node scripts/site.mjs && kazoku-family-css site",
+    "docs:site": "pnpm build && kazoku-docs-site build && node scripts/ja-titles.mjs",
+    "docs:check": "pnpm build && kazoku-docs-site check",
+    "dev": "pnpm site && pnpm docs:site && node scripts/dev.mjs",
+    "bench": "sh scripts/bench.sh",
+    "test:usage": "pnpm build && node scripts/check-usage.mjs",
+    "check:standard": "node scripts/check-standard.mjs",
+    "check:pages": "node scripts/tables.mjs --check",
+    "check": "pnpm lint && pnpm build && pnpm typecheck && pnpm test && pnpm check:pages && pnpm check:standard"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.10",
+    "@johnmorrisdotca/kazoku-ui": "^1.20.0",
+    "@johnmorrisdotca/kirimoji": "0.1.1",
+    "@johnmorrisdotca/ludishtein": "1.0.1",
+    "@playwright/test": "1.64.0",
     "@types/node": "^24.0.0",
+    "esbuild": "^0.28.2",
+    "marked": "^18.4.2",
+    "pagefind": "^1.6.0",
     "typescript": "~5.9.0",
     "vitest": "5.1.2"
+  },
+  "packageManager": "pnpm@10.34.10",
+  "publishConfig": {
+    "access": "public"
+  },
+  "family": {
+    "notApplicable": {
+      "embed": "no element or page part: highlight writes plain HTML that any page holds",
+      "embed-panel": "no embed page, so there is no code for one to copy",
+      "iframe": "no embed page to frame",
+      "react": "no component: parts returns plain objects that any framework shows",
+      "vue": "no component: parts returns plain objects that any framework shows",
+      "svelte": "no component: parts returns plain objects that any framework shows",
+      "angular": "no component: parts returns plain objects that any framework shows",
+      "page-frame": "the demo writes the family demos' header by hand, as Kirimoji's does; the credit line is kazoku-page-credits",
+      "family-files": "the shared styles, parts and docs site come from kazoku-ui, but its family list does not hold this package yet"
+    }
   }
 }

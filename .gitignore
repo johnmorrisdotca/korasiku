@@ -8,3 +8,8 @@ compare/node_modules/
 compare/data/
 *.tgz
 .DS_Store
+compare/results/
+site/
+.usage/
+.docs-examples/
+test-results/
