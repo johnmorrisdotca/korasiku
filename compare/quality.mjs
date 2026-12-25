@@ -1,67 +1,23 @@
-// How often a match with typos is right, under different rules for how many edits a term may have.
-// Run: node compare/quality.mjs <part>, where part is clean, planted or real.
+// How often misspelled terms are found, and how often a match is right, under different rules for how many edits
+// a term may have. Run: node compare/quality.mjs
 import { mkdirSync, writeFileSync } from "node:fs";
 import { termFinder } from "../dist/index.js";
 import { book, characters, cities, glossary, misspellings, random, reseed, shuffle } from "./load.mjs";
 
-const rule = (one, two) => (term) => {
-  const n = term.replace(/\s/g, "").length;
-  return n >= two ? 2 : n >= one ? 1 : 0;
-};
-const rules = {
-  "1 from 4, 2 from 8": rule(4, 8),
-  "1 from 5, 2 from 9": rule(5, 9),
-  "1 from 6, 2 from 10": rule(6, 10),
-  "1 from 8, 2 from 12": rule(8, 12),
-  "1 from 5, never 2": rule(5, 999),
-  "1 from 8, never 2": rule(8, 999),
-};
-const capital = (s) => /^\p{Lu}/u.test(s);
-// Extra conditions on a match with edits, tried here to see what they are worth.
-const words = (s) => s.trim().split(/\s+/).length;
-const filters = {
-  none: () => true,
-  "capital kept": (m, text) => !capital(m.term) || capital(text.slice(m.start)),
-  "first letter the same": (m, text) => text[m.start].toLowerCase() === m.term[0].toLowerCase(),
-  "as many words": (m, text) => words(text.slice(m.start, m.end)) === words(m.term),
-  "capital kept, as many words": (m, text) =>
-    (!capital(m.term) || capital(text.slice(m.start))) && words(text.slice(m.start, m.end)) === words(m.term),
-};
-const lists = {
-  "characters of the books": characters(),
-  "1,000 largest cities": cities().slice(0, 1000),
-  "10,000 largest cities": cities().slice(0, 10000),
-};
-const part = process.argv[2];
-const out = {};
-const sample = () => ["1342", "2600", "1184", "98"].map((id) => book(id).slice(100_000, 350_000)).join("\n");
+const length = (term) => term.replace(/\s/g, "").length;
+const rule = (one, two) => (term) => (length(term) >= two ? 2 : length(term) >= one ? 1 : 0);
+export const RULES = { auto: "auto", "from 5": rule(5, 9), "from 8": rule(8, 999) };
 
-function clean(label, terms, text) {
-  const words = text.split(/\s+/).length;
-  out[label] = { terms: terms.length, words, rules: {} };
-  for (const [name, edits] of Object.entries(rules)) {
-    const found = termFinder(terms, { edits, plurals: true, ignoreAccents: true, keepCapitals: false }).find(text);
-    const exact = found.filter((m) => m.edits === 0).length;
-    for (const [filter, keep] of Object.entries(filters)) {
-      const wrong = found.filter((m) => m.edits > 0 && keep(m, text));
-      const examples = {};
-      for (const m of wrong) {
-        const key = `${text.slice(m.start, m.end).replace(/\s+/g, " ")} ~ ${m.term}`;
-        examples[key] = (examples[key] ?? 0) + 1;
-      }
-      out[label].rules[`${name}; ${filter}`] = {
-        exact,
-        wrong: wrong.length,
-        wrongPer10kWords: +((wrong.length / words) * 10000).toFixed(1),
-        shareRight: +(exact / (exact + wrong.length)).toFixed(3),
-        examples: Object.entries(examples)
-          .sort((a, b) => b[1] - a[1])
-          .slice(0, 8),
-      };
-    }
-    console.error(label, name);
-  }
-}
+const pairs = misspellings();
+const sample = ["1342", "2600", "1184", "98"].map((id) => book(id).slice(100_000, 350_000)).join("\n");
+const g = glossary();
+const lists = {
+  characters: [characters(), sample],
+  glossary: [g.terms, g.text.slice(0, 1_000_000)],
+  words: [[...new Set(pairs.map((p) => p[1].toLowerCase()))], sample.slice(0, 300_000)],
+  cities1k: [cities().slice(0, 1000), sample],
+  cities10k: [cities().slice(0, 10_000), sample],
+};
 
 const letters = "abcdefghijklmnopqrstuvwxyz";
 /** One typing mistake somewhere in the word: a letter lost, added, changed, or two swapped. */
@@ -84,8 +40,8 @@ function typo(word) {
   }
 }
 
-function recall(terms, cases, options) {
-  // All the sentences in one text, each with one misspelled term.
+/** All the sentences in one text, each with one misspelled term. Returns, for each, whether it was found. */
+function recall(terms, cases, edits) {
   let text = "";
   const at = cases.map(([made]) => {
     text += "They said that ";
@@ -95,71 +51,45 @@ function recall(terms, cases, options) {
     text += " was there.\n";
     return [start, end];
   });
-  const found = termFinder(terms, options).find(text);
-  const byStart = new Map();
-  for (const m of found) byStart.set(m.start, m);
+  const byStart = new Map(
+    termFinder(terms, { edits })
+      .find(text)
+      .map((m) => [m.start, m]),
+  );
   return cases.map(([, term], i) => {
     const m = byStart.get(at[i][0]);
     return m !== undefined && m.end === at[i][1] && m.term.toLowerCase() === term.toLowerCase();
   });
 }
 
-const bands = [
-  ["4 or fewer", 1, 4],
-  ["5 to 8", 5, 8],
-  ["9 or more", 9, 999],
-];
-function planted(label, terms, mistakes) {
-  reseed(5);
-  const usable = terms.filter((t) => /^[A-Za-z][A-Za-z .'-]+$/.test(t));
-  const chosen = [];
-  while (chosen.length < 3000) chosen.push(...shuffle(usable).slice(0, 3000 - chosen.length));
-  const cases = chosen.map((term) => {
-    let made = typo(term);
-    if (mistakes === 2) made = typo(made);
-    return [made, term];
-  });
-  const key = `${label}, ${mistakes} mistake(s)`;
-  out[key] = {};
-  for (const [name, edits] of Object.entries(rules)) {
-    const found = recall(terms, cases, { edits });
-    out[key][name] = Object.fromEntries(
-      bands.map(([band, low, high]) => {
-        const mine = found.filter((_, i) => {
-          const n = chosen[i].replace(/\s/g, "").length;
-          return n >= low && n <= high;
-        });
-        return [band, [mine.filter(Boolean).length, mine.length]];
-      }),
+const share = (list) => +((list.filter(Boolean).length / list.length) * 100).toFixed(1);
+const out = {};
+for (const [name, edits] of Object.entries(RULES)) {
+  const found = recall([...new Set(pairs.map((p) => p[1]))], pairs, edits);
+  // Of the misspellings of words of 5 characters or more.
+  const long = found.filter((_, i) => pairs[i][1].length >= 5);
+  const one = { real: { share: share(long), of: long.length }, planted: {}, right: {} };
+  for (const list of ["characters", "cities1k", "cities10k"]) {
+    reseed(5);
+    const terms = lists[list][0];
+    const usable = terms.filter((t) => /^[A-Za-z][A-Za-z .'-]+$/.test(t));
+    const chosen = [];
+    while (chosen.length < 3000) chosen.push(...shuffle(usable).slice(0, 3000 - chosen.length));
+    const planted = recall(
+      terms,
+      chosen.map((term) => [typo(term), term]),
+      edits,
     );
-    out[key][name].all = [found.filter(Boolean).length, found.length];
+    one.planted[list] = share(planted.filter((_, i) => length(chosen[i]) >= 5));
   }
-  console.error(key);
-}
-
-if (part === "clean") {
-  const text = sample();
-  for (const [label, terms] of Object.entries(lists)) clean(label, terms, text);
-  const g = glossary();
-  clean("Kubernetes glossary in its documentation", g.terms, g.text.slice(0, 1_000_000));
-  const right = [...new Set(misspellings().map((p) => p[1].toLowerCase()))];
-  clean("ordinary words (the words of the misspelling list)", right, text.slice(0, 300_000));
-} else if (part === "planted") {
-  for (const [label, terms] of Object.entries(lists)) for (const mistakes of [1, 2]) planted(label, terms, mistakes);
-} else if (part === "real") {
-  const pairs = misspellings();
-  const terms = [...new Set(pairs.map((p) => p[1]))];
-  for (const [name, edits] of Object.entries(rules)) {
-    const found = recall(terms, pairs, { edits });
-    out[name] = Object.fromEntries(
-      bands.map(([band, low, high]) => {
-        const mine = found.filter((_, i) => pairs[i][1].length >= low && pairs[i][1].length <= high);
-        return [band, [mine.filter(Boolean).length, mine.length]];
-      }),
-    );
-    out[name].all = [found.filter(Boolean).length, found.length];
+  // On clean text everything that needed an edit is counted as wrong, which is strict.
+  for (const [list, [terms, text]] of Object.entries(lists)) {
+    const matches = termFinder(terms, { edits, plurals: true, ignoreAccents: true }).find(text);
+    const exact = matches.filter((m) => m.edits === 0).length;
+    one.right[list] = +((exact / matches.length) * 100).toFixed(1);
   }
+  out[name] = one;
+  console.error(name, JSON.stringify(one));
 }
 mkdirSync(new URL("./results/", import.meta.url), { recursive: true });
-writeFileSync(new URL(`./results/quality-${part}.json`, import.meta.url), `${JSON.stringify(out, null, 1)}\n`);
-console.log(JSON.stringify(out));
+writeFileSync(new URL("./results/quality.json", import.meta.url), `${JSON.stringify(out, null, 1)}\n`);

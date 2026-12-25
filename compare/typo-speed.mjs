@@ -1,4 +1,5 @@
-// Time to search with typos allowed: node compare/typo-speed.mjs <terms>. Rule: 1 edit from 5 characters, 2 from 9.
+// Time to search with typos allowed: node compare/typo-speed.mjs <terms>. Every package is given the same rule,
+// that of korasiku's "auto": 1 edit from 7 characters, 2 from 10.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { loadavg } from "node:os";
 import { books, cities, reseed, shuffle } from "./load.mjs";
@@ -7,7 +8,7 @@ import { approxEach, korasiku, stllFuzzy } from "./rivals.mjs";
 const count = Number(process.argv[2] ?? 1000);
 const edits = (term) => {
   const n = term.replace(/\s/g, "").length;
-  return n >= 9 ? 2 : n >= 5 ? 1 : 0;
+  return n >= 10 ? 2 : n >= 7 ? 1 : 0;
 };
 reseed(11);
 const all = cities();

@@ -7,7 +7,17 @@ import Modern from "modern-ahocorasick";
 import FastModern from "modern-ahocorasick/fast";
 import { parseRawPattern, RegExpMatcher, toAsciiLowerCaseTransformer } from "obscenity";
 import { books, cities, reseed, shuffle } from "./load.mjs";
-import { ahocorasick, korasiku, modern, monyone, regexPlain, regexUnicode, stll } from "./rivals.mjs";
+import {
+  ahocorasick,
+  highlightWords,
+  korasiku,
+  markjs,
+  modern,
+  monyone,
+  regexPlain,
+  regexUnicode,
+  stll,
+} from "./rivals.mjs";
 
 const count = Number(process.argv[2] ?? 1000);
 
@@ -45,6 +55,8 @@ const packages = {
   "@stll/aho-corasick": stll,
   "@monyone/aho-corasick + words": (t) => wholeWordsOnly(monyone(t, { overlap: "all" })),
   "ahocorasick + words": (t) => wholeWordsOnly(ahocorasick(t)),
+  "highlight-words-core + words": (t) => wholeWordsOnly(highlightWords(t, {})),
+  "mark.js (in jsdom)": (t) => markjs(t, {}),
   obscenity: (terms) => {
     const blacklistedTerms = terms.map((term, id) => ({
       id,
@@ -76,8 +88,10 @@ const searches = {};
 const now = () => performance.now();
 
 // For a shorter run: ONLY names packages and TEXTS names texts, each with commas between.
-for (const name of Object.keys(packages)) if (process.env.ONLY && !process.env.ONLY.split(",").includes(name)) delete packages[name];
-for (const label of Object.keys(texts)) if (process.env.TEXTS && !process.env.TEXTS.split(",").includes(label)) delete texts[label];
+for (const name of Object.keys(packages))
+  if (process.env.ONLY && !process.env.ONLY.split(",").includes(name)) delete packages[name];
+for (const label of Object.keys(texts))
+  if (process.env.TEXTS && !process.env.TEXTS.split(",").includes(label)) delete texts[label];
 
 for (const [name, make] of Object.entries(packages)) {
   let best = Number.POSITIVE_INFINITY;

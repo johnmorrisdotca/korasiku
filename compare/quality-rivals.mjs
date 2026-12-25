@@ -6,9 +6,10 @@ import { termFinder } from "../dist/index.js";
 import { book, characters, cities, misspellings } from "./load.mjs";
 import { korasiku, stllFuzzy } from "./rivals.mjs";
 
+// The rule of korasiku's "auto", given to both.
 const edits = (term) => {
   const n = term.replace(/\s/g, "").length;
-  return n >= 9 ? 2 : n >= 5 ? 1 : 0;
+  return n >= 10 ? 2 : n >= 7 ? 1 : 0;
 };
 const packages = { korasiku, "@stll/fuzzy-search": stllFuzzy };
 const out = { real: {}, clean: {} };

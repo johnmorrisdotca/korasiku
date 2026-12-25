@@ -7,7 +7,7 @@ if (name) {
   const { cities, reseed, shuffle } = await import("./load.mjs");
   const rivals = await import("./rivals.mjs");
   const Modern = (await import("modern-ahocorasick")).default;
-  const edits = (t) => (t.length >= 9 ? 2 : t.length >= 5 ? 1 : 0);
+  const edits = (t) => (t.length >= 10 ? 2 : t.length >= 7 ? 1 : 0);
   const make = {
     korasiku: (t) => rivals.korasiku(t, {}),
     "korasiku, edits": (t) => rivals.korasiku(t, { edits }),
