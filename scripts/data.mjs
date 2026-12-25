@@ -68,12 +68,12 @@ const fixed = (digits) => (v) => number(v, digits);
 const kilobytes = (v) => (v === 0 ? "0 kB" : `${number(v / 1000, 1)} kB`);
 const NATIVE = "native";
 
-const { behaviour, speed, typoSpeed, size, memory, japanese, quality, qualityRivals, load, measured, node, cores } =
+const { behaviour, speed, typoSpeed, size, memory, japanese, quality, qualityRivals, load, measured, node, cpu, cores } =
   figures;
 
 const when = [
-  `Measured ${measured} with Node ${node} on a computer with ${cores} cores.${figures.provisional ? ` The computer was busy with other work (load ${load}), so every time and memory figure is provisional.` : ""}`,
-  `${measured}に、Node ${node}を使い、${cores}コアのコンピューターで測りました。${figures.provisional ? `ほかの処理も動いていた（負荷${load}）ため、時間とメモリの値はすべて暫定です。` : ""}`,
+  `Measured ${measured} with Node ${node} on an ${cpu} with ${cores} cores.${figures.provisional ? ` The computer was busy with other work (load ${load}), so every time and memory figure is provisional.` : ""}`,
+  `${measured}に、Node ${node}を使い、${cpu}（${cores}コア）のコンピューターで測りました。${figures.provisional ? `ほかの処理も動いていた（負荷${load}）ため、時間とメモリの値はすべて暫定です。` : ""}`,
 ];
 
 const behaviourNames = Object.keys(behaviour);
@@ -124,8 +124,8 @@ const summary = table(
   "summary",
   ["Every package at a glance", "全パッケージの比較"],
   [
-    `Right: cases of 34 that give what a caller would want. Exact search: milliseconds to search 700 kB of English for 1,000 and 10,000 names of places, lower is better, each package in its fastest way. Typos: the same for 1,000 names on a page of 5 kB, with mistakes allowed; — means the package cannot, or it failed or was too slow. Size: its search, minified and gzipped; native packages are far larger and are marked —. ${when[0]}`,
-    `「正しい件数」は34件のうち、使う側が期待する結果を返した件数です。「完全一致の検索」は、700 kBの英文から1,000件と10,000件の地名を探すのにかかる時間（ミリ秒）で、小さいほど良い値です。各パッケージは最も速い使い方で測っています。「打ち間違い」は、1,000件の地名を、打ち間違いを許して5 kBのページから探す時間です。—は、その機能がないか、失敗したか、遅すぎて省いたことを示します。「サイズ」は検索部分をミニファイしてgzip圧縮した大きさです。ネイティブコードのパッケージはずっと大きいので—としています。${when[1]}`,
+    `Right: cases of 34, written by us for this package, that give what a caller would want. Exact search: milliseconds to search 700 kB of English for 1,000 and 10,000 names of places, lower is better, each package in its fastest way. Typos: the same for 1,000 names on a page of 5 kB, with mistakes allowed; — means the package cannot, or it failed or was too slow. Size: its search, minified and gzipped; native packages are far larger and are marked —. ${when[0]}`,
+    `「正しい件数」は、このパッケージ用に私たちが作った34件のテストのうち、利用者が期待するとおりの結果になった件数です。「完全一致の検索」は、700 kBの英文から1,000件と10,000件の地名を探すのにかかる時間（ミリ秒）で、小さいほど良い値です。どのパッケージも、いちばん速くなる使い方で測っています。「打ち間違い」は、1,000件の地名を、打ち間違いを許して5 kBのページから探す時間です。—は、その機能がないか、失敗したか、遅すぎて測定をやめたことを示します。「サイズ」は検索部分をミニファイしてgzip圧縮した大きさです。ネイティブコードのパッケージはずっと大きいので—としています。${when[1]}`,
   ],
   [
     { head: ["Right, of 34", "正しい件数（34件中）"], better: "high", format: fixed(0) },
@@ -151,8 +151,8 @@ const behaviourTable = table(
   "behaviour",
   ["Right results", "結果の正しさ"],
   [
-    "Cases right in each group. Each package is used the way its documentation gives, and an option it lacks is left out. The cases were written for this package, from what a caller would want.",
-    "項目ごとの正しい件数です。各パッケージはドキュメントどおりに使い、ない機能は指定していません。テストの内容は、使う側が期待する結果をもとに、このパッケージのために作りました。",
+    "Cases right in each group. Each package is used the way its documentation gives, and an option it lacks is left out. The cases were written for this package, from what a caller would want. Some of them test choices that this package makes, such as plurals, accents and word edges in Japanese, so full marks for it here are expected and are not proof that it is better at everything.",
+    "項目ごとの正しい件数です。各パッケージはドキュメントどおりに使い、ない機能は指定していません。テストの内容は、使う側が期待する結果をもとに、このパッケージのために作りました。中には、複数形、アクセント記号、日本語の単語の区切りなど、このパッケージ独自の決め方を確かめるテストもあります。そのため、このパッケージが満点なのは当然で、あらゆる点で優れているという証明にはなりません。",
   ],
   [
     ...groups.map(([, en, ja]) => ({ head: [en, ja], graph: false, format: (v) => v })),
@@ -174,7 +174,7 @@ const speedTable = table(
   ["Exact search", "完全一致の検索"],
   [
     `Milliseconds to search 700 kB of English for names of places, whole words, capitals the same. Lower is better. — means the package was left out as too slow, or failed. ${when[0]}`,
-    `700 kBの英文から地名を探すのにかかる時間（ミリ秒）です。単語単位で、大文字と小文字は区別しません。小さいほど良い値です。—は、遅すぎるため省いたか、失敗したことを示します。${when[1]}`,
+    `700 kBの英文から地名を探すのにかかる時間（ミリ秒）です。単語単位で、大文字と小文字は区別しません。小さいほど良い値です。—は、遅すぎて測定をやめたか、失敗したことを示します。${when[1]}`,
   ],
   [10, 1000, 10000].map((n) => ({
     head: [`${number(n)} terms`, `${number(n)}語`],

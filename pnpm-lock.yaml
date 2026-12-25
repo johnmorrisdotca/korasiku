@@ -12,8 +12,8 @@ importers:
         specifier: 2.6.10
         version: 2.6.10
       '@johnmorrisdotca/kazoku-ui':
-        specifier: ^1.20.0
-        version: 1.20.0(esbuild@0.28.2)(marked@18.4.2)(pagefind@1.6.0)(typescript@5.9.3)
+        specifier: ^1.21.0
+        version: 1.21.0(esbuild@0.28.2)(marked@18.4.2)(pagefind@1.6.0)(typescript@5.9.3)
       '@johnmorrisdotca/kirimoji':
         specifier: 0.1.1
         version: 0.1.1
@@ -269,8 +269,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@johnmorrisdotca/kazoku-ui@1.20.0':
-    resolution: {integrity: sha512-879woYbO095z2JKyRL2E/5g1qMQW+V1EyOM2WWR16opvgYPmvDyE8WV4VVx4AVct5WcA3ICdpN1E+ZLo61+KQg==}
+  '@johnmorrisdotca/kazoku-ui@1.21.0':
+    resolution: {integrity: sha512-qYQjxtNfSx2PgsfoEEcRYaa7lXF2IjAqEY1gsoMBSUrnx92Ap+ghShnH4C/5vgX0AImNm6OOOU8uq5sKy2tm0w==}
     engines: {node: '>=22'}
     hasBin: true
     peerDependencies:
@@ -889,7 +889,7 @@ snapshots:
   '@esbuild/win32-x64@0.28.2':
     optional: true
 
-  '@johnmorrisdotca/kazoku-ui@1.20.0(esbuild@0.28.2)(marked@18.4.2)(pagefind@1.6.0)(typescript@5.9.3)':
+  '@johnmorrisdotca/kazoku-ui@1.21.0(esbuild@0.28.2)(marked@18.4.2)(pagefind@1.6.0)(typescript@5.9.3)':
     optionalDependencies:
       esbuild: 0.28.2
       marked: 18.4.2

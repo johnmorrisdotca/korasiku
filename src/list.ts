@@ -33,21 +33,26 @@ export interface TermList {
 /** `"auto"`: none under 7 characters, one from 7, two from 10. */
 export const autoEdits = (length: number): number => (length < 7 ? 0 : length < 10 ? 1 : 2);
 
+// Marks, and the vowel and end of a Korean syllable written apart, are not characters of their own.
+const ADDED = /[\p{M}\u1160-\u11ff]/u;
+
 function allowed(option: NonNullable<FindOptions["edits"]>, term: string, form: number[]): number {
+  const characters = form.filter((c) => !ADDED.test(String.fromCodePoint(c)));
   const wanted =
     typeof option === "number"
       ? option
       : option === "auto"
-        ? autoEdits(form.filter((c) => c !== 32).length)
+        ? autoEdits(characters.filter((c) => c !== 32).length)
         : option(term);
   if (typeof wanted !== "number" || Number.isNaN(wanted)) {
     throw new TypeError(`korasiku: the edits of the term ${JSON.stringify(term)} are not a number`);
   }
-  return Math.max(0, Math.min(Math.floor(wanted), Math.ceil(form.length / 2) - 1));
+  return Math.max(0, Math.min(Math.floor(wanted), Math.ceil(characters.length / 2) - 1));
 }
 
-const ENDS_IN_LETTER = /[a-z]$/;
-const ENDS_IN_CONSONANT_Y = /[^aeiou]y$/;
+// An accent on the last letter is a mark after it.
+const ENDS_IN_LETTER = /[a-z]\p{M}*$/u;
+const ENDS_IN_CONSONANT_Y = /[^aeiou\p{M}]y$/u;
 
 /** The English plural forms of a folded term. */
 function plurals(form: string): string[] {
@@ -101,7 +106,11 @@ export function prepare(terms: readonly string[], options: FindOptions, fold: Fo
         found = { form: piece, at: [] };
         partial.set(key, found);
       }
-      if (!found.at.some((p) => p.term === term && p.offset === offset)) found.at.push({ term, offset });
+      // One term's pieces are added together, so only the end of the list can hold this one already.
+      for (let i = found.at.length - 1; i >= 0 && (found.at[i] as Piece).term === term; i--) {
+        if ((found.at[i] as Piece).offset === offset) return;
+      }
+      found.at.push({ term, offset });
     });
   }
   if (options.plurals) {

@@ -47,3 +47,35 @@ describe("large and unusual inputs", () => {
     expect(findTerms("\ud800 cat", ["cat"])).toHaveLength(1);
   });
 });
+
+describe("text whose letters are written in parts", () => {
+  it("judges a word edge by the letter, not by the mark after it", () => {
+    for (const text of ["ﾊﾞｶﾒﾗ", "バカメラ".normalize("NFD")]) expect(findTerms(text, ["カメラ"]), text).toEqual([]);
+    expect(findTerms("ﾊﾞ ｶﾒﾗ", ["カメラ"])).toHaveLength(1);
+  });
+
+  it("counts characters, not the parts they fold to", () => {
+    expect(findTerms("ガザ", ["ガギ"], { edits: 1 })).toEqual([]);
+    expect(findTerms("ドラゴンボーズ", ["ドラゴンボール"], { edits: "auto" })[0]?.edits).toBeUndefined();
+    expect(findTerms("대한만", ["대한민"], { edits: "auto" })).toEqual([]);
+  });
+
+  it("adds a plural to a word whose last letter has an accent", () => {
+    expect(findTerms("two cafés", ["café"], { plurals: true })).toHaveLength(1);
+  });
+
+  it("takes a letter with 200,000 marks in little time", () => {
+    const started = performance.now();
+    expect(findTerms(`a${"\u0301\u0323".repeat(100_000)} cat`, ["cat"])).toHaveLength(1);
+    expect(performance.now() - started).toBeLessThan(3000);
+  });
+});
+
+describe("many terms with a part in common", () => {
+  it("are made ready in time that grows with their number", () => {
+    const terms = Array.from({ length: 40_000 }, (_, i) => `international ${i.toString(36).padStart(4, "q")}`);
+    const started = performance.now();
+    termFinder(terms, { edits: 1 });
+    expect(performance.now() - started).toBeLessThan(2000);
+  });
+});

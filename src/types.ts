@@ -48,7 +48,7 @@ export interface FindOptions {
   overlap?: "longest" | "all";
   /**
    * How many typing mistakes a match may have: a number, `"auto"` (none for terms under 7 characters, one
-   * from 7, two from 10), or a function of the term. Never half the term or more. Default 0.
+   * from 7, two from 10), or a function of the term. Never half the term or more; accents and kana voicing marks add nothing to its length. Default 0.
    */
   edits?: number | "auto" | ((term: string) => number);
   /**

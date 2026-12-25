@@ -15,21 +15,21 @@ The data: four books from Project Gutenberg (public domain in the United States)
 
 <!-- bench:summary -->
 
-Right: cases of 34 that give what a caller would want. Exact search: milliseconds to search 700 kB of English for 1,000 and 10,000 names of places, lower is better, each package in its fastest way. Typos: the same for 1,000 names on a page of 5 kB, with mistakes allowed; — means the package cannot, or it failed or was too slow. Size: its search, minified and gzipped; native packages are far larger and are marked —. Measured 2026-12-25 with Node 26.15.1 on a computer with 20 cores. The computer was busy with other work (load 15.3), so every time and memory figure is provisional.
+Right: cases of 34, written by us for this package, that give what a caller would want. Exact search: milliseconds to search 700 kB of English for 1,000 and 10,000 names of places, lower is better, each package in its fastest way. Typos: the same for 1,000 names on a page of 5 kB, with mistakes allowed; — means the package cannot, or it failed or was too slow. Size: its search, minified and gzipped; native packages are far larger and are marked —. Measured 2026-12-25 with Node 26.15.1 on an Apple M5 Max with 18 cores.
 
 | Package | Right, of 34 | Exact, 1,000 terms, ms | Exact, 10,000 terms, ms | Typos, 1,000 terms, ms | Size |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| **korasiku** | 34 ★ | 8.2 ▾ | 10.4 ▾ | 0.646 ★ | 5.8 kB ▾ |
-| one big regular expression, \b | 12 | 5.1 ★ | 11.0 | — | 0 kB ★ |
-| one big regular expression, Unicode | 16 | 8.6 | 35.1 | — | 0 kB ★ |
-| modern-ahocorasick | 22 | 122 | 128 | — | 20.5 kB |
-| @stll/aho-corasick | 21 | 7.1 | 8.1 ★ | — | — |
-| @stll/fuzzy-search | 23 | — | — | 97.9 | — |
-| @monyone/aho-corasick | 15 | 19.1 | 21.4 | — | 1.5 kB |
-| ahocorasick | 12 | 32.5 | 43.3 | — | 0.8 kB |
-| highlight-words-core | 15 | 331 | 4,320 | — | 1.1 kB |
-| obscenity | 11 | 390 | 4,210 | — | 16.5 kB |
-| mark.js | 18 | — | — | — | 6.3 kB |
+| **korasiku** | 34 ★ | 5.1 ▾ | 6.1 ▾ | 0.443 ★ | 5.9 kB ▾ |
+| one big regular expression, \b | 12 | 3.4 ★ | 6.8 | — | 0 kB ★ |
+| one big regular expression, Unicode | 16 | 5.6 | 20.5 | — | 0 kB ★ |
+| modern-ahocorasick | 22 | 73.4 | 74.0 | — | 20.3 kB |
+| @stll/aho-corasick | 21 | 5.0 | 5.6 ★ | — | — |
+| @stll/fuzzy-search | 23 | — | — | 59.4 | — |
+| @monyone/aho-corasick | 15 | 11.4 | 12.1 | — | 1.5 kB |
+| ahocorasick | 12 | 18.8 | 22.9 | — | 0.8 kB |
+| highlight-words-core | 15 | 238 | 3,051 | — | 1.1 kB |
+| obscenity | 11 | 275 | 2,997 | — | 16.3 kB |
+| mark.js | 18 | — | — | — | 6.2 kB |
 
 <!-- /bench:summary -->
 
@@ -41,17 +41,17 @@ Every measure in which another package does better than korasiku, taken from the
 
 | Measure | Best other package | Its figure | korasiku | Packages ahead |
 | --- | --- | ---: | ---: | ---: |
-| Exact search: 10 terms | one big regular expression, \b | 1.8 | 7.3 | 4 |
-| Exact search: 1,000 terms | one big regular expression, \b | 5.1 | 8.2 | 2 |
-| Exact search: 10,000 terms | @stll/aho-corasick | 8.1 | 10.4 | 1 |
-| Making a list ready: 10 terms | one big regular expression, Unicode | 0.0027 | 0.077 | 7 |
-| Making a list ready: 1,000 terms | highlight-words-core + word filter | 0.243 | 2.3 | 8 |
-| Making a list ready: 10,000 terms | one big regular expression, Unicode | 2.5 | 24.8 | 7 |
+| Exact search: 10 terms | one big regular expression, \b | 1.4 | 4.9 | 4 |
+| Exact search: 1,000 terms | one big regular expression, \b | 3.4 | 5.1 | 2 |
+| Exact search: 10,000 terms | @stll/aho-corasick | 5.6 | 6.1 | 1 |
+| Making a list ready: 10 terms | one big regular expression, Unicode | 0.0016 | 0.054 | 7 |
+| Making a list ready: 1,000 terms | one big regular expression, Unicode | 0.143 | 1.3 | 7 |
+| Making a list ready: 10,000 terms | one big regular expression, \b | 1.6 | 13.8 | 7 |
 | With typos, against @stll/fuzzy-search: Found | @stll/fuzzy-search | 82.7 | 82.5 | 1 |
-| Size in a browser: Gzipped | ahocorasick | 0.8 kB | 5.8 kB | 4 |
-| Memory a list keeps: 1,000 terms | one big regular expression, Unicode | 0.2 | 1.9 | 4 |
-| Memory a list keeps: 10,000 terms | one big regular expression, Unicode | 1.8 | 4.1 | 3 |
-| Japanese: ms | @stll/aho-corasick | 4.3 | 25.6 | 1 |
+| Size in a browser: Gzipped | ahocorasick | 0.8 kB | 5.9 kB | 4 |
+| Memory a list keeps: 1,000 terms | one big regular expression, Unicode | 0.2 | 2.0 | 4 |
+| Memory a list keeps: 10,000 terms | one big regular expression, Unicode | 1.9 | 4.1 | 3 |
+| Japanese: ms | @stll/aho-corasick | 2.8 | 12.9 | 1 |
 
 <!-- /bench:ahead -->
 
@@ -59,7 +59,7 @@ Every measure in which another package does better than korasiku, taken from the
 
 <!-- bench:behaviour -->
 
-Cases right in each group. Each package is used the way its documentation gives, and an option it lacks is left out. The cases were written for this package, from what a caller would want.
+Cases right in each group. Each package is used the way its documentation gives, and an option it lacks is left out. The cases were written for this package, from what a caller would want. Some of them test choices that this package makes, such as plurals, accents and word edges in Japanese, so full marks for it here are expected and are not proof that it is better at everything.
 
 | Package | Whole words | Capitals | Accents | Offsets | Overlaps | Phrases | Plurals | Japanese | Typos | All |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---: |
@@ -81,41 +81,41 @@ Cases right in each group. Each package is used the way its documentation gives,
 
 <!-- bench:speed -->
 
-Milliseconds to search 700 kB of English for names of places, whole words, capitals the same. Lower is better. — means the package was left out as too slow, or failed. Measured 2026-12-25 with Node 26.15.1 on a computer with 20 cores. The computer was busy with other work (load 15.3), so every time and memory figure is provisional.
+Milliseconds to search 700 kB of English for names of places, whole words, capitals the same. Lower is better. — means the package was left out as too slow, or failed. Measured 2026-12-25 with Node 26.15.1 on an Apple M5 Max with 18 cores.
 
 | Package | 10 terms | 1,000 terms | 10,000 terms |
 | --- | ---: | ---: | ---: |
-| **korasiku** | 7.3 ▾ | 8.2 ▾ | 10.4 ▾ |
-| one big regular expression, \b | 1.8 ★ | 5.1 ★ | 11.0 |
-| one big regular expression, Unicode | 5.2 | 8.6 | 35.1 |
-| modern-ahocorasick (/text) | 339 | 345 | 366 |
-| modern-ahocorasick, lowered | 113 | 126 | 135 |
-| modern-ahocorasick/fast, lowered | 114 | 122 | 128 |
-| @stll/aho-corasick | 2.3 | 7.1 | 8.1 ★ |
-| @monyone/aho-corasick + word filter | 20.9 | 19.1 | 21.4 |
-| ahocorasick + word filter | 18.0 | 32.5 | 43.3 |
-| highlight-words-core + word filter | 3.4 | 331 | 4,320 |
-| obscenity | 58.8 | 390 | 4,210 |
+| **korasiku** | 4.9 ▾ | 5.1 ▾ | 6.1 ▾ |
+| one big regular expression, \b | 1.4 ★ | 3.4 ★ | 6.8 |
+| one big regular expression, Unicode | 3.0 | 5.6 | 20.5 |
+| modern-ahocorasick (/text) | 165 | 173 | 180 |
+| modern-ahocorasick, lowered | 66.4 | 77.2 | 80.1 |
+| modern-ahocorasick/fast, lowered | 68.8 | 73.4 | 74.0 |
+| @stll/aho-corasick | 1.5 | 5.0 | 5.6 ★ |
+| @monyone/aho-corasick + word filter | 12.6 | 11.4 | 12.1 |
+| ahocorasick + word filter | 10.5 | 18.8 | 22.9 |
+| highlight-words-core + word filter | 2.5 | 238 | 3,051 |
+| obscenity | 31.7 | 275 | 2,997 |
 
 <!-- /bench:speed -->
 
 <!-- bench:prepare -->
 
-Milliseconds to build from a list, the best of a few. Measured 2026-12-25 with Node 26.15.1 on a computer with 20 cores. The computer was busy with other work (load 15.3), so every time and memory figure is provisional.
+Milliseconds to build from a list, the best of a few. Measured 2026-12-25 with Node 26.15.1 on an Apple M5 Max with 18 cores.
 
 | Package | 10 terms | 1,000 terms | 10,000 terms |
 | --- | ---: | ---: | ---: |
-| **korasiku** | 0.077 ▾ | 2.3 ▾ | 24.8 ▾ |
-| one big regular expression, \b | 0.0033 | 0.256 | 3.1 |
-| one big regular expression, Unicode | 0.0027 ★ | 0.256 | 2.5 ★ |
-| modern-ahocorasick (/text) | 0.156 | 5.7 | 59.8 |
-| modern-ahocorasick, lowered | 0.070 | 1.7 | 19.0 |
-| modern-ahocorasick/fast, lowered | 0.100 | 2.3 | 25.7 |
-| @stll/aho-corasick | 0.027 | 0.951 | 10.1 |
-| @monyone/aho-corasick + word filter | 0.098 | 3.1 | 31.9 |
-| ahocorasick + word filter | 0.021 | 1.9 | 23.8 |
-| highlight-words-core + word filter | 0.0072 | 0.243 ★ | 4.7 |
-| obscenity | 0.041 | 1.2 | 18.3 |
+| **korasiku** | 0.054 ▾ | 1.3 ▾ | 13.8 ▾ |
+| one big regular expression, \b | 0.0018 | 0.158 | 1.6 ★ |
+| one big regular expression, Unicode | 0.0016 ★ | 0.143 ★ | 1.7 |
+| modern-ahocorasick (/text) | 0.105 | 2.8 | 29.5 |
+| modern-ahocorasick, lowered | 0.044 | 0.891 | 9.4 |
+| modern-ahocorasick/fast, lowered | 0.058 | 1.4 | 14.0 |
+| @stll/aho-corasick | 0.015 | 0.458 | 6.0 |
+| @monyone/aho-corasick + word filter | 0.061 | 2.0 | 17.4 |
+| ahocorasick + word filter | 0.014 | 1.1 | 13.7 |
+| highlight-words-core + word filter | 0.0045 | 0.163 | 2.4 |
+| obscenity | 0.026 | 0.951 | 9.3 |
 
 <!-- /bench:prepare -->
 
@@ -123,13 +123,13 @@ Milliseconds to build from a list, the best of a few. Measured 2026-12-25 with N
 
 <!-- bench:typo-speed -->
 
-Milliseconds, lower is better. Every package is given the same rule: one edit from 7 characters, two from 10. approx-string-match has neither whole words nor capitals, so it does a simpler job and reports more matches. Measured 2026-12-25 with Node 26.15.1 on a computer with 20 cores. The computer was busy with other work (load 15.3), so every time and memory figure is provisional.
+Milliseconds, lower is better. Every package is given the same rule: one edit from 7 characters, two from 10. approx-string-match has neither whole words nor capitals, so it does a simpler job and reports more matches. Measured 2026-12-25 with Node 26.15.1 on an Apple M5 Max with 18 cores.
 
 | Package | 10 terms, 700 kB | 1,000 terms, 5 kB | 1,000 terms, 700 kB | 10,000 terms, 5 kB | 10,000 terms, 100 kB |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| **korasiku** | 29.1 ★ | 0.646 ★ | 47.3 ★ | 3.1 ★ | 42.2 ★ |
-| @stll/fuzzy-search | 140 | 97.9 | 13,303 | 981 | 18,410 |
-| approx-string-match, term by term | 56.0 | 41.2 | 5,806 | 415 | 8,397 |
+| **korasiku** | 18.4 ★ | 0.443 ★ | 27.5 ★ | 2.4 ★ | 21.4 ★ |
+| @stll/fuzzy-search | 83.5 | 59.4 | 7,777 | 594 | 10,945 |
+| approx-string-match, term by term | 34.5 | 25.2 | 3,612 | 252 | 5,272 |
 
 <!-- /bench:typo-speed -->
 
@@ -172,14 +172,14 @@ Percent of all matches on clean text that are exact. Every match that needed an 
 
 <!-- bench:japanese -->
 
-Names of 5,870 Japanese cities in a novel of 321,950 characters, without word edges. Milliseconds, lower is better; all should find the same matches. Measured 2026-12-25 with Node 26.15.1 on a computer with 20 cores. The computer was busy with other work (load 15.3), so every time and memory figure is provisional.
+Names of 5,870 Japanese cities in a novel of 321,950 characters, without word edges. Milliseconds, lower is better; all should find the same matches. Measured 2026-12-25 with Node 26.15.1 on an Apple M5 Max with 18 cores.
 
 | Package | ms | Matches |
 | --- | ---: | ---: |
-| **korasiku** | 25.6 ▾ | 192 |
-| one big regular expression | 31.4 | 192 |
-| modern-ahocorasick (/text) | 144 | 192 |
-| @stll/aho-corasick | 4.3 ★ | 192 |
+| **korasiku** | 12.9 ▾ | 192 |
+| one big regular expression | 17.7 | 192 |
+| modern-ahocorasick (/text) | 79.3 | 192 |
+| @stll/aho-corasick | 2.8 ★ | 192 |
 
 <!-- /bench:japanese -->
 
@@ -191,12 +191,12 @@ Each package's search, bundled, minified and gzipped. The built-in regular expre
 
 | Package | Gzipped |
 | --- | ---: |
-| **korasiku** | 5.8 kB ▾ |
+| **korasiku** | 5.9 kB ▾ |
 | modern-ahocorasick | 9.9 kB |
-| modern-ahocorasick (/text) | 20.5 kB |
-| mark.js | 6.3 kB |
+| modern-ahocorasick (/text) | 20.3 kB |
+| mark.js | 6.2 kB |
 | highlight-words-core | 1.1 kB |
-| obscenity | 16.5 kB |
+| obscenity | 16.3 kB |
 | ahocorasick | 0.8 kB ★ |
 | @monyone/aho-corasick | 1.5 kB |
 | approx-string-match | 0.9 kB |
@@ -205,12 +205,12 @@ Each package's search, bundled, minified and gzipped. The built-in regular expre
 
 <!-- bench:memory -->
 
-JavaScript heap kept by a prepared list, in MB, one process each; lower is better. Native packages keep their memory outside the heap, so their figures are not comparable and are left out. Measured 2026-12-25 with Node 26.15.1 on a computer with 20 cores. The computer was busy with other work (load 15.3), so every time and memory figure is provisional.
+JavaScript heap kept by a prepared list, in MB, one process each; lower is better. Native packages keep their memory outside the heap, so their figures are not comparable and are left out. Measured 2026-12-25 with Node 26.15.1 on an Apple M5 Max with 18 cores.
 
 | Package | 1,000 terms | 10,000 terms | 100,000 terms |
 | --- | ---: | ---: | ---: |
-| **korasiku** | 1.9 ▾ | 4.1 ▾ | 18.3 ★ |
-| one big regular expression, Unicode | 0.2 ★ | 1.8 ★ | 32.9 |
+| **korasiku** | 2.0 ▾ | 4.1 ▾ | 18.3 ★ |
+| one big regular expression, Unicode | 0.2 ★ | 1.9 ★ | 39.5 |
 | modern-ahocorasick | 0.4 | 2.4 | 22.3 |
 | @monyone/aho-corasick | 0.4 | 3.3 | 26.2 |
 | obscenity | 0.6 | 5.3 | 54.3 |

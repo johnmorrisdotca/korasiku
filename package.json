@@ -88,7 +88,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.10",
-    "@johnmorrisdotca/kazoku-ui": "^1.20.0",
+    "@johnmorrisdotca/kazoku-ui": "^1.21.0",
     "@johnmorrisdotca/kirimoji": "0.1.1",
     "@johnmorrisdotca/ludishtein": "1.0.1",
     "@playwright/test": "1.64.0",

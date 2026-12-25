@@ -16,6 +16,7 @@ const speeds = (name, counts) =>
 const figures = {
   measured: new Date().toISOString().slice(0, 10),
   node: process.versions.node,
+  cpu: cpus()[0].model,
   cores: cpus().length,
   load: +loadavg()[0].toFixed(1),
   provisional: process.env.QUIET !== "1",

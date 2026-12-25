@@ -59,11 +59,16 @@ function characterEnd(text: string, i: number): number {
   return end;
 }
 
+// Putting a very long run of marks in order takes a time that grows with its square, so it is done in pieces.
+function normalize(s: string, form: "NFD" | "NFKC"): string {
+  return s.length <= 64 ? s.normalize(form) : (s.match(/[\s\S]{1,32}/gu) as string[]).map((p) => p.normalize(form)).join("");
+}
+
 function foldCharacter(character: string, options: FoldOptions): string {
   const c = character.charCodeAt(0);
-  let s = c >= 0xff00 && c <= 0xffef ? character.normalize("NFKC") : character;
+  let s = c >= 0xff00 && c <= 0xffef ? normalize(character, "NFKC") : character;
   if (options.ignoreCase) s = s.toUpperCase().toLowerCase();
-  s = s.normalize("NFD");
+  s = normalize(s, "NFD");
   if (options.ignoreAccents) s = s.replace(ACCENTS, "");
   return s
     .replace(/[\u2018\u2019\u02bc]/g, "'")
@@ -105,7 +110,7 @@ export function foldText(text: string, options: FoldOptions): Folded {
     let folded = cache.get(character);
     if (folded === undefined) {
       folded = foldCharacter(character, options);
-      if (cache.size < 20_000) cache.set(character, folded);
+      if (cache.size < 20_000 && character.length <= 16) cache.set(character, folded);
     }
     if (length + folded.length >= units.length)
       [units, starts, ends] = grow(units, starts, ends, length + folded.length + 64);
@@ -175,7 +180,7 @@ export function foldAt(text: string, i: number, options: FoldOptions): { folded:
   let folded = cache.get(character);
   if (folded === undefined) {
     folded = foldCharacter(character, options);
-    if (cache.size < 20_000) cache.set(character, folded);
+    if (cache.size < 20_000 && character.length <= 16) cache.set(character, folded);
   }
   return { folded, end };
 }

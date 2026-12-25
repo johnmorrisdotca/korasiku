@@ -13,14 +13,20 @@ function kind(c: number): number {
 
 /** A soft hyphen is inside a word, and folds away: both sides of one are judged by what is around it. */
 const SOFT_HYPHEN = 0xad;
+// What belongs to the letter before it, which is the one that says what kind of word it is.
+const ADDED = /[\p{M}\uff9e\uff9f]/u;
 
 function codePointBefore(text: string, offset: number): number {
   let i = offset;
-  while (i > 0 && text.charCodeAt(i - 1) === SOFT_HYPHEN) i--;
-  if (i === 0) return 32;
-  const c = text.charCodeAt(i - 1);
-  if (c >= 0xdc00 && c <= 0xdfff && i > 1) return text.codePointAt(i - 2) as number;
-  return c;
+  while (i > 0) {
+    let c = text.charCodeAt(--i);
+    if (c === SOFT_HYPHEN) continue;
+    if (c >= 0xdc00 && c <= 0xdfff && i > 0 && (text.codePointAt(i - 1) as number) > 0xffff) {
+      c = text.codePointAt(--i) as number;
+    }
+    if (c < 0x300 || !ADDED.test(String.fromCodePoint(c))) return c;
+  }
+  return 32;
 }
 
 function codePointFrom(text: string, offset: number): number {

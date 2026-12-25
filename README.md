@@ -14,47 +14,47 @@ Find every place where any of thousands of names or terms appears in a text, als
 
 <!-- bench:summary -->
 
-Right: cases of 34 that give what a caller would want. Exact search: milliseconds to search 700 kB of English for 1,000 and 10,000 names of places, lower is better, each package in its fastest way. Typos: the same for 1,000 names on a page of 5 kB, with mistakes allowed; — means the package cannot, or it failed or was too slow. Size: its search, minified and gzipped; native packages are far larger and are marked —. Measured 2026-12-25 with Node 26.15.1 on a computer with 20 cores. The computer was busy with other work (load 15.3), so every time and memory figure is provisional.
+Right: cases of 34, written by us for this package, that give what a caller would want. Exact search: milliseconds to search 700 kB of English for 1,000 and 10,000 names of places, lower is better, each package in its fastest way. Typos: the same for 1,000 names on a page of 5 kB, with mistakes allowed; — means the package cannot, or it failed or was too slow. Size: its search, minified and gzipped; native packages are far larger and are marked —. Measured 2026-12-25 with Node 26.15.1 on an Apple M5 Max with 18 cores.
 
 | Package | Right, of 34 | Exact, 1,000 terms, ms | Exact, 10,000 terms, ms | Typos, 1,000 terms, ms | Size |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| **korasiku** | 34 ★ | 8.2 ▾ | 10.4 ▾ | 0.646 ★ | 5.8 kB ▾ |
-| one big regular expression, \b | 12 | 5.1 ★ | 11.0 | — | 0 kB ★ |
-| one big regular expression, Unicode | 16 | 8.6 | 35.1 | — | 0 kB ★ |
-| modern-ahocorasick | 22 | 122 | 128 | — | 20.5 kB |
-| @stll/aho-corasick | 21 | 7.1 | 8.1 ★ | — | — |
-| @stll/fuzzy-search | 23 | — | — | 97.9 | — |
-| @monyone/aho-corasick | 15 | 19.1 | 21.4 | — | 1.5 kB |
-| ahocorasick | 12 | 32.5 | 43.3 | — | 0.8 kB |
-| highlight-words-core | 15 | 331 | 4,320 | — | 1.1 kB |
-| obscenity | 11 | 390 | 4,210 | — | 16.5 kB |
-| mark.js | 18 | — | — | — | 6.3 kB |
+| **korasiku** | 34 ★ | 5.1 ▾ | 6.1 ▾ | 0.443 ★ | 5.9 kB ▾ |
+| one big regular expression, \b | 12 | 3.4 ★ | 6.8 | — | 0 kB ★ |
+| one big regular expression, Unicode | 16 | 5.6 | 20.5 | — | 0 kB ★ |
+| modern-ahocorasick | 22 | 73.4 | 74.0 | — | 20.3 kB |
+| @stll/aho-corasick | 21 | 5.0 | 5.6 ★ | — | — |
+| @stll/fuzzy-search | 23 | — | — | 59.4 | — |
+| @monyone/aho-corasick | 15 | 11.4 | 12.1 | — | 1.5 kB |
+| ahocorasick | 12 | 18.8 | 22.9 | — | 0.8 kB |
+| highlight-words-core | 15 | 238 | 3,051 | — | 1.1 kB |
+| obscenity | 11 | 275 | 2,997 | — | 16.3 kB |
+| mark.js | 18 | — | — | — | 6.2 kB |
 
 <!-- /bench:summary -->
 
 <!-- bench:summary:ja -->
 
-「正しい件数」は34件のうち、使う側が期待する結果を返した件数です。「完全一致の検索」は、700 kBの英文から1,000件と10,000件の地名を探すのにかかる時間（ミリ秒）で、小さいほど良い値です。各パッケージは最も速い使い方で測っています。「打ち間違い」は、1,000件の地名を、打ち間違いを許して5 kBのページから探す時間です。—は、その機能がないか、失敗したか、遅すぎて省いたことを示します。「サイズ」は検索部分をミニファイしてgzip圧縮した大きさです。ネイティブコードのパッケージはずっと大きいので—としています。2026-12-25に、Node 26.15.1を使い、20コアのコンピューターで測りました。ほかの処理も動いていた（負荷15.3）ため、時間とメモリの値はすべて暫定です。
+「正しい件数」は、このパッケージ用に私たちが作った34件のテストのうち、利用者が期待するとおりの結果になった件数です。「完全一致の検索」は、700 kBの英文から1,000件と10,000件の地名を探すのにかかる時間（ミリ秒）で、小さいほど良い値です。どのパッケージも、いちばん速くなる使い方で測っています。「打ち間違い」は、1,000件の地名を、打ち間違いを許して5 kBのページから探す時間です。—は、その機能がないか、失敗したか、遅すぎて測定をやめたことを示します。「サイズ」は検索部分をミニファイしてgzip圧縮した大きさです。ネイティブコードのパッケージはずっと大きいので—としています。2026-12-25に、Node 26.15.1を使い、Apple M5 Max（18コア）のコンピューターで測りました。
 
 | パッケージ | 正しい件数（34件中） | 完全一致 1,000語（ミリ秒） | 完全一致 10,000語（ミリ秒） | 打ち間違い 1,000語（ミリ秒） | サイズ |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| **korasiku** | 34 ★ | 8.2 ▾ | 10.4 ▾ | 0.646 ★ | 5.8 kB ▾ |
-| 1つの大きな正規表現（\b） | 12 | 5.1 ★ | 11.0 | — | 0 kB ★ |
-| 1つの大きな正規表現（Unicode） | 16 | 8.6 | 35.1 | — | 0 kB ★ |
-| modern-ahocorasick | 22 | 122 | 128 | — | 20.5 kB |
-| @stll/aho-corasick | 21 | 7.1 | 8.1 ★ | — | — |
-| @stll/fuzzy-search | 23 | — | — | 97.9 | — |
-| @monyone/aho-corasick | 15 | 19.1 | 21.4 | — | 1.5 kB |
-| ahocorasick | 12 | 32.5 | 43.3 | — | 0.8 kB |
-| highlight-words-core | 15 | 331 | 4,320 | — | 1.1 kB |
-| obscenity | 11 | 390 | 4,210 | — | 16.5 kB |
-| mark.js | 18 | — | — | — | 6.3 kB |
+| **korasiku** | 34 ★ | 5.1 ▾ | 6.1 ▾ | 0.443 ★ | 5.9 kB ▾ |
+| 1つの大きな正規表現（\b） | 12 | 3.4 ★ | 6.8 | — | 0 kB ★ |
+| 1つの大きな正規表現（Unicode） | 16 | 5.6 | 20.5 | — | 0 kB ★ |
+| modern-ahocorasick | 22 | 73.4 | 74.0 | — | 20.3 kB |
+| @stll/aho-corasick | 21 | 5.0 | 5.6 ★ | — | — |
+| @stll/fuzzy-search | 23 | — | — | 59.4 | — |
+| @monyone/aho-corasick | 15 | 11.4 | 12.1 | — | 1.5 kB |
+| ahocorasick | 12 | 18.8 | 22.9 | — | 0.8 kB |
+| highlight-words-core | 15 | 238 | 3,051 | — | 1.1 kB |
+| obscenity | 11 | 275 | 2,997 | — | 16.3 kB |
+| mark.js | 18 | — | — | — | 6.2 kB |
 
 <!-- /bench:summary:ja -->
 
-In short: right on <!--f:right-->34<!--/f--> of 34 cases (the best other package: <!--f:right.other-->23<!--/f-->), and with typing mistakes and 1,000 or more terms at least <!--f:typo.times-->30<!--/f--> times faster than the other packages measured. For a few plain ASCII words, one big regular expression is faster at exact search.
+In short: right on <!--f:right-->34<!--/f--> of 34 cases (the best other package: <!--f:right.other-->23<!--/f-->), and with typing mistakes and 1,000 or more terms at least <!--f:typo.times-->50<!--/f--> times faster than the other packages measured. For a few plain ASCII words, one big regular expression is faster at exact search.
 
-まとめると、34件のうち<!--f:right-->34<!--/f-->件で正しい結果を返し（ほかで最も良いパッケージは<!--f:right.other-->23<!--/f-->件）、打ち間違いを許す検索では、1,000語以上で、測ったほかのパッケージより<!--f:typo.times-->30<!--/f-->倍以上速いです。少数の英数字の単語を完全一致で探すなら、大きな正規表現のほうが速いです。
+まとめると、34件のうち<!--f:right-->34<!--/f-->件で正しい結果を返し（ほかで最も良いパッケージは<!--f:right.other-->23<!--/f-->件）、打ち間違いを許す検索では、1,000語以上で、測ったほかのパッケージより<!--f:typo.times-->50<!--/f-->倍以上速いです。少数の英数字の単語を完全一致で探すなら、大きな正規表現のほうが速いです。
 
 ## Install / インストール
 
@@ -112,17 +112,17 @@ Every measure in which another package does better than korasiku, taken from the
 
 | Measure | Best other package | Its figure | korasiku | Packages ahead |
 | --- | --- | ---: | ---: | ---: |
-| Exact search: 10 terms | one big regular expression, \b | 1.8 | 7.3 | 4 |
-| Exact search: 1,000 terms | one big regular expression, \b | 5.1 | 8.2 | 2 |
-| Exact search: 10,000 terms | @stll/aho-corasick | 8.1 | 10.4 | 1 |
-| Making a list ready: 10 terms | one big regular expression, Unicode | 0.0027 | 0.077 | 7 |
-| Making a list ready: 1,000 terms | highlight-words-core + word filter | 0.243 | 2.3 | 8 |
-| Making a list ready: 10,000 terms | one big regular expression, Unicode | 2.5 | 24.8 | 7 |
+| Exact search: 10 terms | one big regular expression, \b | 1.4 | 4.9 | 4 |
+| Exact search: 1,000 terms | one big regular expression, \b | 3.4 | 5.1 | 2 |
+| Exact search: 10,000 terms | @stll/aho-corasick | 5.6 | 6.1 | 1 |
+| Making a list ready: 10 terms | one big regular expression, Unicode | 0.0016 | 0.054 | 7 |
+| Making a list ready: 1,000 terms | one big regular expression, Unicode | 0.143 | 1.3 | 7 |
+| Making a list ready: 10,000 terms | one big regular expression, \b | 1.6 | 13.8 | 7 |
 | With typos, against @stll/fuzzy-search: Found | @stll/fuzzy-search | 82.7 | 82.5 | 1 |
-| Size in a browser: Gzipped | ahocorasick | 0.8 kB | 5.8 kB | 4 |
-| Memory a list keeps: 1,000 terms | one big regular expression, Unicode | 0.2 | 1.9 | 4 |
-| Memory a list keeps: 10,000 terms | one big regular expression, Unicode | 1.8 | 4.1 | 3 |
-| Japanese: ms | @stll/aho-corasick | 4.3 | 25.6 | 1 |
+| Size in a browser: Gzipped | ahocorasick | 0.8 kB | 5.9 kB | 4 |
+| Memory a list keeps: 1,000 terms | one big regular expression, Unicode | 0.2 | 2.0 | 4 |
+| Memory a list keeps: 10,000 terms | one big regular expression, Unicode | 1.9 | 4.1 | 3 |
+| Japanese: ms | @stll/aho-corasick | 2.8 | 12.9 | 1 |
 
 <!-- /bench:ahead -->
 
@@ -132,17 +132,17 @@ korasikuより良い結果のパッケージがある項目を、表を作るス
 
 | 項目 | 最も良いパッケージ | その値 | korasiku | 上回るパッケージ数 |
 | --- | --- | ---: | ---: | ---: |
-| 完全一致の検索：10語 | 1つの大きな正規表現（\b） | 1.8 | 7.3 | 4 |
-| 完全一致の検索：1,000語 | 1つの大きな正規表現（\b） | 5.1 | 8.2 | 2 |
-| 完全一致の検索：10,000語 | @stll/aho-corasick | 8.1 | 10.4 | 1 |
-| リストの準備時間：10語 | 1つの大きな正規表現（Unicode） | 0.0027 | 0.077 | 7 |
-| リストの準備時間：1,000語 | highlight-words-core＋単語の確認 | 0.243 | 2.3 | 8 |
-| リストの準備時間：10,000語 | 1つの大きな正規表現（Unicode） | 2.5 | 24.8 | 7 |
+| 完全一致の検索：10語 | 1つの大きな正規表現（\b） | 1.4 | 4.9 | 4 |
+| 完全一致の検索：1,000語 | 1つの大きな正規表現（\b） | 3.4 | 5.1 | 2 |
+| 完全一致の検索：10,000語 | @stll/aho-corasick | 5.6 | 6.1 | 1 |
+| リストの準備時間：10語 | 1つの大きな正規表現（Unicode） | 0.0016 | 0.054 | 7 |
+| リストの準備時間：1,000語 | 1つの大きな正規表現（Unicode） | 0.143 | 1.3 | 7 |
+| リストの準備時間：10,000語 | 1つの大きな正規表現（\b） | 1.6 | 13.8 | 7 |
 | 打ち間違いの検索：@stll/fuzzy-search との比較：見つけた割合 | @stll/fuzzy-search | 82.7 | 82.5 | 1 |
-| ブラウザーでのサイズ：gzip後 | ahocorasick | 0.8 kB | 5.8 kB | 4 |
-| リストが使うメモリ：1,000語 | 1つの大きな正規表現（Unicode） | 0.2 | 1.9 | 4 |
-| リストが使うメモリ：10,000語 | 1つの大きな正規表現（Unicode） | 1.8 | 4.1 | 3 |
-| 日本語の文章：ミリ秒 | @stll/aho-corasick | 4.3 | 25.6 | 1 |
+| ブラウザーでのサイズ：gzip後 | ahocorasick | 0.8 kB | 5.9 kB | 4 |
+| リストが使うメモリ：1,000語 | 1つの大きな正規表現（Unicode） | 0.2 | 2.0 | 4 |
+| リストが使うメモリ：10,000語 | 1つの大きな正規表現（Unicode） | 1.9 | 4.1 | 3 |
+| 日本語の文章：ミリ秒 | @stll/aho-corasick | 2.8 | 12.9 | 1 |
 
 <!-- /bench:ahead:ja -->
 
@@ -150,7 +150,7 @@ korasikuより良い結果のパッケージがある項目を、表を作るス
 
 <!-- bench:behaviour -->
 
-Cases right in each group. Each package is used the way its documentation gives, and an option it lacks is left out. The cases were written for this package, from what a caller would want.
+Cases right in each group. Each package is used the way its documentation gives, and an option it lacks is left out. The cases were written for this package, from what a caller would want. Some of them test choices that this package makes, such as plurals, accents and word edges in Japanese, so full marks for it here are expected and are not proof that it is better at everything.
 
 | Package | Whole words | Capitals | Accents | Offsets | Overlaps | Phrases | Plurals | Japanese | Typos | All |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---: |
@@ -170,7 +170,7 @@ Cases right in each group. Each package is used the way its documentation gives,
 
 <!-- bench:behaviour:ja -->
 
-項目ごとの正しい件数です。各パッケージはドキュメントどおりに使い、ない機能は指定していません。テストの内容は、使う側が期待する結果をもとに、このパッケージのために作りました。
+項目ごとの正しい件数です。各パッケージはドキュメントどおりに使い、ない機能は指定していません。テストの内容は、使う側が期待する結果をもとに、このパッケージのために作りました。中には、複数形、アクセント記号、日本語の単語の区切りなど、このパッケージ独自の決め方を確かめるテストもあります。そのため、このパッケージが満点なのは当然で、あらゆる点で優れているという証明にはなりません。
 
 | パッケージ | 単語単位 | 大文字・小文字 | アクセント記号 | 位置 | 重なり | フレーズ | 複数形 | 日本語 | 打ち間違い | 合計 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---: |
@@ -192,41 +192,41 @@ Cases right in each group. Each package is used the way its documentation gives,
 
 <!-- bench:speed -->
 
-Milliseconds to search 700 kB of English for names of places, whole words, capitals the same. Lower is better. — means the package was left out as too slow, or failed. Measured 2026-12-25 with Node 26.15.1 on a computer with 20 cores. The computer was busy with other work (load 15.3), so every time and memory figure is provisional.
+Milliseconds to search 700 kB of English for names of places, whole words, capitals the same. Lower is better. — means the package was left out as too slow, or failed. Measured 2026-12-25 with Node 26.15.1 on an Apple M5 Max with 18 cores.
 
 | Package | 10 terms | 1,000 terms | 10,000 terms |
 | --- | ---: | ---: | ---: |
-| **korasiku** | 7.3 ▾ | 8.2 ▾ | 10.4 ▾ |
-| one big regular expression, \b | 1.8 ★ | 5.1 ★ | 11.0 |
-| one big regular expression, Unicode | 5.2 | 8.6 | 35.1 |
-| modern-ahocorasick (/text) | 339 | 345 | 366 |
-| modern-ahocorasick, lowered | 113 | 126 | 135 |
-| modern-ahocorasick/fast, lowered | 114 | 122 | 128 |
-| @stll/aho-corasick | 2.3 | 7.1 | 8.1 ★ |
-| @monyone/aho-corasick + word filter | 20.9 | 19.1 | 21.4 |
-| ahocorasick + word filter | 18.0 | 32.5 | 43.3 |
-| highlight-words-core + word filter | 3.4 | 331 | 4,320 |
-| obscenity | 58.8 | 390 | 4,210 |
+| **korasiku** | 4.9 ▾ | 5.1 ▾ | 6.1 ▾ |
+| one big regular expression, \b | 1.4 ★ | 3.4 ★ | 6.8 |
+| one big regular expression, Unicode | 3.0 | 5.6 | 20.5 |
+| modern-ahocorasick (/text) | 165 | 173 | 180 |
+| modern-ahocorasick, lowered | 66.4 | 77.2 | 80.1 |
+| modern-ahocorasick/fast, lowered | 68.8 | 73.4 | 74.0 |
+| @stll/aho-corasick | 1.5 | 5.0 | 5.6 ★ |
+| @monyone/aho-corasick + word filter | 12.6 | 11.4 | 12.1 |
+| ahocorasick + word filter | 10.5 | 18.8 | 22.9 |
+| highlight-words-core + word filter | 2.5 | 238 | 3,051 |
+| obscenity | 31.7 | 275 | 2,997 |
 
 <!-- /bench:speed -->
 
 <!-- bench:speed:ja -->
 
-700 kBの英文から地名を探すのにかかる時間（ミリ秒）です。単語単位で、大文字と小文字は区別しません。小さいほど良い値です。—は、遅すぎるため省いたか、失敗したことを示します。2026-12-25に、Node 26.15.1を使い、20コアのコンピューターで測りました。ほかの処理も動いていた（負荷15.3）ため、時間とメモリの値はすべて暫定です。
+700 kBの英文から地名を探すのにかかる時間（ミリ秒）です。単語単位で、大文字と小文字は区別しません。小さいほど良い値です。—は、遅すぎて測定をやめたか、失敗したことを示します。2026-12-25に、Node 26.15.1を使い、Apple M5 Max（18コア）のコンピューターで測りました。
 
 | パッケージ | 10語 | 1,000語 | 10,000語 |
 | --- | ---: | ---: | ---: |
-| **korasiku** | 7.3 ▾ | 8.2 ▾ | 10.4 ▾ |
-| 1つの大きな正規表現（\b） | 1.8 ★ | 5.1 ★ | 11.0 |
-| 1つの大きな正規表現（Unicode） | 5.2 | 8.6 | 35.1 |
-| modern-ahocorasick (/text) | 339 | 345 | 366 |
-| modern-ahocorasick（小文字化） | 113 | 126 | 135 |
-| modern-ahocorasick/fast（小文字化） | 114 | 122 | 128 |
-| @stll/aho-corasick | 2.3 | 7.1 | 8.1 ★ |
-| @monyone/aho-corasick＋単語の確認 | 20.9 | 19.1 | 21.4 |
-| ahocorasick＋単語の確認 | 18.0 | 32.5 | 43.3 |
-| highlight-words-core＋単語の確認 | 3.4 | 331 | 4,320 |
-| obscenity | 58.8 | 390 | 4,210 |
+| **korasiku** | 4.9 ▾ | 5.1 ▾ | 6.1 ▾ |
+| 1つの大きな正規表現（\b） | 1.4 ★ | 3.4 ★ | 6.8 |
+| 1つの大きな正規表現（Unicode） | 3.0 | 5.6 | 20.5 |
+| modern-ahocorasick (/text) | 165 | 173 | 180 |
+| modern-ahocorasick（小文字化） | 66.4 | 77.2 | 80.1 |
+| modern-ahocorasick/fast（小文字化） | 68.8 | 73.4 | 74.0 |
+| @stll/aho-corasick | 1.5 | 5.0 | 5.6 ★ |
+| @monyone/aho-corasick＋単語の確認 | 12.6 | 11.4 | 12.1 |
+| ahocorasick＋単語の確認 | 10.5 | 18.8 | 22.9 |
+| highlight-words-core＋単語の確認 | 2.5 | 238 | 3,051 |
+| obscenity | 31.7 | 275 | 2,997 |
 
 <!-- /bench:speed:ja -->
 
@@ -234,25 +234,25 @@ Milliseconds to search 700 kB of English for names of places, whole words, capit
 
 <!-- bench:typo-speed -->
 
-Milliseconds, lower is better. Every package is given the same rule: one edit from 7 characters, two from 10. approx-string-match has neither whole words nor capitals, so it does a simpler job and reports more matches. Measured 2026-12-25 with Node 26.15.1 on a computer with 20 cores. The computer was busy with other work (load 15.3), so every time and memory figure is provisional.
+Milliseconds, lower is better. Every package is given the same rule: one edit from 7 characters, two from 10. approx-string-match has neither whole words nor capitals, so it does a simpler job and reports more matches. Measured 2026-12-25 with Node 26.15.1 on an Apple M5 Max with 18 cores.
 
 | Package | 10 terms, 700 kB | 1,000 terms, 5 kB | 1,000 terms, 700 kB | 10,000 terms, 5 kB | 10,000 terms, 100 kB |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| **korasiku** | 29.1 ★ | 0.646 ★ | 47.3 ★ | 3.1 ★ | 42.2 ★ |
-| @stll/fuzzy-search | 140 | 97.9 | 13,303 | 981 | 18,410 |
-| approx-string-match, term by term | 56.0 | 41.2 | 5,806 | 415 | 8,397 |
+| **korasiku** | 18.4 ★ | 0.443 ★ | 27.5 ★ | 2.4 ★ | 21.4 ★ |
+| @stll/fuzzy-search | 83.5 | 59.4 | 7,777 | 594 | 10,945 |
+| approx-string-match, term by term | 34.5 | 25.2 | 3,612 | 252 | 5,272 |
 
 <!-- /bench:typo-speed -->
 
 <!-- bench:typo-speed:ja -->
 
-時間（ミリ秒）は、小さいほど良い値です。どのパッケージにも同じ条件を指定しました。7文字以上は1か所、10文字以上は2か所までの打ち間違いを許します。approx-string-matchは単語単位の指定も大文字・小文字の無視もできないため、より単純な処理になり、一致も多くなります。2026-12-25に、Node 26.15.1を使い、20コアのコンピューターで測りました。ほかの処理も動いていた（負荷15.3）ため、時間とメモリの値はすべて暫定です。
+時間（ミリ秒）は、小さいほど良い値です。どのパッケージにも同じ条件を指定しました。7文字以上は1か所、10文字以上は2か所までの打ち間違いを許します。approx-string-matchは単語単位の指定も大文字・小文字の無視もできないため、より単純な処理になり、一致も多くなります。2026-12-25に、Node 26.15.1を使い、Apple M5 Max（18コア）のコンピューターで測りました。
 
 | パッケージ | 10語、700 kB | 1,000語、5 kB | 1,000語、700 kB | 10,000語、5 kB | 10,000語、100 kB |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| **korasiku** | 29.1 ★ | 0.646 ★ | 47.3 ★ | 3.1 ★ | 42.2 ★ |
-| @stll/fuzzy-search | 140 | 97.9 | 13,303 | 981 | 18,410 |
-| approx-string-match（1語ずつ） | 56.0 | 41.2 | 5,806 | 415 | 8,397 |
+| **korasiku** | 18.4 ★ | 0.443 ★ | 27.5 ★ | 2.4 ★ | 21.4 ★ |
+| @stll/fuzzy-search | 83.5 | 59.4 | 7,777 | 594 | 10,945 |
+| approx-string-match（1語ずつ） | 34.5 | 25.2 | 3,612 | 252 | 5,272 |
 
 <!-- /bench:typo-speed:ja -->
 
@@ -349,6 +349,182 @@ All of them: [Notes and limits](docs/guides/notes-and-limits.md). すべては[�
 Korasiku is how Corasick is pronounced in Japanese (コラシック).
 
 Korasiku（コラシック）は、Corasickの日本語読みです。
+
+## Contributing / 開発への参加
+
+[Contributing](CONTRIBUTING.md) has the commands and says how a change is judged. To cite the package, use
+[CITATION.cff](CITATION.cff) or "Cite this repository" on GitHub.
+
+コマンドと、変更を受け入れる基準は [Contributing](CONTRIBUTING.md) にあります（英語）。このパッケージを引用するときは、
+[CITATION.cff](CITATION.cff) か、GitHubの「Cite this repository」を使ってください。
+
+## The family / ファミリー
+
+<!-- family:start (made by kazoku-family-readme from @johnmorrisdotca/kazoku-ui/family-template; change that, not this) -->
+Korasiku is one of a family of small packages, all made for the same site. [See them all](https://johnmorrisdotca.github.io/).
+Each is at [github.com/johnmorrisdotca](https://github.com/johnmorrisdotca) or [github.com/spxis](https://github.com/spxis). Each is MIT unless it says otherwise.
+
+Korasiku は、同じサイトのために作られた小さなパッケージのファミリーの一つです。すべてのパッケージは[一覧ページ](https://johnmorrisdotca.github.io/)で見られます。どのパッケージも上の2つのアカウントのどちらかにあります。特に書かれていなければ、ライセンスは MIT です。
+
+**Text tools / テキストツール**
+
+- [Hikidashi](https://github.com/johnmorrisdotca/hikidashi) (引き出し), [demo](https://johnmorrisdotca.github.io/hikidashi/): tools for Japanese text.
+  日本語の文章に使える小さなツール。
+- [Kirimoji](https://github.com/johnmorrisdotca/kirimoji) (切り文字), [demo](https://johnmorrisdotca.github.io/kirimoji/): a Japanese word splitter, with readings.
+  日本語の文章の分かち書きと読み。
+- [Ludishtein](https://github.com/johnmorrisdotca/ludishtein) (ルーディシュタイン), [demo](https://johnmorrisdotca.github.io/ludishtein/): the closest word in a list.
+  いちばん近い単語の検索。
+
+**Developer tools / 開発ツール**
+
+- [Nanori](https://github.com/johnmorrisdotca/nanori) (名乗り), [demo](https://johnmorrisdotca.github.io/nanori/): Japanese names for test data.
+  テストデータ用の日本人の名前。
+- [REST in Pieces](https://github.com/spxis/rest-in-pieces) (レスト・イン・ピーシーズ), [demo](https://spxis.github.io/rest-in-pieces/): seeded test data and REST APIs.
+  シード値で再現できるテストデータと REST API。
+- [SumiLabu Client](https://github.com/johnmorrisdotca/sumilabu-client) (スミラブ・クライアント), [demo](https://johnmorrisdotca.github.io/sumilabu-client/): a ticket and telemetry client.
+  チケットとテレメトリーのクライアント。
+- [Tane](https://github.com/johnmorrisdotca/tane) (種), [demo](https://johnmorrisdotca.github.io/tane/): seeded random numbers.
+  シード値で再現できる乱数。
+
+**Countries & places / 国と地域**
+
+- [Address Plus](https://github.com/johnmorrisdotca/address-plus) (アドレスプラス), [demo](https://johnmorrisdotca.github.io/address-plus/): address parsing and formatting.
+  住所の解析と整形。
+- [Chikyu Earth](https://github.com/johnmorrisdotca/chikyu-earth) (地球), [demo](https://johnmorrisdotca.github.io/chikyu-earth/): a line-drawn globe.
+  線画の地球儀。
+- [Chizu](https://github.com/johnmorrisdotca/chizu) (地図), [demo](https://johnmorrisdotca.github.io/chizu/): maps of the world and its regions.
+  世界と各地域の地図。
+- [Hata](https://github.com/johnmorrisdotca/hata) (旗), [demo](https://johnmorrisdotca.github.io/hata/): flags as SVG.
+  SVG の旗。
+- [Kinshu](https://github.com/johnmorrisdotca/kinshu) (金種), [demo](https://johnmorrisdotca.github.io/kinshu/): currencies, cash and exchange rates.
+  通貨、現金、為替レート。
+- [Kuni](https://github.com/johnmorrisdotca/kuni) (国), [demo](https://johnmorrisdotca.github.io/kuni/): countries and their regions.
+  世界の国と行政区画。
+
+**Language / ことばと文字**
+
+- [Bushu](https://github.com/johnmorrisdotca/bushu) (部首), [demo](https://johnmorrisdotca.github.io/bushu/): find a kanji by its parts.
+  漢字を部品から探す。
+- [Hikidashi](https://github.com/johnmorrisdotca/hikidashi) (引き出し), [demo](https://johnmorrisdotca.github.io/hikidashi/): tools for Japanese text.
+  日本語の文章に使える小さなツール。
+- [Jisho](https://github.com/johnmorrisdotca/jisho) (辞書), [demo](https://johnmorrisdotca.github.io/jisho/): Japanese words and kanji.
+  日本語の単語と漢字。
+- [Kirimoji](https://github.com/johnmorrisdotca/kirimoji) (切り文字), [demo](https://johnmorrisdotca.github.io/kirimoji/): a Japanese word splitter, with readings.
+  日本語の文章の分かち書きと読み。
+- [Kotoba](https://github.com/johnmorrisdotca/kotoba) (言葉), [demo](https://johnmorrisdotca.github.io/kotoba/): word lists and word-game rules.
+  単語リストとことば遊びのルール。
+- [Nanori](https://github.com/johnmorrisdotca/nanori) (名乗り), [demo](https://johnmorrisdotca.github.io/nanori/): Japanese names for test data.
+  テストデータ用の日本人の名前。
+
+**Icons & drawings / アイコンとイラスト**
+
+- [Dougu Sports](https://github.com/johnmorrisdotca/dougu-sports) (道具), [demo](https://johnmorrisdotca.github.io/dougu-sports/): sports emblems and gear as SVG.
+  SVG のスポーツのエンブレムと用具。
+- [Hako Devices](https://github.com/johnmorrisdotca/hako-devices) (箱), [demo](https://johnmorrisdotca.github.io/hako-devices/): computer, phone and console drawings.
+  コンピューター、携帯電話、ゲーム機の図。
+- [Hata](https://github.com/johnmorrisdotca/hata) (旗), [demo](https://johnmorrisdotca.github.io/hata/): flags as SVG.
+  SVG の旗。
+- [Kamon Crests](https://github.com/johnmorrisdotca/kamon-crests) (家紋), [demo](https://johnmorrisdotca.github.io/kamon-crests/): Japanese family crests as SVG.
+  日本の家紋を SVG で。
+- [Kamon Font](https://github.com/johnmorrisdotca/kamon-font) (家紋フォント), [demo](https://johnmorrisdotca.github.io/kamon-font/): Japanese family crests as a font. Not on npm yet.
+  日本の家紋を収録したフォント。npm ではまだ公開していません。
+- [Koyomi Calendars](https://github.com/johnmorrisdotca/koyomi-calendars) (暦), [demo](https://johnmorrisdotca.github.io/koyomi-calendars/): calendar icons and calendars as SVG.
+  SVG のカレンダーアイコンと月間カレンダー。
+
+**Fonts / フォント**
+
+- [Asanova](https://github.com/johnmorrisdotca/asanova) (アサノヴァ), [demo](https://johnmorrisdotca.github.io/asanova/): a single-case Latin and kana display font.
+  欧文大文字とかなの見出し用書体。
+- [Kamon Font](https://github.com/johnmorrisdotca/kamon-font) (家紋フォント), [demo](https://johnmorrisdotca.github.io/kamon-font/): Japanese family crests as a font. Not on npm yet.
+  日本の家紋を収録したフォント。npm ではまだ公開していません。
+- [Microma JP](https://github.com/johnmorrisdotca/michroma-jp) (ミクロマ), [demo](https://johnmorrisdotca.github.io/michroma-jp/): a wide Latin and kana display font.
+  横長の欧文・かなの見出し用書体。
+- [Moji Editor](https://github.com/johnmorrisdotca/moji-editor) (文字エディター), [demo](https://johnmorrisdotca.github.io/moji-editor/): an open-source glyph editor.
+  フォントの字形を描くオープンソースのエディター。
+
+**Sports / スポーツ**
+
+- [Dougu Sports](https://github.com/johnmorrisdotca/dougu-sports) (道具), [demo](https://johnmorrisdotca.github.io/dougu-sports/): sports emblems and gear as SVG.
+  SVG のスポーツのエンブレムと用具。
+- [Kyogijo Stadiums](https://github.com/johnmorrisdotca/kyogijo-stadiums) (競技場), [demo](https://johnmorrisdotca.github.io/kyogijo-stadiums/): sports venues drawn to scale.
+  縮尺どおりに描いた競技場。
+- [Meigen Sports](https://github.com/johnmorrisdotca/meigen-sports) (名言), [demo](https://johnmorrisdotca.github.io/meigen-sports/): sports quotations and history.
+  スポーツの名言と歴史。
+- [Senshu Jerseys](https://github.com/johnmorrisdotca/senshu-jerseys) (選手), [demo](https://johnmorrisdotca.github.io/senshu-jerseys/): sports jerseys and kits as SVG.
+  SVG のスポーツ用ジャージとユニフォーム。
+- [Taisen Brackets](https://github.com/johnmorrisdotca/taisen-brackets) (対戦), [demo](https://johnmorrisdotca.github.io/taisen-brackets/): tournament brackets as SVG.
+  SVG のトーナメント表。
+
+**Space Program X**
+
+- [Chikyu Earth](https://github.com/johnmorrisdotca/chikyu-earth) (地球), [demo](https://johnmorrisdotca.github.io/chikyu-earth/): a line-drawn globe.
+  線画の地球儀。
+- [Hoshi Stars](https://github.com/johnmorrisdotca/hoshi-stars) (星), [demo](https://johnmorrisdotca.github.io/hoshi-stars/): stars, constellations and sky maps.
+  恒星、星座、星図。
+- [Uchusen Rockets](https://github.com/johnmorrisdotca/uchusen-rockets) (宇宙船), [demo](https://johnmorrisdotca.github.io/uchusen-rockets/): rocket drawings and 3D views.
+  ロケットの図と3D表示。
+- [Wakusei Planets](https://github.com/johnmorrisdotca/wakusei-planets) (惑星), [demo](https://johnmorrisdotca.github.io/wakusei-planets/): the Sun, planets and moons.
+  太陽、惑星、衛星。
+
+**Games — board / ボードゲーム**
+
+- [Domino](https://github.com/johnmorrisdotca/domino) (ドミノ), [demo](https://johnmorrisdotca.github.io/domino/): dominoes and Mexican Train.
+  ドミノとメキシカントレイン。
+- [Gunjin](https://github.com/johnmorrisdotca/gunjin) (軍人), [demo](https://johnmorrisdotca.github.io/gunjin/): hidden-rank strategy games.
+  駒の階級を隠して遊ぶ戦略ゲーム。
+- [Narabe](https://github.com/johnmorrisdotca/narabe) (並べ), [demo](https://johnmorrisdotca.github.io/narabe/): abstract board games on one engine.
+  一つのエンジンで動くアブストラクトゲーム。
+- [Sugoroku](https://github.com/johnmorrisdotca/sugoroku) (双六), [demo](https://johnmorrisdotca.github.io/sugoroku/): backgammon and its variants.
+  バックギャモンとその派生ルール。
+- [Tenka](https://github.com/johnmorrisdotca/tenka) (天下), [demo](https://johnmorrisdotca.github.io/tenka/): a conquest game on a real map.
+  実際の地図で遊ぶ征服ゲーム。
+
+**Games — cards & tiles / カードと牌のゲーム**
+
+- [Fuda Cards](https://github.com/johnmorrisdotca/fuda-cards) (札), [demo](https://johnmorrisdotca.github.io/fuda-cards/): frames for collectible cards.
+  コレクション用のカード枠。
+- [Hitotsu](https://github.com/johnmorrisdotca/hitotsu) (一つ), [demo](https://johnmorrisdotca.github.io/hitotsu/): a coloured-card shedding game.
+  色つきのカードを出し切るゲーム。
+- [Jarajara](https://github.com/johnmorrisdotca/jarajara) (ジャラジャラ), [demo](https://johnmorrisdotca.github.io/jarajara/): mahjong tiles as SVG.
+  SVG の麻雀牌。
+- [Kumimoji](https://github.com/johnmorrisdotca/kumimoji) (組み文字), [demo](https://johnmorrisdotca.github.io/kumimoji/): a fast crossword tile game.
+  文字タイルをクロスワードのように並べて速さを競うゲーム。
+- [Toranpu](https://github.com/johnmorrisdotca/toranpu) (トランプ), [demo](https://johnmorrisdotca.github.io/toranpu/): playing cards and solitaire.
+  トランプとソリティア。
+
+**Games — puzzles / パズルゲーム**
+
+- [Houseki](https://github.com/johnmorrisdotca/houseki) (宝石), [demo](https://johnmorrisdotca.github.io/houseki/): gem matching puzzles.
+  宝石をそろえるパズル。
+- [Jirai](https://github.com/johnmorrisdotca/jirai) (地雷), [demo](https://johnmorrisdotca.github.io/jirai/): minesweeper with no guessing.
+  当てずっぽうに頼らず解けるマインスイーパー。
+- [Karakuri](https://github.com/johnmorrisdotca/karakuri) (からくり), [demo](https://johnmorrisdotca.github.io/karakuri/): eight hyper-casual puzzles.
+  手軽に遊べる8種類のパズル。
+- [Kazu](https://github.com/johnmorrisdotca/kazu) (数), [demo](https://johnmorrisdotca.github.io/kazu/): Sudoku and other number puzzles.
+  ナンプレなどの数字パズル。
+- [Kyuubu](https://github.com/johnmorrisdotca/kyuubu) (キューブ), [demo](https://johnmorrisdotca.github.io/kyuubu/): a cube puzzle, 2×2 to 7×7.
+  回して遊ぶキューブパズル（2×2〜7×7）。
+- [Meikyuu](https://github.com/johnmorrisdotca/meikyuu) (迷宮), [demo](https://johnmorrisdotca.github.io/meikyuu/): mazes on grids of many shapes.
+  さまざまな形のマスで作る迷路。
+- [Suido](https://github.com/johnmorrisdotca/suido) (水道), [demo](https://johnmorrisdotca.github.io/suido/): a pipe puzzle.
+  パイプをつなぐパズル。
+- [Tobiishi](https://github.com/johnmorrisdotca/tobiishi) (飛び石), [demo](https://johnmorrisdotca.github.io/tobiishi/): peg solitaire.
+  ペグ・ソリティア。
+- [Tsunagi](https://github.com/johnmorrisdotca/tsunagi) (繋ぎ), [demo](https://johnmorrisdotca.github.io/tsunagi/): a connect-the-pairs puzzle.
+  線をつなぐ論理パズル。
+
+**Games — dice & random / ダイスと乱数**
+
+- [Korokoro](https://github.com/johnmorrisdotca/korokoro) (コロコロ), [demo](https://johnmorrisdotca.github.io/korokoro/): dice and their odds.
+  ダイスと出目の確率。
+- [Tane](https://github.com/johnmorrisdotca/tane) (種), [demo](https://johnmorrisdotca.github.io/tane/): seeded random numbers.
+  シード値で再現できる乱数。
+
+
+**This package is Korasiku.** All the demos share one header and footer and link to each other.
+
+**このパッケージは Korasiku です。** デモはすべて同じヘッダーとフッターを使っていて、どのデモからもほかのデモに移れます。
+<!-- family:end -->
 
 ## Licence and credits / ライセンスとクレジット
 

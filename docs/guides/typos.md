@@ -7,6 +7,8 @@ description: "Find misspelled terms, and choose how many mistakes a term may hav
 
 Mistakes are off unless you ask. `edits: "auto"` allows none below 7 characters, one from 7 and two from 10. A mistake is a character added, removed or replaced, or two neighbours swapped.
 
+Accents, the voicing marks of kana and the vowel and end of a Korean syllable do not add to a term's length. In the count of mistakes each still counts by itself (with `ignoreAccents: true`, a difference in accents is not a mistake), so ル typed as ズ (ス with a voicing mark) is two.
+
 ```js
 import { findTerms } from "@johnmorrisdotca/korasiku";
 

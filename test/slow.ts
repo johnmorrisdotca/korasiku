@@ -39,8 +39,8 @@ export function slowFind(text: string, terms: readonly string[], options: FindOp
   const own = [...owner];
   if (options.plurals) {
     for (const [f, i] of own) {
-      if (!/[a-z]$/.test(f)) continue;
-      const more = [`${f}s`, `${f}es`, ...(/[^aeiou]y$/.test(f) ? [`${f.slice(0, -1)}ies`] : [])];
+      if (!/[a-z]\p{M}*$/u.test(f)) continue;
+      const more = [`${f}s`, `${f}es`, ...(/[^aeiou\p{M}]y$/u.test(f) ? [`${f.slice(0, -1)}ies`] : [])];
       for (const m of more) if (!owner.has(m)) owner.set(m, i);
     }
   }
@@ -57,10 +57,11 @@ export function slowFind(text: string, terms: readonly string[], options: FindOp
       for (const [form, i] of own) {
         const option = options.edits ?? 0;
         const size = [...form].length;
-        const n = [...form.replaceAll(" ", "")].length;
+        const characters = form.replace(/[\p{M}\u1160-\u11ff]/gu, "");
+        const n = [...characters.replaceAll(" ", "")].length;
         const wanted =
           typeof option === "number" ? option : option === "auto" ? (n < 7 ? 0 : n < 10 ? 1 : 2) : option(terms[i]);
-        const k = Math.max(0, Math.min(Math.floor(wanted), Math.ceil(size / 2) - 1));
+        const k = Math.max(0, Math.min(Math.floor(wanted), Math.ceil([...characters].length / 2) - 1));
         if (k === 0 || Math.abs(to - from - size) > k) continue;
         const small = /^\p{Ll}/u.test(text.slice(starts[from]));
         if ((options.keepCapitals ?? true) && /^\s*\p{Lu}/u.test(terms[i]) && small) continue;
