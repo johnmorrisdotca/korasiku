@@ -25,9 +25,19 @@ function check(terms: readonly string[], options: FindOptions): void {
 /**
  * Makes a list of terms ready, to search as many texts as you like.
  *
+ * @param terms - The names or terms to look for.
+ * @param options - How they are compared with the text.
+ * @returns A finder with `find`, `parts`, `replace` and `highlight`.
+ * @throws {TypeError} When a term is not a string or a setting is not one it knows.
+ *
  * @example
+ * ```ts
+ * import { termFinder } from "@johnmorrisdotca/korasiku";
+ *
  * const finder = termFinder(["Elizabeth", "Darcy"], { edits: "auto" });
- * finder.find("Elisabeth bowed to Darcy.").map((match) => [match.term, match.edits]) // [["Elizabeth", 1], ["Darcy", 0]]
+ * console.log(finder.find("Elisabeth bowed to Darcy.").map((match) => match.term));
+ * // [ 'Elizabeth', 'Darcy' ]
+ * ```
  */
 export function termFinder(terms: readonly string[], options: FindOptions = {}): TermFinder {
   check(terms, options);
@@ -65,8 +75,18 @@ export function termFinder(terms: readonly string[], options: FindOptions = {}):
  * Finds every place in a text where one of the terms appears. To search many texts for the same terms,
  * use {@link termFinder}.
  *
+ * @param text - The text to search.
+ * @param terms - The names or terms to look for.
+ * @param options - How they are compared with the text.
+ * @returns The matches, in the order in which they appear.
+ *
  * @example
- * findTerms("Straße in İstanbul", ["strasse"]) // [{ term: "strasse", index: 0, start: 0, end: 6, edits: 0 }]
+ * ```ts
+ * import { findTerms } from "@johnmorrisdotca/korasiku";
+ *
+ * console.log(findTerms("Straße in İstanbul", ["strasse"]));
+ * // [ { term: 'strasse', index: 0, start: 0, end: 6, edits: 0 } ]
+ * ```
  */
 export function findTerms(text: string, terms: readonly string[], options?: FindOptions): TermMatch[] {
   return termFinder(terms, options).find(text);

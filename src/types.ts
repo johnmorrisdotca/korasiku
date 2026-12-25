@@ -1,4 +1,15 @@
-/** One place in a text where a term appears. */
+/**
+ * One place in a text where a term appears.
+ *
+ * @example
+ * ```ts
+ * import { findTerms, type TermMatch } from "@johnmorrisdotca/korasiku";
+ *
+ * const found: TermMatch[] = findTerms("a cat", ["cat"]);
+ * console.log(found);
+ * // [ { term: 'cat', index: 0, start: 2, end: 5, edits: 0 } ]
+ * ```
+ */
 export interface TermMatch {
   /** The term as given in the list. */
   term: string;
@@ -12,7 +23,18 @@ export interface TermMatch {
   edits: number;
 }
 
-/** How terms are compared with the text. */
+/**
+ * How terms are compared with the text.
+ *
+ * @example
+ * ```ts
+ * import { type FindOptions, findTerms } from "@johnmorrisdotca/korasiku";
+ *
+ * const options: FindOptions = { ignoreAccents: true, plurals: true };
+ * console.log(findTerms("two cafés", ["cafe"], options).length);
+ * // 1
+ * ```
+ */
 export interface FindOptions {
   /** Match only whole words. Text in Japanese, Chinese or Thai needs no spaces around a match. Default `true`. */
   wholeWords?: boolean;
@@ -36,7 +58,18 @@ export interface FindOptions {
   keepCapitals?: boolean;
 }
 
-/** A stretch of a text: either a match or the text between matches. */
+/**
+ * A stretch of a text: either a match or the text between matches.
+ *
+ * @example
+ * ```ts
+ * import { termFinder, type TextPart } from "@johnmorrisdotca/korasiku";
+ *
+ * const parts: TextPart[] = termFinder(["cat"]).parts("a cat");
+ * console.log(parts.map((part) => part.text));
+ * // [ 'a ', 'cat' ]
+ * ```
+ */
 export interface TextPart {
   text: string;
   start: number;
@@ -45,7 +78,18 @@ export interface TextPart {
   matches: TermMatch[];
 }
 
-/** How matches are marked in HTML. */
+/**
+ * How matches are marked in HTML.
+ *
+ * @example
+ * ```ts
+ * import { type HighlightOptions, termFinder } from "@johnmorrisdotca/korasiku";
+ *
+ * const options: HighlightOptions = { tag: "b", className: "term" };
+ * console.log(termFinder(["cat"]).highlight("a cat", options));
+ * // a <b class="term">cat</b>
+ * ```
+ */
 export interface HighlightOptions {
   /** The element around a match. Default `"mark"`. */
   tag?: string;
@@ -55,7 +99,18 @@ export interface HighlightOptions {
   attributes?: (match: TermMatch) => Record<string, string>;
 }
 
-/** A list of terms made ready for searching many texts. */
+/**
+ * A list of terms made ready for searching many texts.
+ *
+ * @example
+ * ```ts
+ * import { type TermFinder, termFinder } from "@johnmorrisdotca/korasiku";
+ *
+ * const finder: TermFinder = termFinder(["NYC"]);
+ * console.log(finder.replace("nyc!", (match) => match.term));
+ * // NYC!
+ * ```
+ */
 export interface TermFinder {
   /**
    * Finds the terms in a text, in the order in which they appear.

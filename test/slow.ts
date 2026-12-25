@@ -75,9 +75,10 @@ export function slowFind(text: string, terms: readonly string[], options: FindOp
   }
   // Of one term's matches with edits that overlap, the best stays: fewest edits, then nearest in length.
   const near = found.filter((c) => c.edits > 0);
-  const off = (c: (typeof found)[number]) => Math.abs(c.to - c.from - [...forms[c.term]].length);
   const ends = (c: (typeof found)[number]) =>
     (folded[c.from] === [...forms[c.term]][0] ? 0 : 1) + (folded[c.to - 1] === [...forms[c.term]].at(-1) ? 0 : 1);
+  const off = (c: (typeof found)[number]) =>
+    ends(c) > 0 ? c.to - c.from : Math.abs(c.to - c.from - [...forms[c.term]].length);
   near.sort((a, b) => a.edits - b.edits || ends(a) - ends(b) || off(a) - off(b) || a.from - b.from || b.to - a.to);
   const best: typeof found = [];
   for (const c of near) if (!best.some((o) => o.term === c.term && o.from < c.to && c.from < o.to)) best.push(c);

@@ -18,10 +18,11 @@ const SMALL = /^\p{Ll}/u;
 
 /**
  * Of the matches with edits of one term that overlap, keeps the one that fits best: fewest edits, then ends
- * that are those of the term, then nearest in length.
+ * that are those of the term, then nearest in length (the shorter where an end differs).
  */
 function closest(near: Near[], list: TermList): Near[] {
-  const off = (c: Near) => Math.abs(c.length - (list.forms[c.term] as number[]).length);
+  // Where an end differs from the term's, the shorter stretch: in Japanese the other character is the next word.
+  const off = (c: Near) => (c.ends > 0 ? c.length : Math.abs(c.length - (list.forms[c.term] as number[]).length));
   near.sort(
     (a, b) =>
       a.term - b.term || a.edits - b.edits || a.ends - b.ends || off(a) - off(b) || a.from - b.from || b.to - a.to,

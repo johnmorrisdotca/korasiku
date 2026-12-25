@@ -107,7 +107,8 @@ export function foldText(text: string, options: FoldOptions): Folded {
       folded = foldCharacter(character, options);
       if (cache.size < 20_000) cache.set(character, folded);
     }
-    if (length + folded.length >= units.length) [units, starts, ends] = grow(units, starts, ends, length + folded.length + 64);
+    if (length + folded.length >= units.length)
+      [units, starts, ends] = grow(units, starts, ends, length + folded.length + 64);
     for (let j = 0; j < folded.length; ) {
       const code = folded.codePointAt(j) as number;
       starts[length] = j === 0 ? i : -1;

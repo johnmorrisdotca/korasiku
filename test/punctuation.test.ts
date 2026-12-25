@@ -51,6 +51,10 @@ describe("a misspelled word beside punctuation", () => {
     expect(found("東京スカイツリ。", "東京スカイツリー")).toEqual(["東京スカイツリ 1"]);
   });
 
+  it("leaves out the next word where Japanese has no word edge", () => {
+    expect(found("東京スカイツリと書く", "東京スカイツリー")).toEqual(["東京スカイツリ 1"]);
+  });
+
   it("keeps punctuation that the term itself ends or starts with", () => {
     expect(found("We love Yahooo! today", "Yahoo!")).toEqual(["Yahooo! 1"]);
     expect(found("モーニング娘。の歌", "モーニング嬢。")).toEqual(["モーニング娘。 1"]);
