@@ -72,3 +72,11 @@ describe("the typo setting", () => {
     expect(count("Fitzwilam", "Fitzwilliam")).toBe(2);
   });
 });
+
+describe("a soft hyphen", () => {
+  it("is inside a word, so a term is not found in half of one", () => {
+    expect(findTerms("cat\u00adfish", ["cat", "fish"])).toEqual([]);
+    expect(findTerms("cat\u00adfish", ["catfish"])).toHaveLength(1);
+    expect(findTerms("a cat\u00ad.", ["cat"])).toHaveLength(1);
+  });
+});

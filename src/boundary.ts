@@ -11,15 +11,32 @@ function kind(c: number): number {
   return WORD.test(s) && !SPACELESS.test(s) ? 1 : 0;
 }
 
-function codePointBefore(text: string, i: number): number {
+/** A soft hyphen is inside a word, and folds away: both sides of one are judged by what is around it. */
+const SOFT_HYPHEN = 0xad;
+
+function codePointBefore(text: string, offset: number): number {
+  let i = offset;
+  while (i > 0 && text.charCodeAt(i - 1) === SOFT_HYPHEN) i--;
+  if (i === 0) return 32;
   const c = text.charCodeAt(i - 1);
   if (c >= 0xdc00 && c <= 0xdfff && i > 1) return text.codePointAt(i - 2) as number;
   return c;
 }
 
+function codePointFrom(text: string, offset: number): number {
+  let i = offset;
+  while (text.charCodeAt(i) === SOFT_HYPHEN) i++;
+  return text.codePointAt(i) ?? 32;
+}
+
+/** Whether a word may be cut between two characters, given as code points. */
+export function isCut(before: number, after: number): boolean {
+  const right = kind(after);
+  return right === 0 || kind(before) !== right;
+}
+
 /** Whether `offset` of `text` is not in the middle of a word. */
 export function isWordEdge(text: string, offset: number): boolean {
   if (offset <= 0 || offset >= text.length) return true;
-  const right = kind(text.codePointAt(offset) as number);
-  return right === 0 || kind(codePointBefore(text, offset)) !== right;
+  return isCut(codePointBefore(text, offset), codePointFrom(text, offset));
 }
