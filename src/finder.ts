@@ -58,6 +58,10 @@ interface Candidate {
   edits: number;
   /** 1 for a match that is chosen only where no match ranked 0 is. */
   late?: number;
+  /** For a match with edits, how many folded units it covers. */
+  length?: number;
+  /** For a match with edits, how many of its two ends differ from the term's. */
+  ends?: number;
 }
 
 /** A part of a term that must be in the text, unchanged, near any match of that term. */
@@ -103,7 +107,58 @@ function pieces(folded: string, k: number, add: (piece: string, offset: number) 
   }
 }
 
+const units16 = (s: string): number[] => Array.from({ length: s.length }, (_, i) => s.charCodeAt(i));
+
 const SMALL = /^\p{Ll}/u;
+const LETTER = /^[\p{L}\p{N}\p{M}]$/u;
+
+/** Whether the unit at `i` is part of a letter, a digit or a mark. */
+function isLetter(units: ArrayLike<number>, i: number): boolean {
+  const c = units[i] as number;
+  if (c < 128) return (c >= 97 && c <= 122) || (c >= 48 && c <= 57) || (c >= 65 && c <= 90);
+  const code =
+    c >= 0xdc00 && c <= 0xdfff && i > 0
+      ? (((units[i - 1] as number) - 0xd800) << 10) + c - 0xdc00 + 0x10000
+      : c >= 0xd800 && c <= 0xdbff
+        ? (((c - 0xd800) << 10) + (units[i + 1] as number) - 0xdc00 + 0x10000)
+        : c;
+  return LETTER.test(String.fromCodePoint(code));
+}
+
+/**
+ * Of the matches with edits of one term that overlap, keeps the one that fits best: fewest edits, then ends
+ * that are those of the term, then nearest in length.
+ */
+function closest(near: Candidate[], lengths: readonly number[]): Candidate[] {
+  const off = (c: Candidate) => Math.abs(c.length - (lengths[c.term] as number));
+  near.sort(
+    (a, b) =>
+      a.term - b.term ||
+      a.edits - b.edits ||
+      (a.ends as number) - (b.ends as number) ||
+      off(a) - off(b) ||
+      a.from - b.from ||
+      b.to - a.to,
+  );
+  const kept: Candidate[] = [];
+  let same: Candidate[] = [];
+  for (const c of near) {
+    if (same[0]?.term !== c.term) same = [];
+    let low = 0;
+    let high = same.length;
+    while (low < high) {
+      const middle = (low + high) >> 1;
+      if ((same[middle] as Candidate).from <= c.from) low = middle + 1;
+      else high = middle;
+    }
+    const before = same[low - 1];
+    const after = same[low];
+    if ((before !== undefined && before.to > c.from) || (after !== undefined && after.from < c.to)) continue;
+    same.splice(low, 0, c);
+    kept.push(c);
+  }
+  return kept;
+}
 
 // Rows of the edit table, kept between calls so that a check allocates nothing.
 let rows: Int32Array[] = [new Int32Array(128), new Int32Array(128), new Int32Array(128)];
@@ -242,6 +297,9 @@ export function termFinder(terms: readonly string[], options: FindOptions = {}):
   const folded = list.map((term) => foldTerm(term, fold));
   const capital = list.map((term) => keepCapitals && /^\s*\p{Lu}/u.test(term));
   const limits = new Int32Array(list.length);
+  const lengths = folded.map((form) => form.length);
+  const startsWithLetter = Uint8Array.from(folded, (form) => (form && isLetter(units16(form), 0) ? 1 : 0));
+  const endsWithLetter = Uint8Array.from(folded, (form) => (form && isLetter(units16(form), form.length - 1) ? 1 : 0));
   // The first term with a given folded form is the one reported.
   const exact = new Map<string, number>();
   for (let i = 0; i < list.length; i++) {
@@ -359,6 +417,7 @@ export function termFinder(terms: readonly string[], options: FindOptions = {}):
     let older = new Set<number>();
     let turn = span;
     const size = list.length;
+    const near: Candidate[] = [];
     scan(pieceTrie, units, length, (piece, at) => {
       if (at >= turn) {
         older = at >= turn + span ? new Set() : checked;
@@ -377,14 +436,21 @@ export function termFinder(terms: readonly string[], options: FindOptions = {}):
           if (checked.has(key) || older.has(key)) continue;
           checked.add(key);
           if (capital[term] && SMALL.test(text.slice(starts[from] as number, (starts[from] as number) + 2))) continue;
+          // A term that begins or ends with a letter is not matched by a stretch that begins or ends with a mark.
+          if (startsWithLetter[term] === 1 && !isLetter(units, from)) continue;
           verify(folded[term] as string, source, from, k, (to, d) => {
-            if (d > 0 && units[to - 1] !== 32 && edges[to] === 1) {
-              candidates.push({ term, from: starts[from] as number, to: starts[to] as number, edits: d });
-            }
+            if (d === 0 || units[to - 1] === 32 || edges[to] !== 1) return;
+            if (endsWithLetter[term] === 1 && !isLetter(units, to - 1)) return;
+            const form = folded[term] as string;
+            const ends =
+              (units[from] === form.charCodeAt(0) ? 0 : 1) + (units[to - 1] === form.charCodeAt(form.length - 1) ? 0 : 1);
+            const match = { term, from: starts[from] as number, to: starts[to] as number, edits: d };
+            near.push({ ...match, length: to - from, ends });
           });
         }
       }
     });
+    for (const c of closest(near, lengths)) candidates.push(c);
   };
 
   return {

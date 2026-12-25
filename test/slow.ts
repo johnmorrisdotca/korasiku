@@ -57,11 +57,24 @@ export function slowFind(text: string, terms: readonly string[], options: FindOp
         if (k === 0 || Math.abs(part.length - form.length) > k) continue;
         const small = /^\p{Ll}/u.test(text.slice(starts[from]));
         if ((options.keepCapitals ?? true) && /^\s*\p{Lu}/u.test(terms[i]) && small) continue;
+        const letter = /^[\p{L}\p{N}\p{M}]$/u;
+        const [first, last] = [[...form][0], [...form].at(-1)];
+        if (letter.test(first) && !letter.test([...part][0])) continue;
+        if (letter.test(last) && !letter.test([...part].at(-1))) continue;
         const d = osa(form, part);
         if (d > 0 && d <= k) found.push({ term: i, from, to, edits: d });
       }
     }
   }
+  // Of one term's matches with edits that overlap, the best stays: fewest edits, then nearest in length.
+  const near = found.filter((c) => c.edits > 0);
+  const off = (c: (typeof found)[number]) => Math.abs(c.to - c.from - forms[c.term].length);
+  const ends = (c: (typeof found)[number]) =>
+    (folded[c.from] === forms[c.term][0] ? 0 : 1) + (folded[c.to - 1] === forms[c.term].at(-1) ? 0 : 1);
+  near.sort((a, b) => a.edits - b.edits || ends(a) - ends(b) || off(a) - off(b) || a.from - b.from || b.to - a.to);
+  const best: typeof found = [];
+  for (const c of near) if (!best.some((o) => o.term === c.term && o.from < c.to && c.from < o.to)) best.push(c);
+  found.splice(0, found.length, ...found.filter((c) => c.edits === 0), ...best);
   // Exact matches give way to one with edits that holds every one it touches, each 4 characters shorter an edit.
   const late = (c: (typeof found)[number]) => {
     if (c.edits === 0) return 0;
