@@ -34,6 +34,32 @@ export const cases = [
   ),
   one("words", "inside a longer word when asked", ["art"], "Start art", ["art", "art"], { wholeWords: false }),
   one("words", "next to an accented letter", ["caf"], "le café", []),
+  one("words", "a soft hyphen and accent after an exact match", ["abc"], "abc\u00ad\u0300", [], {
+    ignoreAccents: true,
+  }),
+  one("words", "a soft hyphen and accent after a typo", ["abc"], "abx\u00ad\u0300", [], {
+    ignoreAccents: true,
+    edits: 1,
+  }),
+  one("words", "a soft hyphen and accent between a typo and punctuation", ["abc"], "ab\u00ad\u0300.", [], {
+    ignoreAccents: true,
+    edits: 1,
+  }),
+  one("words", "a soft hyphen and accent before a word", ["b"], "a\u00ad\u0300b", [], { ignoreAccents: true }),
+  one("words", "a soft hyphen and accent before a typo", ["abc"], "a\u00ad\u0300abx", [], {
+    ignoreAccents: true,
+    edits: 1,
+  }),
+  one("offsets", "a typo after a leading soft hyphen and accent", ["abc"], "\u00ad\u0300abx", ["abx"], {
+    ignoreAccents: true,
+    edits: 1,
+  }),
+  one("offsets", "a typo before a trailing soft hyphen", ["abc"], "abx\u00ad", ["abx"], { edits: 1 }),
+  one("words", "a typo before a soft hyphen and accent inside a word", ["abc"], "axc\u00ad\u0300", ["axc"], {
+    wholeWords: false,
+    ignoreAccents: true,
+    edits: 1,
+  }),
   one("words", "a term that starts with an accent", ["été"], "un été chaud", ["été"]),
   one("words", "a term in Cyrillic", ["мир"], "весь мир, мировой", ["мир"]),
   one("case", "capitals", ["new york"], "NEW YORK", ["NEW YORK"]),
@@ -68,6 +94,11 @@ export const cases = [
   one("phrases", "a curly apostrophe", ["rock'n'roll", "O'Brien"], "Mr. O’Brien", ["O’Brien"]),
   one("plurals", "s and es and ies", ["cat", "box", "city"], "cats, boxes, cities", ["cats", "boxes", "cities"], {
     plurals: true,
+  }),
+  one("plurals", "a soft hyphen and accent after a plural", ["abc"], "abcs\u00ad\u0300", [], {
+    plurals: true,
+    ignoreAccents: true,
+    edits: 1,
   }),
   one("plurals", "a typo overlaps only the plural", ["see"], "seese", [], {
     wholeWords: false,

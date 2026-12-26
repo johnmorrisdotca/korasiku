@@ -15,6 +15,8 @@ interface Near extends Candidate {
 }
 
 const SMALL = /^\p{Ll}/u;
+const START = 1;
+const END = 2;
 
 /**
  * Of the matches with edits of one term that overlap, keeps the one that fits best: fewest edits, then ends
@@ -62,14 +64,19 @@ export function nearSearch(list: TermList, fold: FoldOptions, wholeWords: boolea
   return (text) => {
     const source = foldText(text, fold);
     const { units, length, starts, ends: stops } = source;
-    // Where a match may begin or end, worked out once: many pieces are found near the same places.
+    // A character that folds away can leave two different offsets at one folded position.
     const edges = new Uint8Array(length + 1);
     for (let i = 0; i <= length; i++) {
-      const offset = starts[i] as number;
-      if (offset >= 0 && (!wholeWords || isWordEdge(text, offset))) edges[i] = 1;
+      const start = starts[i] as number;
+      if (start < 0) continue;
+      if (!wholeWords || isWordEdge(text, start)) edges[i] = START | END;
+      if (wholeWords && i > 0 && stops[i - 1] !== start) {
+        edges[i] = (edges[i] & START) | (isWordEdge(text, stops[i - 1]) ? END : 0);
+      }
     }
-    const anyEdge = (low: number, high: number): boolean => {
-      for (let i = Math.max(0, low); i <= high && i <= length; i++) if (edges[i] === 1) return true;
+    const anyEnd = (low: number, high: number): boolean => {
+      const last = Math.min(high, length);
+      for (let i = low; i <= last; i++) if (edges[i] & END) return true;
       return false;
     };
     // One check for each term and start. A start can only come up again while the scan is still near it, so
@@ -89,7 +96,7 @@ export function nearSearch(list: TermList, fold: FoldOptions, wholeWords: boolea
       if (startsWithLetter[term] === 1 && !isLetter(units[from] as number)) return;
       const form = forms[term] as number[];
       verify(form, source, from, k, (to, d) => {
-        if (d === 0 || units[to - 1] === 32 || edges[to] !== 1) return;
+        if (d === 0 || units[to - 1] === 32 || !(edges[to] & END)) return;
         if (endsWithLetter[term] === 1 && !isLetter(units[to - 1] as number)) return;
         const ends = (units[from] === form[0] ? 0 : 1) + (units[to - 1] === form.at(-1) ? 0 : 1);
         near.push({ term, from: offset, to: stops[to - 1] as number, edits: d, length: to - from, ends });
@@ -105,11 +112,12 @@ export function nearSearch(list: TermList, fold: FoldOptions, wholeWords: boolea
       for (const { term, offset } of pieceOwners[piece] as Piece[]) {
         const k = limits[term] as number;
         const expected = at - offset;
-        const stop = expected + (forms[term] as number[]).length;
-        // Without somewhere for the match to begin and to end there is nothing to check.
-        if (!anyEdge(expected - k, expected + k) || !anyEdge(stop - 2 * k, stop + 2 * k)) continue;
-        for (let from = Math.max(0, expected - k); from <= expected + k && from < length; from++) {
-          if (edges[from] === 1 && units[from] !== 32) check(term, from, k);
+        const last = Math.min(expected + k, length - 1);
+        for (let from = Math.max(0, expected - k); from <= last; from++) {
+          if (!(edges[from] & START) || units[from] === 32) continue;
+          // From this start, the match must end within k code points of the term's length.
+          const stop = from + (forms[term] as number[]).length;
+          if (anyEnd(stop - k, stop + k)) check(term, from, k);
         }
       }
     });

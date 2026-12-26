@@ -2,10 +2,11 @@
 const WORD = /[\p{L}\p{N}\p{M}_]/u;
 const SPACELESS = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Thai}\p{Script=Lao}\p{Script=Khmer}\p{Script=Myanmar}]/u;
 const KATAKANA = /[\p{Script=Katakana}\u30fc\uff70]/u;
+const ASCII = Uint8Array.from({ length: 128 }, (_, c) => Number(WORD.test(String.fromCharCode(c))));
 
 /** 0: not part of a word. 1: a letter or digit of a script with spaces. 2: katakana. */
 function kind(c: number): number {
-  if (c < 128) return (c >= 97 && c <= 122) || (c >= 65 && c <= 90) || (c >= 48 && c <= 57) || c === 95 ? 1 : 0;
+  if (c < 128) return ASCII[c] as number;
   const s = String.fromCodePoint(c);
   if (KATAKANA.test(s)) return 2;
   return WORD.test(s) && !SPACELESS.test(s) ? 1 : 0;
@@ -44,5 +45,9 @@ export function isCut(before: number, after: number): boolean {
 /** Whether `offset` of `text` is not in the middle of a word. */
 export function isWordEdge(text: string, offset: number): boolean {
   if (offset <= 0 || offset >= text.length) return true;
+  // Neither side can be a soft hyphen or a combining mark in ASCII.
+  const before = text.charCodeAt(offset - 1);
+  const after = text.charCodeAt(offset);
+  if (before < 128 && after < 128) return ASCII[before] === 0 || ASCII[after] === 0;
   return isCut(codePointBefore(text, offset), codePointFrom(text, offset));
 }
