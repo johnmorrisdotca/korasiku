@@ -62,6 +62,12 @@ In short: right on <!--f:right-->34<!--/f--> of 34 cases (the best other package
 npm install @johnmorrisdotca/korasiku
 ```
 
+## Rust / Rust版
+
+The Rust version is available as `korasiku` on crates.io. See the [Rust guide](rust/README.md).
+
+Rust版はcrates.ioで `korasiku` として公開しています。[Rust版の使い方](rust/README.md)をご覧ください。
+
 ## Quick start / すぐに試す
 
 ```js

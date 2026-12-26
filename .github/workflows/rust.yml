@@ -1,0 +1,52 @@
+name: Rust
+on:
+  push:
+    branches: [main]
+    paths: [rust/**, src/**, scripts/rust-tables.mjs, test/cases.json, .github/workflows/rust.yml, .github/workflows/release-rust.yml]
+  pull_request:
+    paths: [rust/**, src/**, scripts/rust-tables.mjs, test/cases.json, .github/workflows/rust.yml, .github/workflows/release-rust.yml]
+  workflow_dispatch:
+  workflow_call:
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+    working-directory: rust
+env:
+  CARGO_BUILD_JOBS: 8
+  RUST_TEST_THREADS: 8
+jobs:
+  style:
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26.15.1
+      - run: node scripts/rust-tables.mjs
+        working-directory: .
+      - run: git diff --exit-code -- src/tables.rs
+      - run: rustup toolchain install stable --profile minimal --component clippy,rustfmt && rustup default stable
+      - run: cargo fmt --check
+      - run: cargo clippy --all-targets -- -D warnings
+      - run: cargo doc --no-deps
+        env:
+          RUSTDOCFLAGS: -D warnings
+      - run: cargo package --list --allow-dirty
+      - run: cargo package --allow-dirty
+  test:
+    if: ${{ !github.event.repository.private }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, ubuntu-24.04-arm, windows-latest, macos-latest]
+        rust: [stable, "1.80"]
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup toolchain install ${{ matrix.rust }} --profile minimal && rustup default ${{ matrix.rust }}
+      - run: cargo test --release --locked
