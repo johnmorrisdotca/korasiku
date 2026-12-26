@@ -6,12 +6,28 @@ if (process.versions.node !== "26.15.1" || process.versions.unicode !== "17.0") 
 }
 
 const hex = (n) => `0x${n.toString(16)}`;
+const cpp = process.argv[2] === "--cpp";
 const points = (s) => Array.from(s, (c) => c.codePointAt(0));
 const literal = (s) =>
-  `"${points(s)
-    .map((n) => `\\u{${n.toString(16)}}`)
-    .join("")}"`;
+  cpp
+    ? `U"${points(s)
+        .map((n) => `\\x${n.toString(16)}`)
+        .join("")}"`
+    : `"${points(s)
+        .map((n) => `\\u{${n.toString(16)}}`)
+        .join("")}"`;
 const table = (name, type, rows) => {
+  if (cpp) {
+    const record = {
+      "(u32, u32, u8)": "Range",
+      "(u32, u32, i32)": "Range",
+      "(u32, u8)": "Class",
+      "(u32, &str)": "Mapping",
+      "(u32, u32, u32)": "Pair",
+    }[type];
+    const body = rows.map((row) => `    {${row.join(", ")}},\n`).join("");
+    return `constexpr ${record} ${name}[] = {\n${body}};\n`;
+  }
   const entries = rows.map((row) => `(${row.join(", ")})`);
   const body = entries.length === 1 ? entries[0] : `\n${entries.map((s) => `    ${s},\n`).join("")}`;
   return `pub(super) static ${name}: &[${type}] = &[${body}];\n`;
@@ -121,5 +137,5 @@ const out = [
   ...caseTables("UPPER", upper),
   ...caseTables("LOWER", lower),
 ].join("\n");
-writeFileSync(new URL("../rust/src/tables.rs", import.meta.url), out);
+writeFileSync(new URL(cpp ? "../cpp/src/tables.inc" : "../rust/src/tables.rs", import.meta.url), out);
 console.log("Unicode 17.0,", out.length, "bytes,", classes.length, "non-starters,", pairs.length, "pairs");

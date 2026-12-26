@@ -74,6 +74,12 @@ The Python version is available as `korasiku` on PyPI. See the [Python guide](py
 
 Python版はPyPIで `korasiku` として公開しています。[Python版の使い方](python/README.md)をご覧ください。
 
+## C++ / C++版
+
+The C++17 version is in `cpp/`. See the [C++ guide](cpp/README.md) for installation and examples.
+
+C++17版は `cpp/` にあります。インストール方法と使用例は[C++版の使い方](cpp/README.md)をご覧ください。
+
 ## Quick start / すぐに試す
 
 ```js
