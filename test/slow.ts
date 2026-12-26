@@ -30,7 +30,7 @@ export function slowFind(text: string, terms: readonly string[], options: FindOp
       .map((c) => String.fromCodePoint(c))
       .join(""),
   );
-  const edge = (i: number) => starts[i] >= 0 && (!wholeWords || isWordEdge(text, starts[i]));
+  const edge = (offset: number) => !wholeWords || isWordEdge(text, offset);
 
   const owner = new Map<string, number>();
   forms.forEach((f, i) => {
@@ -47,9 +47,9 @@ export function slowFind(text: string, terms: readonly string[], options: FindOp
 
   const found: { term: number; from: number; to: number; edits: number }[] = [];
   for (let from = 0; from < length; from++) {
-    if (!edge(from)) continue;
+    if (starts[from] < 0 || !edge(starts[from])) continue;
     for (let to = from + 1; to <= length; to++) {
-      if (!edge(to)) continue;
+      if (starts[to] < 0 || !edge(stops[to - 1])) continue;
       const part = folded.slice(from, to).join("");
       const exact = owner.get(part);
       if (exact !== undefined) found.push({ term: exact, from, to, edits: 0 });
