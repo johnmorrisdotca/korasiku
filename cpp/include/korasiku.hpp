@@ -20,7 +20,7 @@ struct Edits {
 
     Edits(double count = 0) : value(count) {}
     static Edits automatic() { return Auto{}; }
-    static Edits by_term(Callback callback) { return std::move(callback); }
+    static Edits by_term(Callback callback) { return Edits(std::move(callback)); }
 
     std::variant<double, Auto, Callback> value;
 
