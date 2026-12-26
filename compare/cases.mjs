@@ -69,6 +69,24 @@ export const cases = [
   one("plurals", "s and es and ies", ["cat", "box", "city"], "cats, boxes, cities", ["cats", "boxes", "cities"], {
     plurals: true,
   }),
+  one("plurals", "a typo overlaps only the plural", ["see"], "seese", [], {
+    wholeWords: false,
+    overlap: "all",
+    plurals: true,
+    edits: 1,
+  }),
+  one("plurals", "a typo overlaps only the plural after a ligature", ["ﬆa"], "ﬆasa", [], {
+    wholeWords: false,
+    overlap: "all",
+    plurals: true,
+    edits: 1,
+  }),
+  one("plurals", "a substitution starts on the last letter of the plural", ["sabab"], "sababsaxab", [], {
+    wholeWords: false,
+    overlap: "all",
+    plurals: true,
+    edits: 1,
+  }),
   one("japanese", "no spaces", ["東京", "京都"], "私は東京に住んでいます", ["東京"]),
   one("japanese", "the longest of two", ["東京", "東京都"], "東京都に行く", ["東京都"]),
   one("japanese", "katakana word not inside another", ["イン"], "インドのイン", ["イン"]).valueOf(),
@@ -78,7 +96,7 @@ export const cases = [
   one("typos", "two letters swapped", ["Elizabeth"], "Dear Elizabteh,", ["Elizabteh"], { edits: 1 }),
   one("typos", "a phrase with a mistake", ["New York"], "in Nwe\nYork", ["Nwe\nYork"], { edits: 1 }),
 ];
-// Two cases whose wanted stretch is not the first occurrence.
+// Stretches that overlap or start after the first occurrence.
 const set = (name, want) => {
   cases.find((c) => c.name === name).want = want;
 };
@@ -87,6 +105,9 @@ set("every match when asked", [
   [0, 3],
   [4, 13],
 ]);
+set("a typo overlaps only the plural", [[0, 4], [0, 3]]);
+set("a typo overlaps only the plural after a ligature", [[0, 3], [0, 2]]);
+set("a substitution starts on the last letter of the plural", [[0, 6], [0, 5]]);
 set("not inside a longer word", [[16, 19]]);
 set("not part of a family emoji", [[13, 15]]);
 set("katakana word not inside another", [[4, 6]]);

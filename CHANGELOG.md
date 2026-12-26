@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-26
+
+- With `overlap: "all"`, an exact plural now rules out a match with a typing mistake that overlaps it for the same term, even when the singular also matches. / `overlap: "all"` で単数形と複数形の両方が一致したときも、複数形に重なる同じ語の打ち間違いは結果から除くようにしました。
+
 ## [0.1.0] - 2026-12-25
 
 The first version. / 最初のバージョンです。

@@ -1,6 +1,6 @@
 {
   "name": "@johnmorrisdotca/korasiku",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Korasiku コラシック — Many terms in a text: finds every place where any of thousands of names or terms appears in a text, also when misspelled. No dependencies. 多くの語をまとめて検索。",
   "keywords": [
     "aho-corasick",
