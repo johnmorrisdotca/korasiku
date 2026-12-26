@@ -54,6 +54,14 @@ export function choose(candidates: Candidate[], all: boolean): Candidate[] {
       list = [];
       taken.set(key, list);
     }
+    // In "all" mode exact matches arrive first, in order of start, longest first at a tie.
+    // Report them all, but index only those that extend the furthest end seen so far.
+    // A shorter match inside a plural must not hide it from a later match with edits.
+    if (all && c.edits === 0) {
+      kept.push(c);
+      if (c.to > (list.at(-1)?.to ?? 0)) list.push(c);
+      continue;
+    }
     let low = 0;
     let high = list.length;
     while (low < high) {
@@ -64,7 +72,7 @@ export function choose(candidates: Candidate[], all: boolean): Candidate[] {
     const before = list[low - 1];
     const after = list[low];
     const overlaps = (before !== undefined && before.to > c.from) || (after !== undefined && after.from < c.to);
-    if (overlaps && !(all && c.edits === 0)) continue;
+    if (overlaps) continue;
     list.splice(low, 0, c);
     kept.push(c);
   }
