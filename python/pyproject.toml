@@ -1,0 +1,74 @@
+[build-system]
+requires = ["maturin>=1.9,<2"]
+build-backend = "maturin"
+
+[project]
+name = "korasiku"
+dynamic = ["version"]
+description = "Korasiku コラシック — Many terms in a text: finds every place where any of thousands of names or terms appears in a text, also when misspelled. No dependencies. 多くの語をまとめて検索。"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE", "LICENSES-RUST.txt"]
+authors = [{ name = "John Morris" }]
+requires-python = ">=3.10"
+keywords = [
+    "aho-corasick", "string-matching", "text-search", "keyword-search", "highlight", "find-and-replace",
+    "fuzzy-search", "typo-tolerant", "edit-distance", "unicode", "japanese", "検索", "複数キーワード", "誤字",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Natural Language :: Japanese",
+    "Operating System :: MacOS",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Rust",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+    "Programming Language :: Python :: Implementation :: CPython",
+    "Topic :: Text Processing :: Linguistic",
+    "Typing :: Typed",
+]
+
+[project.urls]
+Homepage = "https://johnmorrisdotca.github.io/korasiku/"
+Source = "https://github.com/johnmorrisdotca/korasiku"
+Documentation = "https://github.com/johnmorrisdotca/korasiku/tree/main/python#readme"
+Changelog = "https://github.com/johnmorrisdotca/korasiku/blob/main/python/CHANGELOG.md"
+Issues = "https://github.com/johnmorrisdotca/korasiku/issues"
+
+[tool.maturin]
+python-source = "python"
+module-name = "korasiku._korasiku"
+strip = true
+locked = true
+exclude = [
+    { path = "benchmark/**/*", format = "sdist" },
+]
+
+# One wheel per platform serves every Python from 3.10. It is built from the source package and tested as built.
+[tool.cibuildwheel]
+build = "cp310-*"
+test-command = "python -m unittest discover -s {project}/python/tests"
+
+[tool.cibuildwheel.windows]
+archs = ["AMD64", "x86"]
+
+# The Linux build images have no Rust.
+[tool.cibuildwheel.linux]
+before-all = "curl -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal"
+environment = { PATH = "$HOME/.cargo/bin:$PATH", CARGO_BUILD_JOBS = "8" }
+
+# Rust builds for macOS 10.12 and later on Intel, and the tool starts from 10.9.
+[[tool.cibuildwheel.overrides]]
+select = "*-macosx_x86_64"
+environment = { MACOSX_DEPLOYMENT_TARGET = "10.12" }
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"

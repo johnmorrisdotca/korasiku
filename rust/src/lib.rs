@@ -330,8 +330,62 @@ impl<'a> Match<'a> {
 /// ```
 pub struct Finder<'a> {
     terms: Vec<&'a str>,
-    options: Options<'static>,
+    search: Search,
+}
+
+struct Search {
+    whole_words: bool,
+    ignore_case: bool,
+    ignore_accents: bool,
+    overlap: Overlap,
     list: list::List,
+}
+
+impl Search {
+    fn new(terms: &[&str], options: Options<'_>) -> Result<Self, Error> {
+        let list = list::List::new(terms, options)?;
+        // Keep only the settings needed at search time. The edit callback can be dropped.
+        let Options { whole_words, ignore_case, ignore_accents, overlap, .. } = options;
+        Ok(Self { whole_words, ignore_case, ignore_accents, overlap, list })
+    }
+}
+
+/// A finder that owns its terms, for use across language boundaries.
+///
+/// ```
+/// let finder = korasiku::OwnedFinder::new(vec!["Cat".into()], Default::default())?;
+/// assert_eq!(finder.find("a cat")[0].term, "Cat");
+/// # Ok::<(), korasiku::Error>(())
+/// ```
+pub struct OwnedFinder {
+    terms: Vec<String>,
+    search: Search,
+}
+
+impl OwnedFinder {
+    /// Take ownership of the terms and prepare them once.
+    ///
+    /// ```
+    /// let finder = korasiku::OwnedFinder::new(vec!["猫".into()], Default::default())?;
+    /// assert_eq!(finder.find("猫と猫").len(), 2);
+    /// # Ok::<(), korasiku::Error>(())
+    /// ```
+    pub fn new(terms: Vec<String>, options: Options<'_>) -> Result<Self, Error> {
+        let borrowed: Vec<_> = terms.iter().map(String::as_str).collect();
+        let search = Search::new(&borrowed, options)?;
+        Ok(Self { terms, search })
+    }
+
+    /// Search the text, borrowing the terms from this finder.
+    ///
+    /// ```
+    /// let finder = korasiku::OwnedFinder::new(vec!["cat".into()], Default::default())?;
+    /// assert_eq!(finder.find("a cat")[0].text(), "cat");
+    /// # Ok::<(), korasiku::Error>(())
+    /// ```
+    pub fn find<'s>(&'s self, text: &'s str) -> Vec<Match<'s>> {
+        self.search.find(text, |index| &self.terms[index])
+    }
 }
 
 /// Prepare the terms for reuse. Empty forms are ignored and the first spelling wins.
@@ -345,10 +399,8 @@ pub struct Finder<'a> {
 /// ```
 pub fn build<'a>(terms: &'a [impl AsRef<str>], options: Options<'_>) -> Result<Finder<'a>, Error> {
     let terms: Vec<_> = terms.iter().map(AsRef::as_ref).collect();
-    let list = list::List::new(&terms, options)?;
-    // Only the prepared limits are needed after construction.
-    let options = Options { edits: Edits::Count(0.0), ..options };
-    Ok(Finder { terms, options, list })
+    let search = Search::new(&terms, options)?;
+    Ok(Finder { terms, search })
 }
 
 /// Prepare a list and search one text.
@@ -378,17 +430,29 @@ impl<'a> Finder<'a> {
     where
         'a: 's,
     {
+        self.search.find(text, |index| self.terms[index])
+    }
+}
+
+impl Search {
+    fn find<'s>(&self, text: &'s str, term: impl Fn(usize) -> &'s str) -> Vec<Match<'s>> {
         if text.is_empty() || self.list.patterns.is_empty() {
             return Vec::new();
         }
-        let source = fold::Folded::new(text, self.options);
-        search::search(&self.list, text, &source, self.options.overlap)
+        let options = Options {
+            whole_words: self.whole_words,
+            ignore_case: self.ignore_case,
+            ignore_accents: self.ignore_accents,
+            ..Options::default()
+        };
+        let source = fold::Folded::new(text, options);
+        search::search(&self.list, text, &source, self.overlap)
             .into_iter()
             .map(|h| {
                 let start = source.start(h.from).unwrap();
                 let end = source.end(h.to).unwrap();
                 Match {
-                    term: self.terms[h.index],
+                    term: term(h.index),
                     index: h.index,
                     start,
                     end,

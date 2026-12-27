@@ -68,6 +68,12 @@ The Rust version is available as `korasiku` on crates.io. See the [Rust guide](r
 
 Rust版はcrates.ioで `korasiku` として公開しています。[Rust版の使い方](rust/README.md)をご覧ください。
 
+## Python / Python版
+
+The Python version is available as `korasiku` on PyPI. See the [Python guide](python/README.md).
+
+Python版はPyPIで `korasiku` として公開しています。[Python版の使い方](python/README.md)をご覧ください。
+
 ## Quick start / すぐに試す
 
 ```js
