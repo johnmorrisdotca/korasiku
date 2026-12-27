@@ -1,0 +1,93 @@
+name: Release Rust
+# Run from main or a matching rust-v<version> tag. Trusted Publishing uses this workflow's name.
+on:
+  workflow_dispatch:
+    inputs:
+      dry-run:
+        description: Check and pack everything, and publish nothing
+        type: boolean
+        default: true
+        required: true
+permissions:
+  contents: read
+concurrency:
+  group: release-rust
+  cancel-in-progress: false
+env:
+  CARGO_BUILD_JOBS: 8
+jobs:
+  test:
+    uses: ./.github/workflows/rust.yml
+  publish:
+    if: ${{ !github.event.repository.private }}
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      id-token: write
+    defaults:
+      run:
+        shell: bash
+        working-directory: rust
+    env:
+      CRATE: korasiku
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Check the release commit
+        run: |
+          case "$GITHUB_REF" in
+            refs/heads/main|refs/tags/rust-v*) ;;
+            *) echo "::error::Use main or a rust-v<version> tag"; exit 1 ;;
+          esac
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/main
+      - run: rustup toolchain install stable --profile minimal && rustup default stable
+      - name: Check the tag against Cargo.toml
+        run: |
+          VERSION="$(cargo metadata --no-deps --format-version 1 | jq -er '.packages[0].version')"
+          TAG="rust-v$VERSION"
+          if [ "$GITHUB_REF_TYPE" = tag ] && [ "$GITHUB_REF_NAME" != "$TAG" ]; then
+            echo "::error::The tag $GITHUB_REF_NAME must be $TAG"
+            exit 1
+          fi
+          SHA="$(git ls-remote origin "refs/tags/$TAG" "refs/tags/$TAG^{}" | tail -n 1 | cut -f1)"
+          if [ -n "$SHA" ] && [ "$SHA" != "$GITHUB_SHA" ]; then
+            echo "::error::$TAG is already on another commit ($SHA)"
+            exit 1
+          fi
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          echo "TAG=$TAG" >> "$GITHUB_ENV"
+      - run: cargo package --list --allow-dirty
+      - run: cargo publish --locked --dry-run --allow-dirty
+      - name: Check the version on crates.io
+        id: registry
+        if: inputs.dry-run == false
+        run: |
+          INDEX="$RUNNER_TEMP/index.jsonl"
+          curl -fsS --retry 3 -o "$INDEX" "https://index.crates.io/${CRATE:0:2}/${CRATE:2:2}/$CRATE"
+          if jq -e --arg version "$VERSION" 'select(.vers == $version)' "$INDEX" > /dev/null; then
+            echo "on-registry=yes" >> "$GITHUB_OUTPUT"
+          else
+            echo "on-registry=no" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Get a short-lived token from crates.io
+        id: auth
+        if: inputs.dry-run == false && steps.registry.outputs.on-registry == 'no'
+        uses: rust-lang/crates-io-auth-action@3268eb413133e2960fa4ae0e963ca76380c54cd9 # v1.0.6
+      - name: Publish to crates.io
+        if: inputs.dry-run == false && steps.registry.outputs.on-registry == 'no'
+        run: cargo publish --locked --allow-dirty
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
+      - name: Make the tag and GitHub release
+        if: inputs.dry-run == false
+        run: |
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            echo "The release $TAG is already there."
+            exit 0
+          fi
+          awk -v heading="## $VERSION" '/^## / { on = $0 == heading; next } on' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
+          gh release create "$TAG" --target "$GITHUB_SHA" --title "Rust $VERSION" --notes-file "$RUNNER_TEMP/notes.md" --latest=false

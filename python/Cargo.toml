@@ -1,0 +1,25 @@
+[package]
+name = "korasiku-python"
+version = "0.1.0"
+edition = "2021"
+publish = false
+license = "MIT"
+description = "The Python binding of the korasiku crate."
+
+[lib]
+name = "_korasiku"
+crate-type = ["cdylib"]
+
+[dependencies]
+korasiku = { path = "../rust" }
+pyo3 = { version = "0.30", features = ["abi3-py310"] }
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
+
+[workspace]

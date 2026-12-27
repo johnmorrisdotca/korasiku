@@ -62,6 +62,24 @@ In short: right on <!--f:right-->34<!--/f--> of 34 cases (the best other package
 npm install @johnmorrisdotca/korasiku
 ```
 
+## Rust / Rust版
+
+The Rust version is available as `korasiku` on crates.io. See the [Rust guide](rust/README.md).
+
+Rust版はcrates.ioで `korasiku` として公開しています。[Rust版の使い方](rust/README.md)をご覧ください。
+
+## Python / Python版
+
+The Python version is available as `korasiku` on PyPI. See the [Python guide](python/README.md).
+
+Python版はPyPIで `korasiku` として公開しています。[Python版の使い方](python/README.md)をご覧ください。
+
+## C++ / C++版
+
+The C++17 version is in `cpp/`. See the [C++ guide](cpp/README.md) for installation and examples.
+
+C++17版は `cpp/` にあります。インストール方法と使用例は[C++版の使い方](cpp/README.md)をご覧ください。
+
 ## Quick start / すぐに試す
 
 ```js
