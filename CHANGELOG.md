@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-27
+
 - With whole words and accents ignored, a match with a typing mistake now ends at the same kind of word boundary as an exact match. A soft hyphen followed by a combining accent can keep the match inside a word. / 単語単位でアクセント記号を無視して検索するとき、打ち間違いを含む一致でも完全一致と同じように単語の末尾を判定するようにしました。ソフトハイフンの直後に結合アクセント記号があると、そこは単語の途中とみなされることがあります。
 
 ## [0.1.1] - 2026-12-26
