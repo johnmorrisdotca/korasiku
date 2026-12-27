@@ -1,0 +1,25 @@
+[package]
+name = "korasiku"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.80"
+description = "Korasiku コラシック — Many terms in a text: finds every place where any of thousands of names or terms appears in a text, also when misspelled. No dependencies. 多くの語をまとめて検索。"
+license = "MIT"
+authors = ["John Morris"]
+repository = "https://github.com/johnmorrisdotca/korasiku"
+homepage = "https://johnmorrisdotca.github.io/korasiku/"
+readme = "README.md"
+keywords = ["aho-corasick", "string-matching", "fuzzy-search", "unicode", "japanese"]
+categories = ["text-processing", "localization"]
+include = ["src/**/*.rs", "README.md", "CHANGELOG.md", "LICENSE"]
+
+[package.metadata.docs.rs]
+targets = ["x86_64-unknown-linux-gnu"]
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[profile.release]
+lto = true
+codegen-units = 1
