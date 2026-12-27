@@ -1,0 +1,49 @@
+name: C++
+on:
+  push:
+    branches: [main]
+    paths: [cpp/**, src/**, scripts/rust-tables.mjs, test/cases.json, .github/workflows/cpp.yml]
+  pull_request:
+    paths: [cpp/**, src/**, scripts/rust-tables.mjs, test/cases.json, .github/workflows/cpp.yml]
+  workflow_dispatch:
+  workflow_call:
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+jobs:
+  cpp:
+    if: ${{ !github.event.repository.private }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, ubuntu-24.04-arm, windows-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v7
+      - run: cmake -S cpp -B build -DCMAKE_BUILD_TYPE=Release -DKORASIKU_BENCHMARK=ON
+      - run: cmake --build build --config Release --parallel 8
+      - run: ctest --test-dir build --build-config Release --output-on-failure
+      - run: cmake --install build --config Release --prefix installed
+      - run: cmake -S cpp/test/package -B other -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH="$PWD/installed"
+      - run: cmake --build other --config Release --parallel 8
+      - run: ctest --test-dir other --build-config Release --output-on-failure
+  sanitizers:
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26.15.1
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: node scripts/rust-tables.mjs --cpp
+      - run: node cpp/test/random.mjs
+      - run: git diff --exit-code -- cpp/src/tables.inc cpp/test/random.txt
+      - run: sh cpp/test/sanitize.sh "$RUNNER_TEMP/sanitized"
