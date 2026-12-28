@@ -166,16 +166,6 @@ thead th {
   top: 0;
   background: var(--surface);
 }
-th button {
-  font: inherit;
-  color: inherit;
-  background: none;
-  border: 0;
-  padding: 4px 0;
-  min-height: 24px;
-  text-align: inherit;
-  cursor: pointer;
-}
 th button::after {
   content: "\00a0↕";
   color: var(--muted);
@@ -202,9 +192,6 @@ tr[data-ours] th {
 /* The family styles take the line off the last row's cells; its row heading goes with them. */
 tbody tr:last-child > th {
   border-bottom: 0;
-}
-footer {
-  padding-bottom: 12px;
 }
 
 /* On a phone the tables are chosen from one list, which leaves the screen to the table. */

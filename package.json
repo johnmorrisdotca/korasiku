@@ -1,6 +1,6 @@
 {
   "name": "@johnmorrisdotca/korasiku",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Korasiku コラシック — Many terms in a text: finds every place where any of thousands of names or terms appears in a text, also when misspelled. No dependencies. 多くの語をまとめて検索。",
   "keywords": [
     "aho-corasick",
@@ -76,7 +76,7 @@
     "test": "vitest run",
     "lint": "biome lint --error-on-warnings .",
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p demo/tsconfig.json",
-    "site": "pnpm build && node scripts/site.mjs && kazoku-family-css site",
+    "site": "pnpm build && node scripts/site.mjs && kazoku-family-css site && kazoku-parts site",
     "docs:site": "pnpm build && kazoku-docs-site build && node scripts/ja-titles.mjs",
     "docs:check": "pnpm build && kazoku-docs-site check",
     "dev": "pnpm site && pnpm docs:site && node scripts/dev.mjs",
@@ -88,7 +88,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.10",
-    "@johnmorrisdotca/kazoku-ui": "^1.21.0",
+    "@johnmorrisdotca/kazoku-ui": "^2.1.3",
     "@johnmorrisdotca/kirimoji": "0.1.1",
     "@johnmorrisdotca/ludishtein": "1.0.1",
     "@playwright/test": "1.64.0",
@@ -111,9 +111,7 @@
       "react": "no component: parts returns plain objects that any framework shows",
       "vue": "no component: parts returns plain objects that any framework shows",
       "svelte": "no component: parts returns plain objects that any framework shows",
-      "angular": "no component: parts returns plain objects that any framework shows",
-      "page-frame": "the demo writes the family demos' header by hand, as Kirimoji's does; the credit line is kazoku-page-credits",
-      "family-files": "the shared styles, parts and docs site come from kazoku-ui, but its family list does not hold this package yet"
+      "angular": "no component: parts returns plain objects that any framework shows"
     }
   }
 }

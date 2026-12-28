@@ -185,31 +185,9 @@ function drawTable(): void {
 
 // ---- Tabs and language ----
 
-const tabs = [...document.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
-function show(tab: HTMLButtonElement): void {
-  for (const one of tabs) {
-    one.setAttribute("aria-selected", String(one === tab));
-    one.tabIndex = one === tab ? 0 : -1;
-    $(one.getAttribute("aria-controls") as string).hidden = one !== tab;
-  }
-  if (tab.id === "tab-how") drawPieces();
-}
-for (const [at, tab] of tabs.entries()) {
-  tab.addEventListener("click", () => {
-    show(tab);
-    history.replaceState(history.state, "", `#${tab.getAttribute("aria-controls")}`);
-  });
-  tab.addEventListener("keydown", (event) => {
-    const step = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
-    if (!step) return;
-    const next = tabs[(at + step + tabs.length) % tabs.length] as HTMLButtonElement;
-    next.focus();
-    next.click();
-  });
-}
-const fromAddress = () =>
-  show(tabs.find((tab) => `#${tab.getAttribute("aria-controls")}` === location.hash) ?? (tabs[0] as HTMLButtonElement));
-addEventListener("hashchange", fromAddress);
+document.addEventListener("family-tab", () => {
+  if (!$("works").hidden) drawPieces();
+});
 
 $("which").addEventListener("change", (event) => {
   chosenTable = (event.target as HTMLSelectElement).value;
@@ -220,17 +198,8 @@ let exampleNow: string = EXAMPLES[0].id;
 let changed = false;
 
 function speak(): void {
-  for (const node of document.querySelectorAll<HTMLElement>("[data-say]")) {
-    node.textContent = say(node.dataset["say"] as Key);
-  }
-  for (const node of document.querySelectorAll<HTMLElement>("[data-en]")) {
-    node.textContent = (language() === "ja" ? node.dataset["ja"] : node.dataset["en"]) ?? "";
-  }
-  for (const node of document.querySelectorAll<HTMLElement>("[data-say-label]")) {
-    node.setAttribute("aria-label", say(node.dataset["sayLabel"] as Key));
-  }
   const folder = language() === "ja" ? "ja/" : "";
-  for (const link of document.querySelectorAll<HTMLAnchorElement>("[data-docs]")) link.href = `docs/${folder}`;
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('header a[data-say="docs"]')) link.href = `docs/${folder}`;
   for (const link of document.querySelectorAll<HTMLAnchorElement>("[data-guide]")) {
     link.href = `docs/${folder}guides/${link.dataset["guide"]}.html`;
   }
@@ -253,10 +222,10 @@ function speak(): void {
   if (!changed && language() === "en" && exampleNow === "japanese") exampleNow = EXAMPLES[0].id;
   if (!changed) use(exampleNow);
   else search();
-  if (!$("how").hidden) drawPieces();
+  if (!$("works").hidden) drawPieces();
   drawTable();
 }
-new MutationObserver(speak).observe(document.documentElement, { attributeFilter: ["lang"] });
+
 
 const own = () => {
   changed = true;
@@ -278,7 +247,8 @@ $("typos").addEventListener("click", (event) => {
   search();
 });
 
-fromAddress();
+declare function familyLanguage(options: { id: string; words: typeof WORDS; onChange: () => void }): void;
+familyLanguage({ id: "korasiku", words: WORDS, onChange: speak });
 speak();
 
 void fetch("tables.json")
