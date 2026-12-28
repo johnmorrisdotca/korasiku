@@ -11,6 +11,7 @@
     "en": "Korasiku is how Corasick is pronounced in Japanese (コラシック).",
     "ja": "Korasiku（コラシック）は、Corasickの日本語読みです。"
   },
+  "credits": { "en": "Aho and Corasick, 1975.", "ja": "参考論文：AhoとCorasick（1975年）。", "href": "licences.txt" },
   "entries": {
     ".": {
       "en": "Every function",

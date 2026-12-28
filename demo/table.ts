@@ -40,6 +40,7 @@ export function sortable(
   const heads: HTMLTableCellElement[] = columns.map(({ head: words, wide }, at) => {
     const button = element("button", words);
     button.type = "button";
+    button.className = "fam-chip";
     const head = element("th", button);
     head.scope = "col";
     if (wide) head.className = "wide";

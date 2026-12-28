@@ -12,85 +12,58 @@
 </head>
 <body>
 <main>
-  <header>
-    <div class="intro">
-      <h1>Korasiku<span lang="ja">コラシック</span></h1>
-      <p data-say="pitch">Finds every place where any of thousands of names or terms appears in a text, also when misspelled.</p>
-      <p class="name"><span data-say="name">Korasiku is how Corasick is pronounced in Japanese (コラシック).</span> <a href="https://github.com/johnmorrisdotca/korasiku#the-name--名前" data-say="nameLink">About the name</a></p>
-    </div>
-    <nav aria-label="Site">
-      <a data-docs href="docs/" data-say="docs">Docs</a>
-      <a href="api.html">API</a>
-      <kazoku-language-picker languages="en ja" address storage="korasiku.lang"></kazoku-language-picker>
-      <kazoku-menu which="menu" class="fam-menu">
-        <div class="fam-menu-row"><span class="fam-menu-label" data-say="theme">Theme</span><kazoku-theme-switch address storage="johnmorrisdotca.theme"></kazoku-theme-switch></div>
-        <div class="fam-menu-row fam-menu-links"><a href="https://github.com/johnmorrisdotca/korasiku">GitHub</a><a href="https://www.npmjs.com/package/@johnmorrisdotca/korasiku">npm</a></div>
-      </kazoku-menu>
-    </nav>
-  </header>
-
-  <noscript><p>This page needs JavaScript. The guides can be read in <a href="docs/">the documentation</a>.</p></noscript>
-
-  <div class="fam-panels">
-    <div class="fam-tabs" role="tablist">
-      <button type="button" role="tab" id="tab-try" aria-controls="try" data-say="try">Try it</button>
-      <button type="button" role="tab" id="tab-how" aria-controls="how" data-say="how">How it works</button>
-      <button type="button" role="tab" id="tab-compare" aria-controls="compare" data-say="compare">Compare</button>
-    </div>
-
-    <section class="fam-panel" id="try" role="tabpanel" aria-labelledby="tab-try">
-      <div class="two">
-        <div class="side">
-          <label class="fam-label" for="text" data-say="text">Your text</label>
-          <div class="marker">
-            <div id="marks" class="marks" aria-hidden="true"></div>
-            <textarea id="text" class="fam-field" rows="6" maxlength="20000" spellcheck="false"></textarea>
-          </div>
-          <fieldset class="fam-actions" id="examples" data-say-label="examples" aria-label="Examples"></fieldset>
-          <p id="count" class="quiet" role="status"></p>
-          <ul id="found" class="found" aria-label="Found" data-say-label="found"></ul>
-        </div>
-        <div class="side">
-          <label class="fam-label" for="terms" data-say="terms">Terms to find, one on each line</label>
-          <textarea id="terms" class="fam-field" rows="7" spellcheck="false"></textarea>
-          <span class="fam-label" data-say="typos">Typing mistakes</span>
-          <fieldset class="fam-seg" id="typos" data-say-label="typos" aria-label="Typing mistakes">
-            <button type="button" data-typos="off" data-say="off">None</button>
-            <button type="button" data-typos="auto" data-say="auto">Auto</button>
-            <button type="button" data-typos="1" data-say="one">1</button>
-            <button type="button" data-typos="2" data-say="two">2</button>
-          </fieldset>
-          <fieldset class="checks" data-say-label="options" aria-label="Options">
-            <label><input type="checkbox" id="wholeWords" checked> <span data-say="wholeWords">Whole words only</span></label>
-            <label><input type="checkbox" id="ignoreCase" checked> <span data-say="ignoreCase">Capitals are the same</span></label>
-            <label><input type="checkbox" id="ignoreAccents"> <span data-say="ignoreAccents">Accents are the same</span></label>
-            <label><input type="checkbox" id="plurals"> <span data-say="plurals">English plurals</span></label>
-          </fieldset>
-        </div>
+  <!--family:header-->
+  <noscript><p>This page needs JavaScript. The guides can be read in <a href="docs/">the documentation</a>.<br><span lang="ja">このページにはJavaScriptが必要です。<a href="docs/ja/">ガイド</a>はそのまま読めます。</span></p></noscript>
+  <!--family:tabs-->
+  <!--tab:try-->
+  <div class="two">
+    <div class="side">
+      <label class="fam-label" for="text" data-say="text">Your text</label>
+      <div class="marker">
+        <div id="marks" class="marks" aria-hidden="true"></div>
+        <textarea id="text" class="fam-field" rows="6" maxlength="20000" spellcheck="false"></textarea>
       </div>
-    </section>
-
-    <section class="fam-panel" id="how" role="tabpanel" aria-labelledby="tab-how" hidden>
-      <p data-say="howIntro"></p>
-      <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: a box that scrolls must be reachable by keyboard -->
-      <section id="pieces" class="table" tabindex="0" data-say-label="pieces" aria-label="Pieces looked for"></section>
-      <p><span data-say="howAfter"></span> <a data-guide="how-it-works" href="docs/guides/how-it-works.html" data-say="howLink">How it works, with the papers</a></p>
-    </section>
-
-    <section class="fam-panel" id="compare" role="tabpanel" aria-labelledby="tab-compare" hidden>
-      <fieldset class="fam-seg" id="tables" data-say-label="compare" aria-label="Compare"></fieldset>
-      <label class="pick"><span class="fam-label" data-say="table">Table</span><select id="which" class="fam-field"></select></label>
-      <h2 id="table-title">Comparison</h2>
-      <p id="table-note"></p>
-      <div id="graph"></div>
-      <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: a box that scrolls must be reachable by keyboard -->
-      <section id="table" class="table" tabindex="0" aria-labelledby="table-title"></section>
-    </section>
+      <fieldset class="fam-actions" id="examples" data-say-label="examples" aria-label="Examples"></fieldset>
+      <p id="count" class="quiet" role="status"></p>
+      <ul id="found" class="found" aria-label="Found" data-say-label="found"></ul>
+    </div>
+    <div class="side">
+      <label class="fam-label" for="terms" data-say="terms">Terms to find, one on each line</label>
+      <textarea id="terms" class="fam-field" rows="7" spellcheck="false"></textarea>
+      <span class="fam-label" data-say="typos">Typing mistakes</span>
+      <fieldset class="fam-seg" id="typos" data-say-label="typos" aria-label="Typing mistakes">
+        <button type="button" data-typos="off" data-say="off">None</button>
+        <button type="button" data-typos="auto" data-say="auto">Auto</button>
+        <button type="button" data-typos="1" data-say="one">1</button>
+        <button type="button" data-typos="2" data-say="two">2</button>
+      </fieldset>
+      <fieldset class="checks" data-say-label="options" aria-label="Options">
+        <label><input type="checkbox" id="wholeWords" checked> <span data-say="wholeWords">Whole words only</span></label>
+        <label><input type="checkbox" id="ignoreCase" checked> <span data-say="ignoreCase">Capitals are the same</span></label>
+        <label><input type="checkbox" id="ignoreAccents"> <span data-say="ignoreAccents">Accents are the same</span></label>
+        <label><input type="checkbox" id="plurals"> <span data-say="plurals">English plurals</span></label>
+      </fieldset>
+    </div>
   </div>
-
+  <!--tab:works-->
+  <p id="how" data-say="howIntro"></p>
+  <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: a box that scrolls must be reachable by keyboard -->
+  <section id="pieces" class="table" tabindex="0" data-say-label="pieces" aria-label="Pieces looked for"></section>
+  <p><span data-say="howAfter"></span> <a data-guide="how-it-works" href="docs/guides/how-it-works.html" data-say="howLink">How it works, with the papers</a></p>
+  <!--tab:compare-->
+  <fieldset class="fam-seg" id="tables" data-say-label="compare" aria-label="Compare"></fieldset>
+  <label class="pick"><span class="fam-label" data-say="table">Table</span><select id="which" class="fam-field"></select></label>
+  <h2 id="table-title">Comparison</h2>
+  <p id="table-note"></p>
+  <div id="graph"></div>
+  <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: a box that scrolls must be reachable by keyboard -->
+  <section id="table" class="table" tabindex="0" aria-labelledby="table-title"></section>
+  <!--tab:use-->
+  <!--family:install-->
+  <!--/family:tabs-->
   <!--family:footer-->
-  <kazoku-page-credits credits="Aho and Corasick, 1975." credits-ja="参考論文：AhoとCorasick（1975年）。" href="licences.txt"></kazoku-page-credits>
 </main>
+<!--family:script-->
 <script type="module" src="demo.js"></script>
 </body>
 </html>

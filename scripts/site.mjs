@@ -1,29 +1,28 @@
 // Builds the demo into ./site: the page, its script, the comparison tables and the licence texts. Run after the library
 // is built (pnpm run build).
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { FAMILY, FAMILY_GROUPS, FAMILY_WORDS, familyFooter } from "@johnmorrisdotca/kazoku-ui/family-template";
+import { FAMILY_SCRIPT, familyFooter, familyHeader, withFamilyTabs } from "@johnmorrisdotca/kazoku-ui/family-template";
 import { build } from "esbuild";
 import { inLanguage, tables } from "./data.mjs";
 
 rmSync("site", { recursive: true, force: true });
 mkdirSync("site");
 for (const file of ["demo.css", "graph.css"]) cpSync(`demo/${file}`, `site/${file}`);
-// The family's footer, with its words in both languages for the page to choose from. Kazoku UI's list holds Korasiku from
-// 1.22.0, so it is added here until then.
-FAMILY.push({ id: "korasiku", name: "Korasiku", kana: "コラシック" });
-FAMILY_GROUPS.find((group) => group.id === "text").members.push("korasiku");
-const footer = familyFooter({ id: "korasiku" })
-  .replace('<span data-say="foot"></span>', "")
-  .replace(/data-say="(\w+)">[^<]*/g, (_, key) => {
-    const [english, japanese] = [FAMILY_WORDS.en[key], FAMILY_WORDS.ja[key]].map((text) =>
-      text.replaceAll("&", "&amp;"),
-    );
-    return `data-en="${english}" data-ja="${japanese}">${english}`;
-  });
-writeFileSync(
-  "site/index.html",
-  readFileSync("demo/index.html", "utf8").replace("<!--family:footer-->", () => footer),
-);
+const id = "korasiku";
+const { credits } = JSON.parse(readFileSync("docs/site.json", "utf8"));
+const header = familyHeader({
+  id,
+  links: [
+    { href: "docs/", say: "docs" },
+    { href: "api.html", say: "api" },
+  ],
+}).replace("#the-name", "#the-name--名前");
+const footer = familyFooter({ id, credits: credits.en, creditsJa: credits.ja, creditsHref: credits.href });
+const page = readFileSync("demo/index.html", "utf8")
+  .replace("<!--family:header-->", () => header)
+  .replace("<!--family:footer-->", () => footer)
+  .replace("<!--family:script-->", () => `<script>${FAMILY_SCRIPT}</script>`);
+writeFileSync("site/index.html", withFamilyTabs(page, { id, docs: "docs/", api: "api.html" }));
 writeFileSync(
   "site/tables.json",
   JSON.stringify({

@@ -12,8 +12,8 @@ importers:
         specifier: 2.6.10
         version: 2.6.10
       '@johnmorrisdotca/kazoku-ui':
-        specifier: ^1.21.0
-        version: 1.21.0(esbuild@0.28.2)(marked@18.4.2)(pagefind@1.6.0)(typescript@5.9.3)
+        specifier: ^2.1.3
+        version: 2.1.3(esbuild@0.28.2)(marked@18.4.2)(pagefind@1.6.0)(typescript@5.9.3)
       '@johnmorrisdotca/kirimoji':
         specifier: 0.1.1
         version: 0.1.1
@@ -269,14 +269,17 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@johnmorrisdotca/kazoku-ui@1.21.0':
-    resolution: {integrity: sha512-qYQjxtNfSx2PgsfoEEcRYaa7lXF2IjAqEY1gsoMBSUrnx92Ap+ghShnH4C/5vgX0AImNm6OOOU8uq5sKy2tm0w==}
+  '@johnmorrisdotca/kazoku-ui@2.1.3':
+    resolution: {integrity: sha512-aPJy1BMZc6/aZLoq9XN0ooPmt22m/7KVpmvPwLh6ZbLkcjAKMhuvCjXDRKJkN5V3SkcfwpydXea8OrltDLDZjQ==}
     engines: {node: '>=22'}
     hasBin: true
     peerDependencies:
       esbuild: '>=0.25.0'
       marked: '>=15.0.0'
       pagefind: '>=1.0.0'
+      radix-ui: '>=1.6.0'
+      react: '>=19.0.0'
+      react-dom: '>=19.0.0'
       three: '>=0.160.0'
       typescript: '>=5.0.0'
     peerDependenciesMeta:
@@ -285,6 +288,12 @@ packages:
       marked:
         optional: true
       pagefind:
+        optional: true
+      radix-ui:
+        optional: true
+      react:
+        optional: true
+      react-dom:
         optional: true
       three:
         optional: true
@@ -298,6 +307,11 @@ packages:
   '@johnmorrisdotca/ludishtein@1.0.1':
     resolution: {integrity: sha512-tER0/u8l/+EKrqi6IJ5M5rEKjxOv4UdweLturTRGLaG6KxO5VQNbHukItpewQfsXYIkvTDhT+0Tx3JeKwlgd9A==}
     engines: {node: '>=22'}
+
+  '@johnmorrisdotca/ludishtein@1.1.0':
+    resolution: {integrity: sha512-04gMenfg+TUe57aZ/xSxdxA72fAz2/khF0RYcoI18vtWjK4oLMp4WyaG06zDQXsfyz1Huap2FJoHQe/BG7YHVA==}
+    engines: {node: '>=22'}
+    hasBin: true
 
   '@jridgewell/resolve-uri@3.1.3':
     resolution: {integrity: sha512-lhTtjtoEArWBjismtfS761S9Hlyn+nIZqOZVYoZ1Xn82PMNMVnk+jj/NhC4fAXGTs7ydONcJiR5vyQBTMDu27g==}
@@ -889,7 +903,9 @@ snapshots:
   '@esbuild/win32-x64@0.28.2':
     optional: true
 
-  '@johnmorrisdotca/kazoku-ui@1.21.0(esbuild@0.28.2)(marked@18.4.2)(pagefind@1.6.0)(typescript@5.9.3)':
+  '@johnmorrisdotca/kazoku-ui@2.1.3(esbuild@0.28.2)(marked@18.4.2)(pagefind@1.6.0)(typescript@5.9.3)':
+    dependencies:
+      '@johnmorrisdotca/ludishtein': 1.1.0
     optionalDependencies:
       esbuild: 0.28.2
       marked: 18.4.2
@@ -899,6 +915,8 @@ snapshots:
   '@johnmorrisdotca/kirimoji@0.1.1': {}
 
   '@johnmorrisdotca/ludishtein@1.0.1': {}
+
+  '@johnmorrisdotca/ludishtein@1.1.0': {}
 
   '@jridgewell/resolve-uri@3.1.3': {}
 
